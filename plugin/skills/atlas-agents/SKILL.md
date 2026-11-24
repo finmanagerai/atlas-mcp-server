@@ -80,7 +80,9 @@ computer. `action`: `start` {`context` (the whole brief), `computer`,
 
 - One browser per person; each chat or agent gets its own tabs in it (up to
   8), sign-ins shared. A link to another site opens a new tab.
-- No timeout: it stays open until closed, so `Browser-Close` when done.
+- It closes after 48 hours with no touch (a read, an action, a refresh, the
+  person's click). An agent that keeps a page for days refreshes it
+  (`Browser-Read`) at least once every 24 hours; `Browser-Close` when done.
 - Switches, check boxes, radios, sliders: each page answer lists them in
   `controls` with a ref; `Browser-Act` `check` / `uncheck` / `set` (text =
   the number), `target: "ref=c3"`.
