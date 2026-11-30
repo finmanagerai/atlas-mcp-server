@@ -77,6 +77,7 @@ Takes nothing.
 | `oco_group` | string | no |  |
 | `bracket_take_profit_levels` | array | no |  |
 | `bracket_take_profit_loop` | boolean | no |  |
+| `bracket_next_day_market` | boolean | no |  |
 | `bracket_trade_budget` | number | no |  |
 | `bracket_auto_size` | string | no |  |
 | `bracket_exit_split` | string | no |  |
@@ -144,6 +145,7 @@ Takes nothing.
 | `oco_group` | string | no |  |
 | `bracket_take_profit_levels` | array | no |  |
 | `bracket_take_profit_loop` | boolean | no |  |
+| `bracket_next_day_market` | boolean | no |  |
 | `bracket_trade_budget` | number | no |  |
 | `bracket_auto_size` | string | no |  |
 | `bracket_exit_split` | string | no |  |
@@ -169,14 +171,14 @@ The tool's own description, in full:
 ````text
 Arm a trade: Atlas watches it and places it at the broker by itself. Call Preview-Trading-Trigger first and arm with its preview_id once the person says yes (the widget's 'Activate trigger' does this). Takes the same card fields and must-haves as Preview: (1) symbol + asset_class; (2) quantity / contracts / spreads or bracket_trade_budget; (3) enter_side + enter_order_type. account_id is required to arm. All fields: Trigger-Workflow-Schema.
 
-MORE OF YOUR ACCOUNTS: accounts [{account_id, budget_dollars}] puts the SAME trade on each of those accounts too (real, paper or virtual, from Broker-Connections), each sized by its own budget at the fill and exited on its own; account_id stays the main account. Works for market and limit entries and for linked sets.
+MORE OF YOUR ACCOUNTS: accounts [{account_id, contracts} or {account_id, budget_dollars}] puts the SAME trade on each of those accounts too (real, paper or virtual, from Broker-Connections), each with ITS OWN size: contracts = a whole count (shares on a stock), budget_dollars = sized by that budget at the fill; one or the other per account. account_id stays the main account and keeps the card's own size. Example: 2 contracts on the main account and 4 on another = contracts 2 + accounts [{account_id: 'B', contracts: 4}]. Each is exited on its own. Works for market and limit entries and for linked sets.
 
 THE CARD'S FIELDS, BY GROUP (each one is a parameter of this tool, typed and described):
   What to trade: asset_class, option_type, strike, expiry.
   How much: contracts, quantity, bracket_trade_budget, bracket_auto_size, spreads.
   Entry: enter_side, enter_order_type, enter_limit_price, enter_trigger_metric, enter_trigger_operator, enter_trigger_value.
   Exits: order_strategy, bracket_stop_loss_stop_price, bracket_stop_loss_limit_price, bracket_stop_loss_stop_pct, bracket_stop_loss_trailing_pct, bracket_take_profit_limit_price, bracket_take_profit_limit_pct, bracket_price_basis, exit_order_type, bracket_stop_loss_order_type, exit_limit_price, exit_trigger_metric, exit_trigger_operator, exit_trigger_value.
-  Take-profit ladder: bracket_take_profit_levels, bracket_take_profit_loop, bracket_exit_split.
+  Take-profit ladder: bracket_take_profit_levels, bracket_take_profit_loop, bracket_next_day_market, bracket_exit_split.
   Timing: enter_at_time, exit_at_time.
   Linked trades: oco_group, label, cancels_labels, activates_labels.
   Spreads: spread_strategy, spread_side, spread_direction, spread_legs_spec, spread_legs, spread_take_profit_pct, spread_take_profit_price, spread_take_profit_stock, spread_stop, spread_take_profit_close_with, spread_stop_close_with, spread_close_at.
@@ -317,6 +319,7 @@ AUTO SIZING (with a budget only): `auto_size` = {"start": "account", "account_pc
 | `oco_group` | string | no |  |
 | `bracket_take_profit_levels` | array | no |  |
 | `bracket_take_profit_loop` | boolean | no |  |
+| `bracket_next_day_market` | boolean | no |  |
 | `bracket_trade_budget` | number | no |  |
 | `bracket_auto_size` | string | no |  |
 | `bracket_exit_split` | string | no |  |
@@ -505,16 +508,22 @@ ACCOUNT RULE: If the user has more than one connected broker account, you MUST s
 | `take_profit_pct` | number | no |  |
 | `take_profit_price` | number | no |  |
 | `levels` | array | no |  |
+| `add_levels` | array | no |  |
+| `ladder_unit` | string | no |  |
+| `price_basis` | string | no |  |
 
 ## `Trade-Edit-Entry`
 
-🔴 acts. Move the price an order is waiting to enter at, or turn back on an order that was taken off before it filled.
+🔴 acts. Change an order that is still waiting to enter, or turn back on an order that was taken off before it filled.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
 | `trade_id` | string | yes |  |
 | `entry_value` | number | no |  |
 | `turn_back_on` | boolean | no | `false` |
+| `limit_price` | number | no |  |
+| `size` | number | no |  |
+| `budget` | number | no |  |
 
 ## `Trade-Cancel-Entry`
 

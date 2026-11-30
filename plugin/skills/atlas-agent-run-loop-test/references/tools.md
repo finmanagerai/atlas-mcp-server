@@ -132,7 +132,7 @@ Hand in what you decided for one run of a workflow you run yourself. This is a r
 
 WHAT HAPPENS. The trades you name are laid over the workflow's own trade card (a value the card fixes stays as the card has it), checked, and sized. Then, by the workflow's own settings: with "review before it places" on, the run is held for the person to approve, edit or throw away; with it off, the orders go in, in the workflow's broker account, and anyone following the workflow gets the same trade. The run is written to the workflow's log, the person is told, and it counts against the workflow's daily cap. A run that is refused (a field the trade card does not accept, the cap already spent) says so in the log.
 
-IT USES ONE REQUEST of the person's plan every time, including a run that decides to do nothing.
+WHAT IT COSTS: on an analysis workflow one request of the person's plan every time, including a run that decides to do nothing. On a workflow that trades the run itself costs nothing: its trade costs one request when the entry goes in, one at each take-profit and one at the exit.
 
 Because it can place real orders, hand in only what the workflow's instruction and the market actually support. Never invent a size, a budget or a stop the trade card does not carry.
 

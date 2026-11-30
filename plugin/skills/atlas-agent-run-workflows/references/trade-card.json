@@ -206,7 +206,7 @@
       "name": "bracket_stop_loss_stop_price",
       "rule_path": "exit.stop_loss.stop_price",
       "label": "Stop loss trigger price (UNDERLYING)",
-      "help": "For options: UNDERLYING price level (unless bracket_price_basis is \"contract\") — when SPY reaches this, Atlas closes the option at MARKET (or one limit at bracket_stop_loss_limit_price, if set; a limit entry with no stop limit closes as a limit at the stop only on the contract basis). NOT the contract price. For stocks: broker-managed stop trigger on the share price. WHICH SIDE: a stop sits where the trade LOSES — BELOW the entry for long stock / a long CALL / a short put, ABOVE it for short stock / a long PUT / a short call. A long put profits as the underlying FALLS, so its stop is above. A stop on the wrong side is already true at entry and is REJECTED at compile.",
+      "help": "A number, or a FORMULA the author wrote, worked out when the trade fills: E = the price at the fill (\"E-2\" = 2 dollars below it, \"E+2\" for a put, \"E*0.9\"), TP1, TP2... = the ladder's targets; keep a formula exactly as written. For options: UNDERLYING price level (unless bracket_price_basis is \"contract\") — when SPY reaches this, Atlas closes the option at MARKET (or one limit at bracket_stop_loss_limit_price, if set; a limit entry with no stop limit closes as a limit at the stop only on the contract basis). NOT the contract price. For stocks: broker-managed stop trigger on the share price. WHICH SIDE: a stop sits where the trade LOSES — BELOW the entry for long stock / a long CALL / a short put, ABOVE it for short stock / a long PUT / a short call. A long put profits as the underlying FALLS, so its stop is above. A stop on the wrong side is already true at entry and is REJECTED at compile.",
       "kind": "number",
       "placeholder": "0.00",
       "required": false,
@@ -258,7 +258,7 @@
       "name": "bracket_take_profit_limit_price",
       "rule_path": "exit.take_profit.limit_price",
       "label": "Take profit price (UNDERLYING for options, contract for stocks)",
-      "help": "For options: UNDERLYING price level (unless bracket_price_basis is \"contract\") — when SPY reaches this, Atlas sells the option at market, or as a limit when exit_order_type is limit or (exit_order_type left out) the entry was a limit. NOT the contract price. For stocks: broker-managed sell limit on the share price. WHICH SIDE: a target sits where the trade WINS — ABOVE the entry for long stock / a long CALL / a short put, BELOW it for short stock / a long PUT / a short call. A target on the wrong side is already true at entry and is REJECTED at compile.",
+      "help": "A number, or a FORMULA the author wrote, worked out when the trade fills: E = the price at the fill (\"E+2\", \"E-2\" for a put, \"E*1.1\"); keep a formula exactly as written. For options: UNDERLYING price level (unless bracket_price_basis is \"contract\") — when SPY reaches this, Atlas sells the option at market, or as a limit when exit_order_type is limit or (exit_order_type left out) the entry was a limit. NOT the contract price. For stocks: broker-managed sell limit on the share price. WHICH SIDE: a target sits where the trade WINS — ABOVE the entry for long stock / a long CALL / a short put, BELOW it for short stock / a long PUT / a short call. A target on the wrong side is already true at entry and is REJECTED at compile.",
       "kind": "number",
       "placeholder": "0.00",
       "required": false,
@@ -434,6 +434,14 @@
         "field": "order_strategy",
         "equals": "bracket"
       }
+    },
+    {
+      "name": "bracket_next_day_market",
+      "rule_path": "exit.next_day_market",
+      "label": "Next morning, sell the rest at market",
+      "help": "Boolean. When true, a take-profit limit that ended unfilled at the close (a day order) sells the rest of the position at market at the next open, instead of waiting for the price to reach the target again. The author's choice: echo the template value verbatim; never invent it.",
+      "kind": "boolean",
+      "required": false
     },
     {
       "name": "bracket_trade_budget",
@@ -1041,7 +1049,7 @@
       "name": "bracket_stop_loss_stop_price",
       "rule_path": "exit.stop_loss.stop_price",
       "label": "Stop loss trigger price (UNDERLYING)",
-      "help": "For options: UNDERLYING price level (unless bracket_price_basis is \"contract\") — when SPY reaches this, Atlas closes the option at MARKET (or one limit at bracket_stop_loss_limit_price, if set; a limit entry with no stop limit closes as a limit at the stop only on the contract basis). NOT the contract price. For stocks: broker-managed stop trigger on the share price. WHICH SIDE: a stop sits where the trade LOSES — BELOW the entry for long stock / a long CALL / a short put, ABOVE it for short stock / a long PUT / a short call. A long put profits as the underlying FALLS, so its stop is above. A stop on the wrong side is already true at entry and is REJECTED at compile.",
+      "help": "A number, or a FORMULA the author wrote, worked out when the trade fills: E = the price at the fill (\"E-2\" = 2 dollars below it, \"E+2\" for a put, \"E*0.9\"), TP1, TP2... = the ladder's targets; keep a formula exactly as written. For options: UNDERLYING price level (unless bracket_price_basis is \"contract\") — when SPY reaches this, Atlas closes the option at MARKET (or one limit at bracket_stop_loss_limit_price, if set; a limit entry with no stop limit closes as a limit at the stop only on the contract basis). NOT the contract price. For stocks: broker-managed stop trigger on the share price. WHICH SIDE: a stop sits where the trade LOSES — BELOW the entry for long stock / a long CALL / a short put, ABOVE it for short stock / a long PUT / a short call. A long put profits as the underlying FALLS, so its stop is above. A stop on the wrong side is already true at entry and is REJECTED at compile.",
       "kind": "number",
       "placeholder": "0.00",
       "required": false,
@@ -1117,7 +1125,7 @@
       "name": "bracket_take_profit_limit_price",
       "rule_path": "exit.take_profit.limit_price",
       "label": "Take profit price (UNDERLYING for options, contract for stocks)",
-      "help": "For options: UNDERLYING price level (unless bracket_price_basis is \"contract\") — when SPY reaches this, Atlas sells the option at market, or as a limit when exit_order_type is limit or (exit_order_type left out) the entry was a limit. NOT the contract price. For stocks: broker-managed sell limit on the share price. WHICH SIDE: a target sits where the trade WINS — ABOVE the entry for long stock / a long CALL / a short put, BELOW it for short stock / a long PUT / a short call. A target on the wrong side is already true at entry and is REJECTED at compile.",
+      "help": "A number, or a FORMULA the author wrote, worked out when the trade fills: E = the price at the fill (\"E+2\", \"E-2\" for a put, \"E*1.1\"); keep a formula exactly as written. For options: UNDERLYING price level (unless bracket_price_basis is \"contract\") — when SPY reaches this, Atlas sells the option at market, or as a limit when exit_order_type is limit or (exit_order_type left out) the entry was a limit. NOT the contract price. For stocks: broker-managed sell limit on the share price. WHICH SIDE: a target sits where the trade WINS — ABOVE the entry for long stock / a long CALL / a short put, BELOW it for short stock / a long PUT / a short call. A target on the wrong side is already true at entry and is REJECTED at compile.",
       "kind": "number",
       "placeholder": "0.00",
       "required": false,
@@ -1365,7 +1373,7 @@
         "option",
         "spread"
       ],
-      "short": "Several targets: [{pct | price, quantity, stop_after_pct?, stop_after_price?, close_limit_price?}]. On a spread: stop_after_pct is a % of the credit taken / debit paid (0 = break-even), stop_after_price a net."
+      "short": "Several targets: [{pct | price, quantity, stop_after_pct?, stop_after_price?, close_limit_price?}]. A single option or shares: `price` and `stop_after_price` may be a FORMULA instead of a number, worked out when the trade fills: E = the price at the fill, TP1, TP2... = the targets, + - * / and brackets, any case and spaces (\"E+2\", \"E-2\" for a put, \"E*1.1\", \"TP1+1\", \"TP1-0.5\", \"(E+TP1)/2\"). A target builds on an earlier target; a stop on any. On a spread: stop_after_pct is a % of the credit taken / debit paid (0 = break-even), stop_after_price a net."
     },
     {
       "name": "bracket_take_profit_loop",
@@ -1385,6 +1393,22 @@
       ],
       "default": "false",
       "short": "Workflows only: re-run the AI after each target to re-decide the rest."
+    },
+    {
+      "name": "bracket_next_day_market",
+      "rule_path": "exit.next_day_market",
+      "label": "Next morning, sell the rest at market",
+      "help": "Boolean. When true, a take-profit limit that ended unfilled at the close (a day order) sells the rest of the position at market at the next open, instead of waiting for the price to reach the target again. The author's choice: echo the template value verbatim; never invent it.",
+      "kind": "boolean",
+      "required": false,
+      "group": "ladder",
+      "applies_to": [
+        "stock",
+        "option",
+        "spread"
+      ],
+      "default": "false",
+      "short": "true = a take-profit limit that ended unfilled at the close (a day order) sells the rest at market at the next open, instead of waiting for the price to come back."
     },
     {
       "name": "bracket_trade_budget",

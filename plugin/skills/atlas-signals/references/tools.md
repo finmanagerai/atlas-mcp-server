@@ -54,6 +54,7 @@ Takes nothing.
 | `link_mode` | string | no | `""` |
 | `spread` | object | no |  |
 | `auto_size` | object | no |  |
+| `accounts` | array | no |  |
 
 The tool's own description, in full:
 
@@ -263,6 +264,14 @@ Publish one trade idea, called a play, under the user's name: the stock
             case — Atlas uses the broker the user saved for posting. Pass one
             only when they name an account for this play, or when Signal-Broker
             shows they have not saved one.
+        accounts: With trade_for_me, YOUR OWN order on more of your accounts
+            too: [{account_id, contracts} or {account_id, budget_dollars}],
+            each with its own size (a whole count, shares on a stock, or a
+            budget sized at the fill; one or the other per account). The
+            account above (or your saved one) is the main account and keeps
+            the play's size. Example: contracts 2, broker_account_id "A",
+            accounts [{account_id: "B", contracts: 4}] = 2 on A and 4 on B.
+            Only your own order; takers are never affected.
         second_leg: The other trade of a linked pair, as a dict of this tool's
             own fields (symbol, side, asset_class, option_type, strike,
             expiration_date, contracts, entries, targets, stop, tp_unit,

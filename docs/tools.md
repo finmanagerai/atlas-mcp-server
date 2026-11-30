@@ -140,9 +140,9 @@ decide when to ask you first:
 |---|---|---|
 | `Trade-Cancel-Entry` | 🔴 acts | Take an order OFF before it fills. |
 | `Trade-Close` | 🔴 acts | Close a position NOW — everything still open on it, at market. |
-| `Trade-Edit-Entry` | 🔴 acts | Move the price an order is waiting to enter at, or turn back on an order that was taken off before it filled. |
+| `Trade-Edit-Entry` | 🔴 acts | Change an order that is still waiting to enter, or turn back on an order that was taken off before it filled. |
 | `Trade-Edit-Exit` | 🔴 acts | Move a LIVE trade's stop or targets — the pencil on the trade card, from the chat, the CLI or the API. |
-| `Trade-Sell-Part` | 🔴 acts | Sell PART of a position now, at market (e.g. half). |
+| `Trade-Sell-Part` | 🔴 acts | Sell PART of a position now, at market (e.g. half), or at a LIMIT price (your own trade: it waits until the bid reaches the price, then goes as a limit there; the stop… |
 | `Trade-Take-Profit` | 🔴 acts | Sell the NEXT take-profit rung now, without waiting for its price. |
 
 ## Plays (signals)
