@@ -6,7 +6,7 @@ what is possible.
 
 ## `Signal-List`
 
-🟢 reads. Read the plays on the community board, or the private ones.
+🟢 reads. Read the signals on the community board, or the private ones.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
@@ -18,7 +18,7 @@ what is possible.
 
 ## `Signal-Show`
 
-🟢 reads. Show ONE play as a card, the same one the Signals tab renders.
+🟢 reads. Show ONE signal as a card, the same one the Signals tab renders.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
@@ -26,13 +26,13 @@ what is possible.
 
 ## `Signal-Groups`
 
-🟢 reads. List the places you can post a play to, and the groups you follow.
+🟢 reads. List the places you can post a signal to, and the groups you follow.
 
 Takes nothing.
 
 ## `Signal-Pending`
 
-🟢 reads. The plays sent to you that are waiting for your answer: from the groups you pay for or follow with "manual" chosen.
+🟢 reads. The signals sent to you that are waiting for your answer: from the groups you pay for or follow with "manual" chosen.
 
 Takes nothing.
 

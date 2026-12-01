@@ -511,6 +511,10 @@ ACCOUNT RULE: If the user has more than one connected broker account, you MUST s
 | `add_levels` | array | no |  |
 | `ladder_unit` | string | no |  |
 | `price_basis` | string | no |  |
+| `spread_stop` | object | no |  |
+| `spread_take_profit` | object | no |  |
+| `stop_close_with` | string | no |  |
+| `take_profit_close_with` | string | no |  |
 
 ## `Trade-Edit-Entry`
 

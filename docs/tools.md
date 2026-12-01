@@ -145,30 +145,30 @@ decide when to ask you first:
 | `Trade-Sell-Part` | 🔴 acts | Sell PART of a position now, at market (e.g. half), or at a LIMIT price (your own trade: it waits until the bid reaches the price, then goes as a limit there; the stop… |
 | `Trade-Take-Profit` | 🔴 acts | Sell the NEXT take-profit rung now, without waiting for its price. |
 
-## Plays (signals)
+## Signals
 
 | Tool | | What it does |
 |---|---|---|
-| `Signal-Answer` | 🔴 acts | Say yes or no to a play that was sent to you (see Signal-Pending). |
-| `Signal-Broker` | 🟠 changes | See or set the DEFAULT broker account plays go to. |
-| `Signal-Delete` | 🔴 acts | Take down a play you posted, before anybody is in it. |
+| `Signal-Answer` | 🔴 acts | Say yes or no to a signal that was sent to you (see Signal-Pending). |
+| `Signal-Broker` | 🟠 changes | See or set the DEFAULT broker account signals go to. |
+| `Signal-Delete` | 🔴 acts | Take down a signal you posted, before anybody is in it. |
 | `Signal-Discover` | 🟢 reads | Public signal groups other people run, to follow. |
-| `Signal-Filter-Check` | 🟢 reads | Which of the user's own Filter trades a play breaks RIGHT NOW, each in words, before they take it by hand (a too-wide bid/ask spread, a symbol off their list, more open… |
-| `Signal-Follow` | 🔴 acts | Follow a public signal group (or stop following it), and set how its plays are handled for you. |
-| `Signal-Group-Create` | 🟡 adds | Make a new signal group: a place of your own to post plays to. |
+| `Signal-Filter-Check` | 🟢 reads | Which of the user's own Filter trades a signal breaks RIGHT NOW, each in words, before they take it by hand (a too-wide bid/ask spread, a symbol off their list, more… |
+| `Signal-Follow` | 🔴 acts | Follow a public signal group (or stop following it), and set how its signals are handled for you. |
+| `Signal-Group-Create` | 🟡 adds | Make a new signal group: a place of your own to post signals to. |
 | `Signal-Group-Delete` | 🟠 changes | Delete a signal group you own. |
 | `Signal-Group-Performance` | 🟢 reads | Closed-trade performance of ONE signal group: a private group you own or belong to, a public group you follow, or the Community board. |
 | `Signal-Group-Update` | 🔴 acts | Rename a signal group you own, make it public or private, or tag it. visibility "Atlas-public" puts the group under Discover for every Atlas member to follow and read… |
-| `Signal-Groups` | 🟢 reads | List the places you can post a play to, and the groups you follow. |
-| `Signal-List` | 🟢 reads | Read the plays on the community board, or the private ones. |
-| `Signal-My-Order` | 🔴 acts | Change or cancel YOUR OWN order on a play: somebody else's play you took, OR your own play (the author has the same surface). |
-| `Signal-Pending` | 🟢 reads | The plays sent to you that are waiting for your answer: from the groups you pay for or follow with "manual" chosen. |
-| `Signal-Post` | 🔴 acts | Publish one trade idea, called a play, under the user's name: the stock or option contract, the entry price, the profit targets and the stop. |
+| `Signal-Groups` | 🟢 reads | List the places you can post a signal to, and the groups you follow. |
+| `Signal-List` | 🟢 reads | Read the signals on the community board, or the private ones. |
+| `Signal-My-Order` | 🔴 acts | Change or cancel YOUR OWN order on a signal: somebody else's signal you took, OR your own signal (the author has the same surface). |
+| `Signal-Pending` | 🟢 reads | The signals sent to you that are waiting for your answer: from the groups you pay for or follow with "manual" chosen. |
+| `Signal-Post` | 🔴 acts | Publish one trade idea, called a signal, under the user's name: the stock or option contract, the entry price, the profit targets and the stop. |
 | `Signal-Schema` | 🟢 reads | READ THIS BEFORE POSTING OR TAKING A PLAY. |
-| `Signal-Show` | 🟢 reads | Show ONE play as a card, the same one the Signals tab renders. |
-| `Signal-Take` | 🔴 acts | Take a play: place it in YOUR OWN account, now. |
-| `Signal-Trade-Settings` | 🔴 acts | See or change how plays are traded for you: the "Trade settings" of the Signals page, for one group or for everything. |
-| `Signal-Update` | 🔴 acts | Change a play that is still live, instead of posting a second one. |
+| `Signal-Show` | 🟢 reads | Show ONE signal as a card, the same one the Signals tab renders. |
+| `Signal-Take` | 🔴 acts | Take a signal: place it in YOUR OWN account, now. |
+| `Signal-Trade-Settings` | 🔴 acts | See or change how signals are traded for you: the "Trade settings" of the Signals page, for one group or for everything. |
+| `Signal-Update` | 🔴 acts | Change a signal that is still live, instead of posting a second one. |
 
 ## Strategy
 

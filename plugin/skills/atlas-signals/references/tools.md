@@ -12,13 +12,13 @@ Takes nothing.
 
 ## `Signal-Groups`
 
-🟢 reads. List the places you can post a play to, and the groups you follow.
+🟢 reads. List the places you can post a signal to, and the groups you follow.
 
 Takes nothing.
 
 ## `Signal-Post`
 
-🔴 acts. Publish one trade idea, called a play, under the user's name: the stock or option contract, the entry price, the profit targets and the stop.
+🔴 acts. Publish one trade idea, called a signal, under the user's name: the stock or option contract, the entry price, the profit targets and the stop.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
@@ -59,7 +59,7 @@ Takes nothing.
 The tool's own description, in full:
 
 ````text
-Publish one trade idea, called a play, under the user's name: the stock
+Publish one trade idea, called a signal, under the user's name: the stock
     or option contract, the entry price, the profit targets and the stop. It
     is posted to the public community board, or to one of the user's own
     groups.
@@ -223,7 +223,9 @@ Publish one trade idea, called a play, under the user's name: the stock
             quantity is a number, a "40%", or "remaining"; the last level always
             closes what is left. stop_after MOVES THE STOP once that level pays
             — 0 means break-even, 50 means lock in 50 — and stop_after_unit
-            ("pct" default, or "price") says what it is in. Left unsaid, the
+            ("pct" default, "price", or "trail": a REAL trailing stop that
+            starts when the target before it fills, stop_after being the
+            distance in % behind the best price from then on) says what it is in. Left unsaid, the
             levels split the position evenly and the stop does not move.
         stop: Where to get out if it goes wrong. Write it as a positive number;
             it is stored as a loss either way.
@@ -299,7 +301,7 @@ Publish one trade idea, called a play, under the user's name: the stock
 
 ## `Signal-Update`
 
-🔴 acts. Change a play that is still live, instead of posting a second one.
+🔴 acts. Change a signal that is still live, instead of posting a second one.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
@@ -333,7 +335,7 @@ Publish one trade idea, called a play, under the user's name: the stock
 
 ## `Signal-Delete`
 
-🔴 acts. Take down a play you posted, before anybody is in it.
+🔴 acts. Take down a signal you posted, before anybody is in it.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
@@ -341,7 +343,7 @@ Publish one trade idea, called a play, under the user's name: the stock
 
 ## `Signal-List`
 
-🟢 reads. Read the plays on the community board, or the private ones.
+🟢 reads. Read the signals on the community board, or the private ones.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
@@ -353,7 +355,7 @@ Publish one trade idea, called a play, under the user's name: the stock
 
 ## `Signal-Show`
 
-🟢 reads. Show ONE play as a card, the same one the Signals tab renders.
+🟢 reads. Show ONE signal as a card, the same one the Signals tab renders.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
@@ -361,7 +363,7 @@ Publish one trade idea, called a play, under the user's name: the stock
 
 ## `Signal-Take`
 
-🔴 acts. Take a play: place it in YOUR OWN account, now.
+🔴 acts. Take a signal: place it in YOUR OWN account, now.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
@@ -376,7 +378,7 @@ Publish one trade idea, called a play, under the user's name: the stock
 The tool's own description, in full:
 
 ````text
-Take a play: place it in YOUR OWN account, now. Places a real order.
+Take a signal: place it in YOUR OWN account, now. Places a real order.
 
     A LINKED play (see `link` on Signal-Show / Signal-List) is taken as a
     pair: both legs go in, wired so that one filling cancels the other (OCO)
@@ -423,7 +425,7 @@ Take a play: place it in YOUR OWN account, now. Places a real order.
 
 ## `Signal-My-Order`
 
-🔴 acts. Change or cancel YOUR OWN order on a play: somebody else's play you took, OR your own play (the author has the same surface).
+🔴 acts. Change or cancel YOUR OWN order on a signal: somebody else's signal you took, OR your own signal (the author has the same surface).
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
@@ -436,13 +438,13 @@ Take a play: place it in YOUR OWN account, now. Places a real order.
 
 ## `Signal-Pending`
 
-🟢 reads. The plays sent to you that are waiting for your answer: from the groups you pay for or follow with "manual" chosen.
+🟢 reads. The signals sent to you that are waiting for your answer: from the groups you pay for or follow with "manual" chosen.
 
 Takes nothing.
 
 ## `Signal-Answer`
 
-🔴 acts. Say yes or no to a play that was sent to you (see Signal-Pending).
+🔴 acts. Say yes or no to a signal that was sent to you (see Signal-Pending).
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
@@ -457,7 +459,7 @@ Takes nothing.
 
 ## `Signal-Follow`
 
-🔴 acts. Follow a public signal group (or stop following it), and set how its plays are handled for you.
+🔴 acts. Follow a public signal group (or stop following it), and set how its signals are handled for you.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
@@ -471,8 +473,7 @@ Takes nothing.
 The tool's own description, in full:
 
 ````text
-Follow a public signal group (or stop following it), and set how its
-    plays are handled for you.
+Follow a public signal group (or stop following it), and set how its signals are handled for you.
 
     "Import" a whole group of plays: it appears in the user's Signals list as a
     group they read but do not post to, and every play in it can be taken with
@@ -505,7 +506,7 @@ Follow a public signal group (or stop following it), and set how its
 
 ## `Signal-Trade-Settings`
 
-🔴 acts. See or change how plays are traded for you: the "Trade settings" of the Signals page, for one group or for everything.
+🔴 acts. See or change how signals are traded for you: the "Trade settings" of the Signals page, for one group or for everything.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
@@ -530,7 +531,7 @@ Follow a public signal group (or stop following it), and set how its
 
 ## `Signal-Group-Create`
 
-🟡 adds. Make a new signal group: a place of your own to post plays to.
+🟡 adds. Make a new signal group: a place of your own to post signals to.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
@@ -538,7 +539,7 @@ Follow a public signal group (or stop following it), and set how its
 
 ## `Signal-Group-Update`
 
-🔴 acts. Rename a signal group you own, make it public or private, or tag it. visibility "Atlas-public" puts the group under Discover for every Atlas member to follow and read, and sends every play posted to it to the community board as well. "private" (the default every group starts with) takes it back off Discover; people already following keep reading until they stop.
+🔴 acts. Rename a signal group you own, make it public or private, or tag it. visibility "Atlas-public" puts the group under Discover for every Atlas member to follow and read, and sends every signal posted to it to the community board as well. "private" (the default every group starts with) takes it back off Discover; people already following keep reading until they stop.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|

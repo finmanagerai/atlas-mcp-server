@@ -18,6 +18,7 @@
   },
   "section_modes": {
     "trades_mode": "manual | auto (default manual when absent)",
+    "auto_picks": "{ max?: 1-20 tickers a run, from?: [\"SPY\", ...] the only tickers it picks } — auto trades only; absent = no limit",
     "plays_mode": "manual | auto (default manual when absent) — the same for signal plays, stored under `plays`",
     "notes": [
       "manual: the entries in `triggers` ARE the trades. One per ticker, exactly those.",
