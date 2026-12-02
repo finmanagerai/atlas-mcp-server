@@ -3,17 +3,17 @@
 GENERATED from the live server. Do not edit by hand: it is rewritten from
 the same list the server hands to every client, so it cannot fall behind.
 
-215 tools at `https://atlasmcp.finmanagerai.com/mcp`. The names are the
+193 tools at `https://atlasmcp.finmanagerai.com/mcp`. The names are the
 ones your client shows (some add a prefix of their own, such as `mcp__atlas__`).
 
 Each tool says what it can do at its worst, and your client uses that to
 decide when to ask you first:
 
-- 🟢 **reads** (110): looks something up and changes nothing.
-- 🟡 **adds** (31): makes something new of yours (a preview, a
+- 🟢 **reads** (102): looks something up and changes nothing.
+- 🟡 **adds** (27): makes something new of yours (a preview, a
   folder, a copy) and touches nothing else.
-- 🟠 **changes** (38): changes or removes something of yours.
-- 🔴 **acts** (36): can send or change a real order, start a run,
+- 🟠 **changes** (29): changes or removes something of yours.
+- 🔴 **acts** (35): can send or change a real order, start a run,
   or change what other people see. Only on your say-so.
 
 ## Stocks
@@ -39,9 +39,8 @@ decide when to ask you first:
 
 | Tool | | What it does |
 |---|---|---|
+| `Greek-Exposure` | 🟢 reads | Net gamma / delta / vanna / theta exposure DATA (no chart) for one symbol: the open-interest-weighted numbers per strike. |
 | `Greek-Exposure-Heatmap` | 🟢 reads | Greek exposure heatmaps for one symbol — pick which Greeks to render. |
-| `Greek-Exposure-Multi-Expiration` | 🟢 reads | Net Gamma / Delta / Vanna / Theta exposure DATA grid (no chart) across MULTIPLE expirations for one symbol — the OI-weighted per-strike numbers. |
-| `Greek-Exposure-Single-Expiration` | 🟢 reads | NET Greek exposure grid for exactly ONE expiration (one chain fetch). |
 | `Net-Exposure-Charts` | 🟢 reads | Net exposure bar charts for one symbol — pick which metrics to render. |
 | `Put-Call-Ratio` | 🟢 reads | Call vs put OPEN INTEREST (plus today's volume) for one symbol, over an expiry window and a strike window, read as who LEADS and by how much. |
 
@@ -155,10 +154,9 @@ decide when to ask you first:
 | `Signal-Discover` | 🟢 reads | Public signal groups other people run, to follow. |
 | `Signal-Filter-Check` | 🟢 reads | Which of the user's own Filter trades a signal breaks RIGHT NOW, each in words, before they take it by hand (a too-wide bid/ask spread, a symbol off their list, more… |
 | `Signal-Follow` | 🔴 acts | Follow a public signal group (or stop following it), and set how its signals are handled for you. |
+| `Signal-Group-Change` | 🔴 acts | Change or delete one of the person's signal groups. |
 | `Signal-Group-Create` | 🟡 adds | Make a new signal group: a place of your own to post signals to. |
-| `Signal-Group-Delete` | 🟠 changes | Delete a signal group you own. |
 | `Signal-Group-Performance` | 🟢 reads | Closed-trade performance of ONE signal group: a private group you own or belong to, a public group you follow, or the Community board. |
-| `Signal-Group-Update` | 🔴 acts | Rename a signal group you own, make it public or private, or tag it. visibility "Atlas-public" puts the group under Discover for every Atlas member to follow and read… |
 | `Signal-Groups` | 🟢 reads | List the places you can post a signal to, and the groups you follow. |
 | `Signal-List` | 🟢 reads | Read the signals on the community board, or the private ones. |
 | `Signal-My-Order` | 🔴 acts | Change or cancel YOUR OWN order on a signal: somebody else's signal you took, OR your own signal (the author has the same surface). |
@@ -205,14 +203,8 @@ decide when to ask you first:
 | `Workflow-Duplicate` | 🟡 adds | Duplicate a workflow into your library — YOUR OWN, or any shared one. |
 | `Workflow-Export` | 🟢 reads | Export a workflow's full flow graph + markdown rendering. |
 | `Workflow-Files` | 🟠 changes | The files one of the person's workflows keeps: what its calculations saved (Python code, tables, charts, notes). |
-| `Workflow-Folder-Create` | 🟡 adds | Create a workflow folder to organize your Workflows list. |
-| `Workflow-Folder-Disband` | 🟠 changes | Disband (delete) a folder. |
-| `Workflow-Folder-Discover` | 🟢 reads | Folders of workflows other people have shared. |
-| `Workflow-Folder-Import` | 🟡 adds | Import a shared folder: you get your own copy of every shared workflow in it, in a folder of your own. |
-| `Workflow-Folder-List` | 🟢 reads | List your workflow folders and which workflows are filed in each. |
-| `Workflow-Folder-Move` | 🟠 changes | File one or more of your workflows into a folder. |
-| `Workflow-Folder-Remove` | 🟠 changes | Remove one or more workflows from a folder. |
-| `Workflow-Folder-Update` | 🔴 acts | Rename, recolour or reorder a workflow folder, or change who can see it. |
+| `Workflow-Folder-Change` | 🔴 acts | Make, change, share, file into or take apart the person's workflow folders, or import a shared folder. |
+| `Workflow-Folders` | 🟢 reads | The person's workflow folders, and folders others have shared. |
 | `Workflow-Follow` | 🟠 changes | Stop following a workflow's author, or follow them again. |
 | `Workflow-History` | 🟠 changes | A workflow's earlier versions, and going back to one. |
 | `Workflow-Import` | 🟡 adds | Clone a workflow into the caller's account — their OWN, or any public/unlisted one. |
@@ -224,8 +216,7 @@ decide when to ask you first:
 | `Workflow-Performance` | 🟢 reads | Closed-trade performance for one workflow the caller owns. |
 | `Workflow-Preview` | 🟢 reads | Preview a new workflow, or changes to an existing one, without saving anything. |
 | `Workflow-Proposal-Comment` | 🟡 adds | Leave feedback on a suggested change. |
-| `Workflow-Proposal-List` | 🟢 reads | List the changes people have suggested to a workflow. |
-| `Workflow-Proposal-Show` | 🟢 reads | Read one suggested change in full, with both sides of the diff. `base` is what the workflow said when the suggestion was written, `proposed` is what it would say, and… |
+| `Workflow-Proposals` | 🟢 reads | Changes proposed to a workflow: list them (workflow_id) or show one (proposal_id). |
 | `Workflow-Restore` | 🔴 acts | Turn a PAUSED workflow back on. |
 | `Workflow-Review` | 🔴 acts | A workflow set to "review before it places" holds each run until somebody approves it. |
 | `Workflow-Run` | 🔴 acts | Run one of the caller's workflows once, now, instead of waiting for its schedule or alert. |
@@ -239,9 +230,12 @@ decide when to ask you first:
 |---|---|---|
 | `Arrange-Tabs` | 🟠 changes | The order of the tabs in the person's website and phone apps, and the ones they put under More: list them, set one bar's, or put a bar back to how it came. |
 | `Get-Instructions` | 🟢 reads | Read the signed-in user's saved instructions (read-only). |
+| `Money-Guards` | 🟠 changes | The person's own money guards in one place: the daily loss limit and the drawdown cap per workflow, and holding their new entries for the rest of today. |
 | `Side-Panel-Widgets` | 🟠 changes | The widgets in the person's side panel on the website and the phone apps, under Recents: list them, add one, change one, remove one, or move one. |
 | `Subscription-Status` | 🟢 reads | Get the authenticated user's subscription tier, monthly usage, remaining requests, and limits. |
 | `Support-Report` | 🟡 adds | Tell the Atlas team about a problem the person hit, so they can fix it. |
+| `Watch` | 🔴 acts | Watch a position on a plan the person agreed to, change or stop a watch, and set how much Atlas speaks up about watched positions. |
+| `Watch-List` | 🟢 reads | What Atlas is watching for the person, each with its plan, plus their level, check interval, muted tickers and anything paused today. |
 
 ## Memory
 
@@ -250,14 +244,8 @@ decide when to ask you first:
 | `Chat-Continue` | 🟠 changes | Send words into ONE of the person's existing chats, as if they had typed them there, so it carries on with its work: a chat on the Atlas website, or a project chat on… |
 | `Chat-Recent` | 🟢 reads | The person's chats that were active in the last few hours, everywhere: on the Atlas website and, while they have Memory sharing switched on (Profile, Memory), the… |
 | `Computer-Session` | 🟠 changes | Open a working session, on the Atlas website or on one of the person's own computers (Atlas Studio), and hand it a job, the way a lead hands a colleague a brief: a NEW… |
-| `Memory-Check-Already-Remembered` | 🟢 reads | Check whether something is already remembered, before you write it. |
-| `Memory-Forget` | 🟠 changes | Forget one memory because it is wrong or out of date. |
-| `Memory-Housekeeping` | 🟡 adds | The Account Manager's nightly tidy-up of the person's memory and temporary files (after 3 AM in their own time zone): duplicates merged, out-of-date and contradicted… |
-| `Memory-List` | 🟢 reads | Everything Atlas remembers about the signed-in person, by tier (short term: hours; long term: weeks; permanent: kept), with how full each tier is, who stored each… |
-| `Memory-Recall` | 🟢 reads | What Atlas remembers about the signed-in person that bears on a question. |
-| `Memory-Restore` | 🟡 adds | Bring back a memory that was forgotten. |
-| `Memory-Update` | 🟠 changes | Change one memory: its words, its importance (1 to 10), where it is kept (short / long / permanent), its kind, its key, its project, or pin it so nothing automatic ever… |
-| `Memory-Write` | 🟠 changes | Keep something durable about the signed-in person: a correction they made, a preference, a fact about them or their trading. |
+| `Memory` | 🟢 reads | What Atlas remembers about the signed-in person. |
+| `Memory-Change` | 🟠 changes | Write, change, forget or bring back what Atlas remembers about the person, and its nightly tidy-up. |
 | `Sessions-Search` | 🟢 reads | Find what was said in the person's past conversations on their own computers: "what did we decide last week on my laptop", "continue what I was doing at home". |
 
 ## Search
@@ -289,10 +277,7 @@ decide when to ask you first:
 
 | Tool | | What it does |
 |---|---|---|
-| `Atlas-Agent-Guide` | 🟢 reads | READ THIS FIRST, BEFORE YOU USE ANY OTHER ATLAS TOOL. |
-| `Atlas-Guide-Index` | 🟢 reads | The Atlas guide's table of contents — every topic, grouped, with the id and link for each. |
-| `Atlas-Guide-Read` | 🟢 reads | Read one topic of the Atlas guide in full, by its id (from Atlas-Guide-Index or Atlas-Guide-Search). |
-| `Atlas-Guide-Search` | 🟢 reads | Search the Atlas guide for a word or phrase and get back the topics that mention it, each with the whole paragraphs that hold the words (never a cut excerpt) and a link. |
+| `Atlas-Guide` | 🟢 reads | The Atlas guide: how Atlas, the app and each feature work, and how to do something in it. |
 
 ## Other
 
@@ -306,12 +291,9 @@ decide when to ask you first:
 | `Agent-Task-Discover` | 🟢 reads | Agents other people shared in the agent marketplace: title, what each does, who shared it (their public name), its files and how many took it. |
 | `Agent-Task-Duplicate` | 🟡 adds | Make a copy of one of the person's agents: the same job, wakes, limits, script and every file in its folder, under a new name, with its own chat and Activity. |
 | `Agent-Task-Files` | 🟠 changes | Read, edit, test and fix the person's own Atlas agents: the files each agent keeps in its folder (Files > Tasks/<agent>/): check.py (the script Atlas runs for it every… |
-| `Agent-Task-Hold-Entries` | 🟠 changes | Hold or let through the person's NEW entries for the rest of today (New York): the step a tracker's "No new entries" / "Pause it" button asks for, and what a tracker… |
 | `Agent-Task-Import` | 🟡 adds | Take an agent from the agent marketplace: it becomes one of the person's own agents with its job, script and files. |
 | `Agent-Task-Learn` | 🟠 changes | A task changes ITSELF from its own person's feedback (its Learning specialist): its job text or its check script, kept so it can be undone. |
-| `Agent-Task-Level` | 🟠 changes | How much Atlas speaks up about watched positions: the level (protect, balanced or quiet), how often prices are checked (5 to 10 seconds), and tickers to stay quiet about. |
 | `Agent-Task-List` | 🟢 reads | The trackers the person keeps (the small checks Buddy runs for them): each one's name, what it watches, its tickers and bar size, how often it runs and whether it is… |
-| `Agent-Task-Loss-Limits` | 🟠 changes | Set, clear or read the signed-in person's own money guards, and resume what they paused: a daily loss limit ("stop me at $500 a day") and a drawdown cap per workflow (%… |
 | `Agent-Task-Manage` | 🟠 changes | Everything Atlas does by itself for this person, as one list of tasks: the morning brief, the evening check-in, and each tracker. |
 | `Agent-Task-Publish` | 🟡 adds | Put a PUBLIC copy of one of the person's agents in the agent marketplace, so others can take it, WITHOUT the person's details. |
 | `Agent-Task-Save-Code` | 🟠 changes | Keep a tracker in the person's files so Buddy runs it by itself; when its check fires, the person is told in their chat and on their phone in the tracker's own title and… |
@@ -320,10 +302,6 @@ decide when to ask you first:
 | `Agent-Task-Templates` | 🟢 reads | Starting files for trackers (the small checks Buddy runs for the person): give back, near the stop, near a target, a fast drop, expiry, no plan, a daily loss, a… |
 | `Agent-Task-Test` | 🟢 reads | Test a tracker (a small Python check the chat writes for the person) on today's bars, and show what it would have caught: each bar of today's session is handed to its… |
 | `Agent-Task-Update` | 🔴 acts | Change a task: its title, its job (prompt), what wakes it, what it may use, its own limits, what trades it leaves alone, or its state (on / stopped / building). |
-| `Agent-Task-Watch-Change` | 🔴 acts | Change the plan of something Atlas is watching ("be quieter on NVDA", "you can close it yourself next time"). |
-| `Agent-Task-Watch-List` | 🟢 reads | What Atlas is watching for the person, each with its plan, plus their level, check interval, muted tickers and anything paused today. |
-| `Agent-Task-Watch-Set` | 🔴 acts | Watch a position on a plan the person AGREED to, and write back to them in this chat when it matters (gave back, near the stop or a target, a fast drop, expiry). |
-| `Agent-Task-Watch-Stop` | 🟠 changes | Stop watching a position: Atlas stops writing about it. |
 | `Agents-Open` | 🟢 reads | Show the person's agents: each one's name, when it runs, what it has said lately and its specialists, READ ONLY. |
 | `Browser-Act` | 🟡 adds | Do one thing on the page a browser session is on, then read it again, as a person with a mouse and keys would: click, right_click, double_click, hover, drag (one thing… |
 | `Browser-Close` | 🟡 adds | Close a browser session (or all of the person's), which also lifts the pause on trading tools once none is open. |

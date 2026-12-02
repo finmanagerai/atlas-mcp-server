@@ -1,4 +1,4 @@
-# The tools behind this skill (34)
+# The tools behind this skill (33)
 
 GENERATED from the live server; do not edit by hand. Every field each
 tool accepts. Nothing here is required unless the table says so: it is
@@ -443,24 +443,15 @@ histogram has material to aggregate without a second call.
 | `to_date` | string | no |  |
 | `include_greeks` | boolean | no | `true` |
 
-## `Greek-Exposure-Single-Expiration`
+## `Greek-Exposure`
 
-🟢 reads. NET Greek exposure grid for exactly ONE expiration (one chain fetch).
-
-| Field | Type | Needed | Default |
-|---|---|---|---|
-| `symbol` | string | yes |  |
-| `expiration` | string | yes |  |
-
-## `Greek-Exposure-Multi-Expiration`
-
-🟢 reads. Net Gamma / Delta / Vanna / Theta exposure DATA grid (no chart) across MULTIPLE expirations for one symbol — the OI-weighted per-strike numbers.
+🟢 reads. Net gamma / delta / vanna / theta exposure DATA (no chart) for one symbol: the open-interest-weighted numbers per strike.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
 | `symbol` | string | yes |  |
-| `num_expirations` | integer | no | `5` |
 | `expiration` | string | no |  |
+| `num_expirations` | integer | no |  |
 | `from_expiration` | string | no |  |
 | `to_expiration` | string | no |  |
 | `expiration_range` | string | no |  |

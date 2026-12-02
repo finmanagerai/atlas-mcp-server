@@ -1,4 +1,4 @@
-# The tools behind this skill (21)
+# The tools behind this skill (20)
 
 GENERATED from the live server; do not edit by hand. Every field each
 tool accepts. Nothing here is required unless the table says so: it is
@@ -393,29 +393,28 @@ Only the workflow's author has a journal: copies read the author's rather than k
 | `workflow_id` | string | yes |  |
 | `follow` | boolean | no | `true` |
 
-## `Workflow-Folder-List`
+## `Workflow-Folders`
 
-🟢 reads. List your workflow folders and which workflows are filed in each.
-
-Takes nothing.
-
-## `Workflow-Folder-Create`
-
-🟡 adds. Create a workflow folder to organize your Workflows list.
+🟢 reads. The person's workflow folders, and folders others have shared.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
-| `name` | string | yes |  |
+| `action` | string | no | `"list"` |
+| `folder_id` | string | no |  |
+
+## `Workflow-Folder-Change`
+
+🔴 acts. Make, change, share, file into or take apart the person's workflow folders, or import a shared folder.
+
+| Field | Type | Needed | Default |
+|---|---|---|---|
+| `action` | string | yes |  |
+| `group_id` | string | no |  |
+| `folder_id` | string | no |  |
+| `name` | string | no |  |
 | `color` | string | no |  |
-| `workflow_id` | string | no | `""` |
-| `workflow_ids` | array | no |  |
-
-## `Workflow-Folder-Move`
-
-🟠 changes. File one or more of your workflows into a folder.
-
-| Field | Type | Needed | Default |
-|---|---|---|---|
-| `group_id` | string | yes |  |
-| `workflow_id` | string | no | `""` |
+| `sort_order` | integer | no |  |
+| `visibility` | string | no |  |
+| `tags` | array | no |  |
+| `workflow_id` | string | no |  |
 | `workflow_ids` | array | no |  |

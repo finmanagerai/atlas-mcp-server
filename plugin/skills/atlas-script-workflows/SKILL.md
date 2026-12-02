@@ -285,7 +285,7 @@ nothing sends nothing.
 import atlas
 
 view = atlas.ask("Where is SPY's largest gamma strike for today's expiration, and is price above it? One line.",
-                 tools=["Greek-Exposure-Single-Expiration", "Stock-Quote"])
+                 tools=["Greek-Exposure", "Stock-Quote"])
 both = atlas.ask("Summarise today's NVDA flow in two lines.", results=True)   # {"text", "results"}
 ```
 

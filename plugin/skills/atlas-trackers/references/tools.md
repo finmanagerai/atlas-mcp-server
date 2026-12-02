@@ -129,17 +129,21 @@ Takes nothing.
 |---|---|---|---|
 | `name` | string | yes |  |
 
-## `Agent-Task-Hold-Entries`
+## `Money-Guards`
 
-🟠 changes. Hold or let through the person's NEW entries for the rest of today (New York): the step a tracker's "No new entries" / "Pause it" button asks for, and what a tracker kept with may_act does by itself.
+🟠 changes. The person's own money guards in one place: the daily loss limit and the drawdown cap per workflow, and holding their new entries for the rest of today.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
-| `action` | string | no | `"list"` |
+| `action` | string | no | `"read"` |
+| `daily_loss_limit_dollars` | number | no |  |
+| `drawdown_cap_pct` | number | no |  |
+| `workflow` | string | no |  |
+| `which` | string | no |  |
 | `workflow_ids` | array | no |  |
-| `workflow_id` | string | no | `""` |
+| `workflow_id` | string | no |  |
 
-## `Agent-Task-Watch-List`
+## `Watch-List`
 
 🟢 reads. What Atlas is watching for the person, each with its plan, plus their level, check interval, muted tickers and anything paused today.
 

@@ -14,6 +14,7 @@
     "Signal-Broker",
     "Signal-Delete",
     "Signal-Follow",
+    "Signal-Group-Change",
     "Signal-Group-Create",
     "Signal-Group-Delete",
     "Signal-Group-Update",

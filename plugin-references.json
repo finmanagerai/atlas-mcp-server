@@ -21,8 +21,7 @@
         "Option-Expiration-Dates",
         "Historical-Options-Chain",
         "Historical-Contract-Greeks",
-        "Greek-Exposure-Single-Expiration",
-        "Greek-Exposure-Multi-Expiration",
+        "Greek-Exposure",
         "Greek-Exposure-Heatmap",
         "Net-Exposure-Charts",
         "Earnings-Calendar",
@@ -62,9 +61,8 @@
         "Workflow-Discover",
         "Workflow-Import",
         "Workflow-Follow",
-        "Workflow-Folder-List",
-        "Workflow-Folder-Create",
-        "Workflow-Folder-Move"
+        "Workflow-Folders",
+        "Workflow-Folder-Change"
       ],
       "full": [
         "Workflow-Create",
@@ -92,7 +90,7 @@
         "Signal-Follow",
         "Signal-Trade-Settings",
         "Signal-Group-Create",
-        "Signal-Group-Update",
+        "Signal-Group-Change",
         "Signal-Group-Performance"
       ],
       "full": [
@@ -233,7 +231,7 @@
         "Options-Chain",
         "Spread-Quote",
         "Options-Flow",
-        "Greek-Exposure-Single-Expiration"
+        "Greek-Exposure"
       ],
       "full": [
         "Workflow-Create",
@@ -252,8 +250,8 @@
         "Agent-Task-Save-Code",
         "Agent-Task-List",
         "Agent-Task-Delete",
-        "Agent-Task-Hold-Entries",
-        "Agent-Task-Watch-List",
+        "Money-Guards",
+        "Watch-List",
         "Account-Activity"
       ],
       "full": [
@@ -326,7 +324,7 @@
             "Options-Chain",
             "Spread-Quote",
             "Options-Flow",
-            "Greek-Exposure-Single-Expiration"
+            "Greek-Exposure"
           ],
           "full": [
             "Workflow-Create",

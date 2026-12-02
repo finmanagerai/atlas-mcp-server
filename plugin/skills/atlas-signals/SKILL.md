@@ -180,7 +180,7 @@ sets the owner's OWN order on the plays they post there, with
 - `Signal-Trade-Settings` reads and saves the person's defaults: which
   account, the budget for one trade (`max_per_trade`), and per group the
   breaker and `trade_filters` (above).
-- `Signal-Group-Create`, `Signal-Group-Update` and `Signal-Group-Performance`
+- `Signal-Group-Create`, `Signal-Group-Change` and `Signal-Group-Performance`
   are for a group the person runs.
 
 ## Once a play is a trade

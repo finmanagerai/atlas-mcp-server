@@ -28,7 +28,7 @@ everything.
 | One option's price and greeks | `Single-Option-Quote` (one or several contracts) |
 | The whole chain | `Options-Chain`; which dates exist, `Option-Expiration-Dates` |
 | A chain or a contract on a past date | `Historical-Options-Chain`, `Historical-Contract-Greeks` |
-| Where is dealer exposure concentrated? | `Greek-Exposure-Single-Expiration` (one date), `Greek-Exposure-Multi-Expiration` (a range), `Greek-Exposure-Heatmap` and `Net-Exposure-Charts` (as pictures) |
+| Where is dealer exposure concentrated? | `Greek-Exposure` (one date with `expiration`, or several), `Greek-Exposure-Heatmap` and `Net-Exposure-Charts` (as pictures) |
 | Earnings, financials, estimates | `Earnings-Calendar`, `Earnings-Dates`, `Financial-Metrics`, `Income-Statement`, `Balance-Sheet`, `EPS-Estimates`, `Revenue-Estimates`, `Analyst-Price-Targets` |
 | Filings and who owns it | `SEC-Filings`, `Insider-Transactions`, `Institutional-Holders` |
 | News and anything happening now | `Web-Search` |
@@ -58,7 +58,7 @@ everything.
 - "Which has more flow: PANW, CRWD or NET?"
   → `Options-Flow` with `symbols: ["PANW", "CRWD", "NET"]`
 - "Where is the biggest gamma level on SPY today, and is price above it?"
-  → `Greek-Exposure-Single-Expiration` for today's expiry, then `Stock-Quote`
+  → `Greek-Exposure` for today's expiry, then `Stock-Quote`
 - "Give me the picture on AAPL before earnings."
   → `Earnings-Dates`, `Multi-Timeframe-Price-Overview`, `EPS-Estimates`,
     `Options-Flow` with `symbol: "AAPL"`

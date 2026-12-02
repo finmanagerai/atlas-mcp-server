@@ -537,16 +537,18 @@ Follow a public signal group (or stop following it), and set how its signals are
 |---|---|---|---|
 | `name` | string | yes |  |
 
-## `Signal-Group-Update`
+## `Signal-Group-Change`
 
-🔴 acts. Rename a signal group you own, make it public or private, or tag it. visibility "Atlas-public" puts the group under Discover for every Atlas member to follow and read, and sends every signal posted to it to the community board as well. "private" (the default every group starts with) takes it back off Discover; people already following keep reading until they stop.
+🔴 acts. Change or delete one of the person's signal groups.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
+| `action` | string | yes |  |
 | `group_id` | string | yes |  |
-| `name` | string | no | `""` |
-| `visibility` | string | no | `""` |
+| `name` | string | no |  |
+| `visibility` | string | no |  |
 | `tags` | array | no |  |
+| `stop_subscribers` | boolean | no |  |
 
 ## `Signal-Group-Performance`
 

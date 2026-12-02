@@ -39,7 +39,7 @@ ones in [tools.md](tools.md).
 
 > Where is the largest gamma level on SPY today, and is price above it?
 
-→ `Greek-Exposure-Single-Expiration`, `Stock-Quote`
+→ `Greek-Exposure`, `Stock-Quote`
 
 > Chart NVDA, AMD and AVGO side by side for the last year.
 

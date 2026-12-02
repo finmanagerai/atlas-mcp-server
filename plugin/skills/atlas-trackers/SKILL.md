@@ -156,7 +156,7 @@ happened and leave the choice to them.
 `do` holds NEW entries for the rest of the New York day: all of them, or one
 workflow's (`True` = the workflow of the trade it is about). It happens only
 for a tracker kept with `may_act: true`, set only after the person said yes.
-It never closes anything. `Agent-Task-Hold-Entries` lists or lifts a hold.
+It never closes anything. `Money-Guards` lists or lifts a hold.
 
 ## Saving
 

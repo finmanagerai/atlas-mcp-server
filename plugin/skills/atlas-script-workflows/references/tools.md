@@ -438,11 +438,15 @@ Takes nothing.
 | `to_time` | string | no |  |
 | `theme` | string | no | `"dark"` |
 
-## `Greek-Exposure-Single-Expiration`
+## `Greek-Exposure`
 
-🟢 reads. NET Greek exposure grid for exactly ONE expiration (one chain fetch).
+🟢 reads. Net gamma / delta / vanna / theta exposure DATA (no chart) for one symbol: the open-interest-weighted numbers per strike.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
 | `symbol` | string | yes |  |
-| `expiration` | string | yes |  |
+| `expiration` | string | no |  |
+| `num_expirations` | integer | no |  |
+| `from_expiration` | string | no |  |
+| `to_expiration` | string | no |  |
+| `expiration_range` | string | no |  |

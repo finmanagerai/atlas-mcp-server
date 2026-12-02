@@ -51,6 +51,12 @@ Create a streaming alert that DMs the user on Discord (and optionally
         runs a workflow / arms a trigger / places an order) when a condition
         matches.
 
+        IT WORKS AT ONCE: an alert made during (or before) the session can fire
+        that same day, from the next reading after it is made: it never fires on
+        what the market was already doing when it was made (a level must be
+        CROSSED after it). One made after the close starts at the next session.
+        conditions.fire_same_day: false keeps the old wait for the next day.
+
         REAL-TIME WATCHING: price and contract_price alerts are judged on Atlas's
         live feed every few seconds. When the person asks to be TOLD about a
         price ("tell me when NVDA drops 3% in 15 minutes", "alert me when SPY
