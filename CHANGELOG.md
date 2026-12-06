@@ -4,11 +4,20 @@ All notable changes to the public Atlas MCP registry artifacts in this repositor
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## Plugin 1.4.0 — 2026-12-06
 
 ### Added
+- `atlas-agents`: the three agents to offer (Risk Manager, Account Manager, Market Analyst), adding one in a sentence, and when a job is an agent and when it is a workflow. In both archives.
+- `atlas-trackers`: an agent with a job title that watches for the person, in their account or on their computer; ready-made roles, the checks it builds from templates, and how it learns the person.
+- `atlas-agent-learning`: teaching or fixing an Atlas agent from any coding agent: its files, a dry run, a change saved through its test, its own short notes, and its specialists.
 - `atlas-backtest`: a plain request ("test if moving average crosses work on SPY") turned into an honest backtest. The plan to show first (exact rules, a period with a fall and a rise, the last 30% held back, costs on every buy and sell, no look-ahead, at least 30 trades, buying and holding as the baseline, a few scenarios), bars from `Price-Data-OHLCV`, up to 5 scenarios at once on the person's computer or one after another in a script workflow test, a look-ahead check that can be run, and the results page. In both archives.
 - `atlas-script-workflows`: a workflow decided by a Python script instead of a model. Creating one with its script, the dry run (`Workflow-Run` with `test`) and what it answers, fixing the script with `Workflow-Files`, giving it its alert or schedule, and reading its runs and checks. The `atlas` module with examples: reading prices, bars, chains, spreads and options flow with `atlas.call`; a stock, an option and an iron condor with `atlas.trade`; several broker accounts; `atlas.notify`; `atlas.ask`; settings. The libraries on Atlas's runner (written from the runner's own list), its limits, `checks.py`, and the errors a run can fail with. The ChatGPT and Codex archive has it without the trades.
+
+### Changed
+- Auto sizing can pause after a number of trades: `pause_loss` and `pause_profit` take unit `trades` beside `usd` and `pct` ("after 2 losses stop for the day" = `pause_loss {amount: 2, unit: 'trades'}`), and come back the next day unless `resume` says otherwise. On workflows and signals alike.
+- A share order placed in the extended hours lives to its session's end, so a stock can be traded overnight.
+- The tool list is 195 tools: 33 single-purpose tools became 11 with an `action` (Watch, Watch-List, Money-Guards, Memory, Memory-Change, Atlas-Guide, Greek-Exposure, Signal-Group-Change, Workflow-Folders, Workflow-Folder-Change, Workflow-Proposals). The old names still answer.
+- Trade settings on workflows and owned signal groups; a filter check before a hand take; several broker accounts on one trade, each with its own budget; exits as formulas (`E+2`, `TP1-1`); the trade card on every skill, written from the live server.
 
 ## Plugin 1.3.1 — 2026-10-14
 

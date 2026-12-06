@@ -75,6 +75,7 @@ Read, edit, test and fix the person's own Atlas agents: the files each
 | `computer` | string | no | `""` |
 | `project` | string | no | `""` |
 | `confirmed_by_person` | boolean | no | `false` |
+| `route` | object | no |  |
 
 The tool's own description, in full:
 
@@ -82,7 +83,8 @@ The tool's own description, in full:
 An agent's specialists: list them, spin one up for a job, write what it
     did, and clean it up when the job is done. Every agent has its standing
     specialists (Position watcher, SPX, Learning ...); these are extra ones,
-    named by their job, at most 8 per agent.
+    named by their job, at most the agent's own limit (max_specialists, 1-8;
+    8 when not set). A spawned specialist thinks beside its agent.
 
     - spawn: name, job (the whole brief: what to do, what done looks like).
       In the cloud it starts at once (its agent thinks with the job in front).
@@ -105,6 +107,12 @@ An agent's specialists: list them, spin one up for a job, write what it
         computer: for spawn, a computer of the person's (name or id) to work on.
         project: for spawn on a computer, a project there to work in.
         confirmed_by_person: for spawn on a computer, true only after the person said yes.
+        route: for spawn, a Discord call handed to it: {"message_id": "<the
+            call's message id>", "follow": "author" (that author's next
+            messages in that channel today go to it too) or "chain" (only
+            replies to it, its edits and deletions)}. From then on those
+            messages go to the specialist, not to the agent; the route ends
+            when it is cleaned up.
 ````
 
 ## `Agent-Task-Test`
@@ -155,3 +163,5 @@ An agent's specialists: list them, spin one up for a job, write what it
 | `description` | string | no |  |
 | `exclude` | string | no |  |
 | `needs` | string | no |  |
+| `max_specialists` | integer | no |  |
+| `router` | boolean | no |  |

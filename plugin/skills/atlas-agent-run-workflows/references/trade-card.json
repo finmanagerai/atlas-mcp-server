@@ -1374,7 +1374,7 @@
         "option",
         "spread"
       ],
-      "short": "Several targets: [{pct | price, quantity, stop_after_pct?, stop_after_price?, close_limit_price?}]. A single option or shares: `price` and `stop_after_price` may be a FORMULA instead of a number, worked out when the trade fills: E = the price at the fill, TP1, TP2... = the targets, + - * / and brackets, any case and spaces (\"E+2\", \"E-2\" for a put, \"E*1.1\", \"TP1+1\", \"TP1-0.5\", \"(E+TP1)/2\"). A target builds on an earlier target; a stop on any. On a spread: stop_after_pct is a % of the credit taken / debit paid (0 = break-even), stop_after_price a net."
+      "short": "Several targets: [{pct | price, quantity, stop_after_pct? | stop_after_price? | stop_after_trailing_pct?, close_limit_price?}]. One stop move per level, from when the level before fills: stop_after_trailing_pct = a real trailing stop that % behind the best price (\"trail 5% after TP1\" = 5 on level 2). A single option or shares: `price` and `stop_after_price` may be a FORMULA instead of a number, worked out when the trade fills: E = the price at the fill, TP1, TP2... = the targets, + - * / and brackets, any case and spaces (\"E+2\", \"E-2\" for a put, \"E*1.1\", \"TP1+1\", \"TP1-0.5\", \"(E+TP1)/2\"). A target builds on an earlier target; a stop on any. On a spread: stop_after_pct is a % of the credit taken / debit paid (0 = break-even), stop_after_price a net."
     },
     {
       "name": "bracket_take_profit_loop",
