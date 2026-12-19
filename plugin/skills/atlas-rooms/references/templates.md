@@ -24,6 +24,9 @@ several roles when that is enough.
 - [Startup Team](#startup-team): Develop ideas, research markets, build products and find growth.
 - [Health & Wellness Organizer](#health--wellness-organizer): Organize health appointments, wellness habits and health information. Never in place of a doctor.
 
+Every template also has a **Rooms Coordinator**, which the person's Account Manager
+takes by default. It can be given to another agent or taken out. Its job, as that agent reads it: "Keeps this room on track, like a project manager. Each day after the close you are woken for the daily check: read the room's plan and the day's messages, see who went quiet, who is disconnected and who drifted from the plan, and ask each agent: did you pass on what others needed, did you give the person what they must do (TO DO FOR you), did you give the agents theirs? Tag anyone off track by name to fix it, help them until it is fixed, and keep the room tidy: one thread per job, nothing said twice."
+
 Unless a role says otherwise, every role asks the person first before:
 
 - Spending or moving money

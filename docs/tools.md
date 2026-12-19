@@ -3,14 +3,14 @@
 GENERATED from the live server. Do not edit by hand: it is rewritten from
 the same list the server hands to every client, so it cannot fall behind.
 
-195 tools at `https://atlasmcp.finmanagerai.com/mcp`. The names are the
+197 tools at `https://atlasmcp.finmanagerai.com/mcp`. The names are the
 ones your client shows (some add a prefix of their own, such as `mcp__atlas__`).
 
 Each tool says what it can do at its worst, and your client uses that to
 decide when to ask you first:
 
-- 🟢 **reads** (103): looks something up and changes nothing.
-- 🟡 **adds** (28): makes something new of yours (a preview, a
+- 🟢 **reads** (104): looks something up and changes nothing.
+- 🟡 **adds** (29): makes something new of yours (a preview, a
   folder, a copy) and touches nothing else.
 - 🟠 **changes** (29): changes or removes something of yours.
 - 🔴 **acts** (35): can send or change a real order, start a run,
@@ -302,7 +302,7 @@ decide when to ask you first:
 | `Agent-Task-Templates` | 🟢 reads | Starting files for trackers (the small checks Buddy runs for the person): give back, near the stop, near a target, a fast drop, expiry, no plan, a daily loss, a… |
 | `Agent-Task-Test` | 🟢 reads | Test a tracker (a small Python check the chat writes for the person) on today's bars, and show what it would have caught: each bar of today's session is handed to its… |
 | `Agent-Task-Update` | 🔴 acts | Change a task: its title, its job (prompt), what wakes it, what it may use, its own limits, what trades it leaves alone, or its state (on / stopped / building). |
-| `Agents-Open` | 🟢 reads | Show the person's agents: each one's name, when it runs, what it has said lately and its specialists, READ ONLY. |
+| `Agents-Open` | 🟢 reads | Show the person's agents: each one's name, when it runs, what it has said lately and its specialists. |
 | `Browser-Act` | 🟡 adds | Do one thing on the page a browser session is on, then read it again, as a person with a mouse and keys would: click, right_click, double_click, hover, drag (one thing… |
 | `Browser-Close` | 🟡 adds | Close a browser session (or all of the person's), which also lifts the pause on trading tools once none is open. |
 | `Browser-Open` | 🟡 adds | Open a browser session on a web page and read it. |
@@ -318,6 +318,8 @@ decide when to ask you first:
 | `Phone-Button` | 🟢 reads | Was the button pressed on a notification you sent with Phone-Notify? |
 | `Phone-Notify` | 🟡 adds | Send a notification to the signed-in person's own phone (the MindVest Atlas app), from a script, a local project, the CLI or a chat. |
 | `Price-Exposure-Chart` | 🟢 reads | A price chart with the net Greek EXPOSURE stamped on it: candles at any timeframe (5m, 10m, 15m, 1h, ...) and, on the same price axis, each strike's net exposure as a… |
+| `Room-Add-Agent` | 🟡 adds | Put one of the person's agents in one of their rooms, as the + on the room does. |
+| `Rooms` | 🟢 reads | See the person's rooms. |
 | `Virtual-Accounts` | 🟠 changes | The person's virtual accounts: simulated money to try Atlas with before a real broker. |
 
 ## The owner's phone

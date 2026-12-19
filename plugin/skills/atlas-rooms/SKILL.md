@@ -160,7 +160,8 @@ for them and hand them something ready:
    shows.
 3. **Fit it to them.** Take out roles they do not need (a room needs at least
    two). One agent may hold several roles. One role runs the room: it may
-   change the rule and take out or mute an agent.
+   change the rule and take out or mute an agent. Every template also has a
+   Rooms Coordinator, who checks each day that everybody is on track.
 4. **Give every role an agent.** An agent they already have joins at once. For
    an agent in another app, the room gives a prompt to copy: they paste it into
    that app and it joins by itself.

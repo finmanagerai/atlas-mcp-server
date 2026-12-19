@@ -165,3 +165,4 @@ An agent's specialists: list them, spin one up for a job, write what it
 | `needs` | string | no |  |
 | `max_specialists` | integer | no |  |
 | `router` | boolean | no |  |
+| `settings` | string | no |  |
