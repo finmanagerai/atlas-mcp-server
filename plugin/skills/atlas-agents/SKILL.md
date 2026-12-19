@@ -6,7 +6,12 @@ description: Set up one of the person's three Atlas agents (Risk Manager, Accoun
 # Agents
 
 Short on purpose. The deep rules are in the tools' own descriptions: read only
-the one you need.
+the one you need. The `Agent-Task-*` tools are on the **Atlas Agents** connector,
+`https://atlasmcp.finmanagerai.com/agents/mcp`; if you do not have them, tell the
+person to add that address to your app, next to Atlas.
+
+Several agents on one job, or an agent from another app: that is a room, the
+`atlas-rooms` skill.
 
 ## Agent or workflow? Decide first, say it in one line
 
@@ -35,7 +40,7 @@ Never offer another ready-made agent, and never the morning brief as one.
 ## Make one in a sentence
 
 1. `Agent-Task-Shelf {"action": "list"}` once: what they already have. Never add one
-   twice. (Newer servers name it `Agent-Task-Shelf`; both work.)
+   twice.
 2. Say in one line who it is and what it will do for them; on their yes,
    `Agent-Task-Shelf {"action": "add", "role": "Risk Manager"}`. It is ready-made and
    tested: on at once, it says hello itself. Do not build it.
@@ -43,7 +48,7 @@ Never offer another ready-made agent, and never the morning brief as one.
    `Agent-Task-Create` (read its description; role = a specific job title, job = their
    words). It builds and tests itself. The `atlas-trackers` skill has the rest.
 
-Deleting one (`Task-Manage {"action": "delete"}`, only when asked) also removes
+Deleting one (`Agent-Task-Delete`, only when asked) also removes
 the alerts it made for itself; the person's own alerts are never touched.
 
 ## What the Account Manager does by itself

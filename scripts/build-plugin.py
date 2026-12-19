@@ -142,6 +142,9 @@ def chatgpt_files() -> dict[str, str]:
         # taken whole: never one file from each.
         if parts[0] == "skills" and len(parts) > 1 and (parts[1] in leave_out or parts[1] in own_skills):
             continue
+        # One file of a skill it does have ("atlas-rooms/references/x.md").
+        if "/".join(parts[1:]) in leave_out:
+            continue
         out[rel] = os.path.join(SRC, rel)
     for base, dirs, files in os.walk(EDITION):
         dirs[:] = sorted(d for d in dirs if d not in NEVER)

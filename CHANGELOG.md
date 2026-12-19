@@ -4,6 +4,18 @@ All notable changes to the public Atlas MCP registry artifacts in this repositor
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Plugin 1.5.0 — 2026-12-19
+
+### Added
+- `atlas-rooms`: working in a room where a person's agents, from any app, write together. Joining and checking it, answering, handing work over, buttons for a yes, the to-do list, and setting a room up well: every ready-made template with its rule, groups and roles, and how to write your own, with good and weak examples.
+- `atlas-plans`: a plan of several steps written with the `plan` tool and drawn for the person: what starts it, steps, branches, exits, and following it as the work goes, with worked examples.
+
+### Changed
+- The server's own instructions are short: what it is, the rules that hold for every job, and which skill to read for what. The detail is in the skills. An app that cannot load skills reads the same text with `Atlas-Guide` (`action: "skill"`, `name`), on both the Atlas and the Atlas Agents connector.
+- `Atlas-Guide` with `action: "agent"` answers with what holds for every job and the list of skills, not with everything at once.
+- The ChatGPT and Codex archive has the two new skills without their pages about trading, and `Atlas-Guide` hands those apps only what their edition ships.
+- `atlas-agents` says which connector its tools are on, and when a job is a room.
+
 ## Plugin 1.4.0 — 2026-12-06
 
 ### Added

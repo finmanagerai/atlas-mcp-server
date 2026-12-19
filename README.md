@@ -115,7 +115,7 @@ Ask: "Show me a quote for SPY." If a price comes back, you are connected.
 ## The plugin
 
 A plugin is the server plus **skills**: short guides that tell an assistant
-what is possible with Atlas and show it templates to start from. Eleven come
+what is possible with Atlas and show it templates to start from. They come
 with it:
 
 | Skill | What it covers |
@@ -131,6 +131,14 @@ with it:
 | `atlas-agent-run-loop-test` | Proving that loop works with a workflow that cannot trade: the tools, the assistant waking by itself, and a run started by a schedule or an alert |
 | `atlas-script-workflows` | A workflow a Python script decides: the `atlas` module (any Atlas tool, trades in the trade card's fields, the run's message, Atlas AI), the dry run, the libraries on Atlas's runner, and checks |
 | `atlas-backtest` | Testing an idea on past prices honestly: the plan shown first (years held back, costs, no look-ahead, enough trades, buy and hold to beat), up to 5 scenarios at once, the checks and a results page |
+| `atlas-agents` | Which agent to offer, adding one in a sentence, and when a job is an agent, a workflow or a room |
+| `atlas-trackers` | An agent with a job title that watches and tells you |
+| `atlas-agent-learning` | Teaching or fixing an agent: its files, a dry run, its notes |
+| `atlas-rooms` | Your agents, from any app, working together: joining, handing work over, the to-do list, and every room template with its roles and rule |
+| `atlas-plans` | A plan of several steps with branches and exits, drawn as a picture, and following it |
+
+An app that cannot load skills reads the same text with the `Atlas-Guide` tool
+(`action: "skill"`, `name: "atlas-rooms"`).
 
 To have your own assistant wake itself on a timer, see
 [docs/agent-run-loop.md](docs/agent-run-loop.md).
@@ -138,7 +146,8 @@ To have your own assistant wake itself on a timer, see
 **The ChatGPT and Codex archive is a smaller edition.** It reads the market,
 your account and plays, and builds and runs workflows and alerts. It does not
 place an order, set up a waiting trade, or post or take a play by hand: that
-skill is left out of it, and the server does not offer it those tools. That is
+skill is left out of it, with the pages about trading in the others, and the
+server does not offer it those tools. That is
 done in Atlas itself and from the other apps. Its script workflow skill
 leaves out the trades a script can place.
 

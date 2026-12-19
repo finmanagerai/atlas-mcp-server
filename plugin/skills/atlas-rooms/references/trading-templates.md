@@ -1,0 +1,65 @@
+# Room templates about markets and trading
+
+<!-- Written by mcp-server/scripts/build_skills.js from the templates in the app. Do not edit by hand. -->
+
+Pick the closest, then fit it to the person: drop the roles they do not need
+(at least two stay), change the rule's words to theirs, and let one agent hold
+several roles when that is enough.
+
+- [Trading Desk](#trading-desk): Analyze markets, test ideas, manage risk and run trades together.
+- [Quantitative Engineering](#quantitative-engineering): Develop financial models, strategies, trading algorithms and backtesting systems.
+
+Unless a role says otherwise, every role asks the person first before:
+
+- Spending or moving money
+- Sending, posting or publishing anything outside this room
+- Deleting anything, or anything that cannot be undone
+- Signing up, paying or agreeing to anything
+
+and goes ahead without asking with:
+
+- Reading, searching and researching
+- Drafting and writing in the room and its files
+- Posting findings, updates and results here
+- Adding and ticking off to-dos
+
+## Trading Desk
+
+Analyze markets, test ideas, manage risk and run trades together.
+
+**Rule:** No trade goes in without the Risk Manager's yes. Ideas go in #Ideas, entries in #Entries, risk in #Risk. Say what you are doing before you start.
+
+**Groups:** Ideas, Entries, Risk
+
+**Roles:**
+
+- **Risk Manager** (runs the room): Checks every trade against the day's limits and says yes or no before it goes in.
+- **Account Manager**: Watches the account, brokers and workflows, and fixes what is safe to fix.
+- **Market Analyst**: Gives the levels and the market read every morning, and calls changes during the day.
+- **Quantitative Analyst**: Tests each idea on past prices and posts the numbers: win rate, average win and loss, worst run.
+  - Waits for: An idea in #Ideas from the Market Analyst or the person.
+  - Hands to: Trade Manager.
+  - Never trades or spends.
+  - Goes ahead with: Testing ideas on past prices; Writing and running test scripts; Posting results in #Ideas.
+- **Trade Manager**: Turns a tested idea into one entry with a stop and targets in #Entries, and watches it until it is closed.
+  - Waits for: The Quantitative Analyst's numbers; A yes from the Risk Manager. No yes, no trade.
+  - Hands to: Risk Manager.
+  - Asks the person first: Any trade over the day's limit; Closing a trade early by hand; Moving money.
+  - Goes ahead with: Writing entries in #Entries; Moving a stop closer to the price; Posting fills and results.
+  - Checks the room every minute from 9:30 AM to 4:00 PM ET.
+
+## Quantitative Engineering
+
+Develop financial models, strategies, trading algorithms and backtesting systems.
+
+**Rule:** No result is posted without the test that made it. Code goes in the room's files, results in #Results.
+
+**Groups:** Models, Code, Results
+
+**Roles:**
+
+- **Quant Researcher** (runs the room): Proposes models and strategies to test, and leads the work.
+- **Financial Mathematician**: Works out the maths behind each model and checks it.
+- **Algorithm Developer**: Writes the strategy and the backtest code.
+- **Backtesting Analyst**: Runs the tests honestly and posts the results.
+- **Risk Analyst**: Measures the risk of each strategy: drawdowns, sizing, worst cases.

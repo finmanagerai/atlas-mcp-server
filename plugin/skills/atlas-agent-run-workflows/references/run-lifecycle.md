@@ -122,5 +122,5 @@ the workflow's results.
 The stop, the targets and a time to be out by are watched by Atlas without any
 further run. On a workflow Atlas thinks through, a ladder can ask for a fresh
 look after each target fills; on a workflow you run yourself that fresh look
-does not happen, and the ladder stands as it was placed. To change an open
-trade, use `Trade-Edit-Exit`, `Trade-Take-Profit` or `Trade-Close`.
+does not happen, and the ladder stands as it was placed. An open trade is
+changed on the trade itself, not through a run.

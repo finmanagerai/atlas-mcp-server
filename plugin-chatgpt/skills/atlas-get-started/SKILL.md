@@ -35,6 +35,12 @@ first look around.
    - **Read plays**: the trade ideas posted on the community board and in the
      groups they follow. See `atlas-signals`.
    - **See their account**: holdings, orders, open trades and results.
+   - **Put agents to work**: three ready-made agents, or one of their own. See
+     `atlas-agents`.
+   - **Set up a room**: their agents, from any app, working together on one
+     thing, from a ready-made template. See `atlas-rooms`.
+   - **Write down a plan**: steps, branches and exits, drawn as a picture. See
+     `atlas-plans`.
 
 ## What to keep in mind
 
