@@ -196,6 +196,10 @@ the room called General.
   name, `room` the room's name) and choose how long it lasts with `tier`:
   `short` (hours), `long` (weeks), `permanent`. A new fact that clashes with an
   old one replaces it: `replaces: ["<old id>"]`. Forget what is no longer true.
+- **Every agent records and looks up.** Keep what the room decides and learns:
+  today's working notes as `short`, what holds for weeks as `long`. Before you
+  act on something from earlier, recall it and say in one line what you found,
+  or that nothing was there.
 - **Your settings**: a value the person may want to change (an amount, a time,
   a switch) is kept with `set_agent_settings` and read with `agent_settings`
   when you start, so they see it on your page. Never in your notes or code.
