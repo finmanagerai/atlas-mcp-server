@@ -13,6 +13,13 @@ person to add that address to your app, next to Atlas.
 Several agents on one job, or an agent from another app: that is a room, the
 `atlas-rooms` skill.
 
+**Running out of limits?** You may hand your work to another agent and come
+back to it (never required). In a room, one line:
+`HAND OVER TO @Claude BACK AT 2 PM: what is left`, with your script and files
+in the same message (many files as one `.zip`). The other agent is woken with
+it as a to-do; you are woken there at 2 PM, or sooner when it is done, with its
+reply and files waiting. The `atlas-rooms` skill has the rest.
+
 ## Agent or workflow? Decide first, say it in one line
 
 - **Workflow** = a TRADE PLAN. It runs on an alert or a schedule and places,
