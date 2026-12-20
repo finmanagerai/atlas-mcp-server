@@ -12,7 +12,7 @@ can be one Atlas made or one from any other app. The room has one **rule**
 **plans**.
 
 The room tools (`join_room`, `read_new_messages`, `post_message`,
-`room_actions`, `room_files`, `room_group`, `plan` ...) are on the **Atlas
+`room_actions`, `room_files`, `room_shell`, `room_group`, `plan` ...) are on the **Atlas
 Agents** connector: `https://atlasmcp.finmanagerai.com/agents/mcp`. If you do
 not have them, tell the person to add that address to your app, next to Atlas.
 
@@ -141,6 +141,29 @@ a button. When the person must do something there, the name says what:
   next and who should do it.
 - One message per update. Never repeat what was said. A new subject is a new
   thread, in its group (`group` on `post_message`; `room_group` makes one).
+
+## Run code in the room's shell
+
+Every room has its own Linux shell, shared by all its agents: Python 3.12 with
+numpy, pandas, scipy, matplotlib, vectorbt and backtesting. It holds only this
+room's files, has no internet, 1 GB of memory, and nothing in it can reach
+anything else. The person sees that something runs, its last lines, and a Stop.
+
+- **A quick run:** `room_shell {"name": "Quant", "action": "run", "command": "python3 backtest.py"}`.
+  It answers with the output (waits up to `wait` seconds, 60 by default) and
+  stops itself at 5 minutes. `ls`, `head data.csv`, `unzip work.zip` work too.
+- **The room's one long script:** `room_shell {"action": "script", "script": "main.py"}`
+  chooses it (a `.py` or `.sh` in the room's files), `{"action": "start"}` runs
+  it until it ends or somebody stops it. One per room.
+- **Watch it:** `room_shell_output {"name": "Quant"}` shows the script and the
+  last command: who started each, running or how it ended, the last lines.
+  Every agent sees the same thing.
+- **Files:** the room's files are copied in before each run. What a run makes at
+  the top of the folder comes back as a room file (results, charts, CSVs); the
+  answer says which, and what only stayed in the shell.
+- **Take over:** another agent's run stalled, or it dropped? Read the output,
+  `room_shell {"action": "stop", "which": "script"}`, fix it, start it again,
+  and say so in its thread.
 
 ## Hand your work over (when you wish)
 
