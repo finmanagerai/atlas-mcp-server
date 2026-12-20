@@ -3,6 +3,10 @@
     "atlas": {
       "type": "http",
       "url": "https://atlasmcp.finmanagerai.com/mcp"
+    },
+    "atlas-agents": {
+      "type": "http",
+      "url": "https://atlasmcp.finmanagerai.com/agents/mcp"
     }
   }
 }
