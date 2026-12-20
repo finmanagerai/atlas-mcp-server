@@ -9,10 +9,11 @@ A play is one trade somebody is calling: what to buy, where to get in, where
 to take profit, where to get out, and how much. It is posted to the community
 board or to a group, and the people who follow it can take it.
 
-From here plays are **read**. Posting one, changing one, taking one into an
-account, following a group and changing how plays are handled are done in
-Atlas itself, on the dashboard. When the person asks for one of those, say so
-and point them there.
+From here plays are **read**, and the person's **trade settings** are
+changed (below). Posting one, changing one, taking one into an account,
+following a group and switching on automatic taking are done in Atlas itself,
+on the dashboard. When the person asks for one of those, say so and point
+them there.
 
 `references/tools.md` lists every field each of these tools accepts.
 
@@ -41,11 +42,33 @@ and point them there.
 - Somebody else's play is their call, not advice from Atlas. Say what it is
   and what its record shows; the decision is the person's.
 
-## Size, the circuit breaker and filters (new on Nov 7, 2026)
+## Trade settings: change them with `Signal-Trade-Settings`
 
-These are set by the person in Atlas, on the dashboard, in **Trade settings**
-for a group they follow. From here, explain them and point there; do not
-promise to change them.
+Call it with no arguments first: it lists their accounts (`accounts`, each
+with its id) and every group they follow, pay for or own,
+with what is saved on each. Then send only what they asked for, with that
+`group_id`. Here a save changes the settings only: nothing is placed, orders
+already waiting stay as they are, and the next play uses what was saved.
+Switching on **Take every play automatically** (`accept_mode: "auto"`) is
+done on the dashboard; say so.
+
+| The person asks | Send |
+|---|---|
+| "$300 a play" / "3 contracts" | `max_per_trade: 300` or `contracts: 3` (`0` clears it) |
+| "Also put this group on Robinhood at $300, keep my other brokers" | `add_accounts: [{"account_id": "<Robinhood's id>", "budget_dollars": 300}]` (or `"contracts": 2`). It adds that account, or changes its size, and keeps the others. For two groups, one call each |
+| "Take Alpaca off that group" | `remove_accounts: ["<its id>"]`. Only that one comes off |
+| "Use my other account for this group" | `broker_account_id` (`"default"` goes back to the default) |
+| "Stop for the day if I lose $200" | `pause_loss: {"amount": 200, "unit": "usd", "resume": "tomorrow"}` (`pause_profit` the same; `{}` turns one off) |
+| "Only SPY, nothing over $3 a contract" | `trade_filters: {"symbols": ["SPY"], "max_contract_cost": 3}` (`{}` clears; `group_id` `"community"` for the board) |
+| "Sell everything at TP2" | `take_all_at_tp: 2` (`0` turns it off) |
+| "Message me this group's trades" | `dm_trades: true` |
+
+A group they pay for takes only `max_per_trade`, `accept_mode: "manual"`,
+`trade_filters` and `dm_trades`; its orders go to their default account
+(`broker_account_id` without `group_id`). `Signal-Broker` reads or sets that
+default account.
+
+## What each setting does (new on Nov 7, 2026)
 
 | The person asks | What to tell them |
 |---|---|
