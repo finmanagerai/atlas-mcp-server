@@ -151,6 +151,9 @@ now). Then send only what they asked for.
 | "Sell everything at TP2" | `take_all_at_tp: 2`. Later targets then do nothing for them; no target moves. `0` turns it off |
 | "Message me its trades" | `notify: {"dm": true}` |
 | "Use my other account" | `broker_account_id` |
+| "Also trade it on Robinhood at $300" | `add_accounts: [{"account_id": "...", "budget_dollars": 300}]` (or `"contracts": 2`): adds that account or changes its size, keeps the others. Each extra account is its own order beside the main one |
+| "Take Alpaca off it" | `remove_accounts: ["<its account_id>"]`: only that one comes off. `accounts` replaces the whole list |
+| "No more than 3 trades a day" | `max_trades_per_day: 3` (`0` = no limit). Only a workflow that places trades |
 | "Only SPY and QQQ" | `trade_filters` (the Filter trades keys in the `atlas-signals` skill); `{}` clears |
 | "Put in less after losses" / "stop for the day if I lose $300" | `auto_size` with `pause_loss` / `pause_profit`, only beside a budget; `{}` turns it off |
 | "Don't let the author close mine" (a follower) | `allow_owner_close: false` |

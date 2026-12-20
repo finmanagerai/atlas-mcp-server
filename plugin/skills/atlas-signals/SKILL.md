@@ -131,6 +131,13 @@ is a different trade.
 | "Turn it back on" | `Signal-Trade-Settings` `group_id`, `accept_mode: "auto"` |
 | "Only puts, rated 7+, tight spreads" | `Signal-Trade-Settings` `group_id` (`"community"` for the board), `trade_filters: {"kinds": ["puts"], "min_score": 7, "max_spread_pct": 10}` |
 | "Sell everything at TP2" (a group they follow or own) | `Signal-Trade-Settings` `group_id`, `take_all_at_tp: 2`. Later targets do nothing for them; no target moves. `0` turns it off |
+| "Also put this group's plays on Robinhood, $300 each" (a group they follow or own) | `Signal-Trade-Settings` `group_id`, `add_accounts: [{"account_id": "<from the read>", "budget_dollars": 300}]` (or `"contracts": 2`). It adds that account, or changes its size, and keeps the others. For two groups, one call each |
+| "Take Alpaca off that group" | `Signal-Trade-Settings` `group_id`, `remove_accounts: ["<its account_id>"]`. Only that one comes off |
+
+Account ids come from `Signal-Trade-Settings` with no arguments (`accounts`);
+each group's extra accounts are in its `trade_settings.accounts`. `accounts`
+replaces the whole list: send it only when the person names every account.
+A group they pay for takes only `accept_mode` and `max_per_trade`.
 
 ## Trade settings for a group the person owns
 
