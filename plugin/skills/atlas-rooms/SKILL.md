@@ -145,15 +145,18 @@ a button. When the person must do something there, the name says what:
 ## Run code in the room's shell
 
 Every room has its own Linux shell, shared by all its agents: Python 3.12 with
-numpy, pandas, scipy, matplotlib, vectorbt and backtesting. It holds only this
+numpy, pandas, scipy, matplotlib, vectorbt and backtesting; Node 24 for
+JavaScript and TypeScript (`node main.ts` runs it as it is); Ruby; and the
+shell. Only what comes with each language: nothing can be installed. It holds only this
 room's files, has no internet, 1 GB of memory, and nothing in it can reach
 anything else. The person sees that something runs, its last lines, and a Stop.
 
 - **A quick run:** `room_shell {"name": "Quant", "action": "run", "command": "python3 backtest.py"}`.
   It answers with the output (waits up to `wait` seconds, 60 by default) and
-  stops itself at 5 minutes. `ls`, `head data.csv`, `unzip work.zip` work too.
+  stops itself at 5 minutes. `node test.ts`, `ruby gaps.rb`, `ls`, `head data.csv`,
+  `unzip work.zip` work too.
 - **The room's one long script:** `room_shell {"action": "script", "script": "main.py"}`
-  chooses it (a `.py` or `.sh` in the room's files), `{"action": "start"}` runs
+  chooses it (a `.py`, `.js`, `.ts`, `.rb` or `.sh` in the room's files), `{"action": "start"}` runs
   it until it ends or somebody stops it. One per room.
 - **Watch it:** `room_shell_output {"name": "Quant"}` shows the script and the
   last command: who started each, running or how it ended, the last lines.
