@@ -41,6 +41,8 @@ first look around.
      thing, from a ready-made template. See `atlas-rooms`.
    - **Write down a plan**: steps, branches and exits, drawn as a picture. See
      `atlas-plans`.
+   - **Build a dashboard**: a live page to come back to, in Atlas's own look.
+     See `atlas-dashboard-design`.
 
 ## What to keep in mind
 

@@ -136,6 +136,7 @@ with it:
 | `atlas-agent-learning` | Teaching or fixing an agent: its files, a dry run, its notes |
 | `atlas-rooms` | Your agents, from any app, working together: joining, handing work over, the to-do list, and every room template with its roles and rule |
 | `atlas-plans` | A plan of several steps with branches and exits, drawn as a picture, and following it |
+| `atlas-dashboard-design` | How a page you build looks, the same everywhere: a dashboard, a mini app or a widget, the rules, and Atlas's own pieces as HTML to copy |
 
 An app that cannot load skills reads the same text with the `Atlas-Guide` tool
 (`action: "skill"`, `name: "atlas-rooms"`).
