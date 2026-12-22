@@ -4,6 +4,16 @@ All notable changes to the public Atlas MCP registry artifacts in this repositor
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Plugin 1.6.0 — 2026-12-22
+
+### Added
+- Enter by and Close by on a trade, a play and a workflow's card; `entry_filters` on a trigger of its own (`atlas-triggers-and-trades`, `atlas-signals`, `atlas-workflows`).
+- `Signal-Answer` with the `revision` the person saw and an optional `reason`; `Workflow-Review` with a `reason` the workflow reads at its next run.
+- `atlas-agents`: which browser a chat or an agent works in, handing a step to the person, drawing on a page, snapshots and clips.
+
+### Changed
+- A copy that follows its author does not run by itself: `Workflow-Run` is refused, the author's runs bring the trades.
+
 ## Plugin 1.5.0 — 2026-12-19
 
 ### Added

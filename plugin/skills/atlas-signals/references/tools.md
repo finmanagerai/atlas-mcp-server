@@ -42,6 +42,8 @@ Takes nothing.
 | `stop_unit` | string | no | `"pct"` |
 | `enter_at` | string | no | `""` |
 | `exit_at` | string | no | `""` |
+| `enter_by` | string | no | `""` |
+| `close_by` | string | no | `""` |
 | `reason` | string | no | `""` |
 | `score` | integer | no |  |
 | `tp_close_with` | string | no | `""` |
@@ -242,6 +244,13 @@ Publish one trade idea, called a signal, under the user's name: the stock
             "15:30" for today, or "2026-08-12 15:30". New York time.
         exit_at: Close the position at this time whatever it is doing. Same
             format as enter_at.
+        enter_by: ENTER BY. An entry not filled by then ends. A date
+            "2026-12-24" (until that day's close), a date and time
+            "2026-12-24 10:30" (New York), "today" or "HH:MM". Leave it out:
+            it waits until it fills, is cancelled or the contract expires.
+        close_by: CLOSE BY. What is held is sold at market by then. A date
+            "2026-12-24" = sold shortly before the close on that day; a date
+            and time; "today"; "HH:MM". Not after the contract's last day.
         tp_close_with / stop_close_with: How the targets / the stop SELL.
             Leave them out for SAME AS ENTRY (a limit entry exits with limits
             at the target and at the stop, a market entry at market). "market"
@@ -325,6 +334,8 @@ Publish one trade idea, called a signal, under the user's name: the stock
 | `stop_unit` | string | no | `""` |
 | `enter_at` | string | no | `""` |
 | `exit_at` | string | no | `""` |
+| `enter_by` | string | no | `""` |
+| `close_by` | string | no | `""` |
 | `reason` | string | no | `""` |
 | `score` | integer | no |  |
 | `tp_close_with` | string | no | `""` |
@@ -374,6 +385,8 @@ Publish one trade idea, called a signal, under the user's name: the stock
 | `late` | boolean | no | `false` |
 | `max_per_trade` | number | no |  |
 | `exit_split` | array | no |  |
+| `reason` | string | no |  |
+| `revision` | integer | no |  |
 
 The tool's own description, in full:
 
@@ -415,6 +428,10 @@ Take a signal: place it in YOUR OWN account, now. Places a real order.
             targets, first target first, e.g. [2, 1] for three taken on a
             two-target play (the last target takes what is left). Only on a
             play with two or more targets; empty = your saved exit split.
+        reason: Optional. Why, in the person's words; kept with their take.
+        revision: Optional. The play's `revision` as the person saw it. If the
+            author changed it since, nothing is placed: code "changed" with
+            `changes` [{what, was, now}]. Tell the person and ask again.
 
     The answer carries `filter_check`: {breaks: [{key, words}], judged_at},
     which of the user's own Filter trades this play breaks right now (a
@@ -450,6 +467,8 @@ Takes nothing.
 |---|---|---|---|
 | `signal_id` | string | yes |  |
 | `accept` | boolean | yes |  |
+| `reason` | string | no |  |
+| `revision` | integer | no |  |
 
 ## `Signal-Discover`
 
@@ -528,6 +547,8 @@ Follow a public signal group (or stop following it), and set how its signals are
 | `resume_own_orders` | boolean | no |  |
 | `account_mode` | string | no | `""` |
 | `accounts` | array | no |  |
+| `add_accounts` | array | no |  |
+| `remove_accounts` | array | no |  |
 
 ## `Signal-Group-Create`
 
@@ -559,3 +580,5 @@ Follow a public signal group (or stop following it), and set how its signals are
 | `group_id` | string | yes |  |
 | `mine` | boolean | no | `false` |
 | `platform` | string | no | `"other"` |
+| `followers` | boolean | no | `false` |
+| `since` | string | no | `""` |

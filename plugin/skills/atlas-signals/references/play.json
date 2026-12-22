@@ -144,6 +144,18 @@
       "help": "Optional. Close at this moment whatever the position is doing."
     },
     {
+      "name": "enter_by",
+      "required": false,
+      "kind": "string",
+      "help": "Optional ENTER BY: an order not filled by then ends. A date (2026-12-24 = until that day's close), a date and time (New York), \"today\" or \"HH:MM\". Left out: it waits until it fills, is cancelled or the contract expires."
+    },
+    {
+      "name": "close_by",
+      "required": false,
+      "kind": "string",
+      "help": "Optional CLOSE BY: what is held is sold by then. A date (2026-12-24 = sold shortly before the close on that day), a date and time, \"today\" or \"HH:MM\". Not after the contract's last day."
+    },
+    {
       "name": "tp_close_with",
       "required": false,
       "kind": "string",

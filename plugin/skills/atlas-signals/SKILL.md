@@ -39,6 +39,7 @@ who chose automatic taking get an order placed for them, and with
 | Getting out | `stop` with `stop_unit` | Written as a positive number |
 | How much | `contracts` or `quantity`, **or** `trade_budget` in dollars | One or the other |
 | When | `enter_at`, `exit_at` | Optional times to get in by, or be out by |
+| Its last day | `enter_by`, `close_by` | Optional. An entry not filled by `enter_by` ends; what is held is sold at market by `close_by`. `"today"`, `"HH:MM"` (New York), a date, or a date and time. Every taker's order carries them |
 | Why, and how sure | `reason`, `score` (1 to 10) | A play with no score counts as 10 |
 | Where | `group_id` | Empty for the community board |
 | In it yourself | `trade_for_me`, `broker_account_id` | Places the author's own order |
@@ -118,7 +119,13 @@ is a different trade.
   a hand take.
 - `Signal-My-Order` changes or pulls the person's own order on a play.
 - `Signal-Pending` and `Signal-Answer` are for plays waiting on the person's
-  yes or no.
+  yes or no. Ask "are you sure?" first, as the app does. Send the `revision`
+  of the play they saw: if the author changed it since, nothing is placed and
+  the answer is code `changed` with `changes` (what, was, now). Tell them what
+  changed and ask again. `reason` is optional: why, in their own words, kept
+  with their answer. Never make one up.
+- An answer nobody gave ends by itself when its time is up. Then there is
+  nothing to take from the waiting list.
 
 ## Sizing, the breaker and filters for a follower
 

@@ -43,6 +43,7 @@ Takes nothing.
 | `account_id` | string | no |  |
 | `trade_budget` | number | no |  |
 | `auto_size` | object | no |  |
+| `entry_filters` | object | no |  |
 | `legs` | array | no |  |
 | `link_mode` | string | no | `""` |
 | `held_position` | string | no |  |
@@ -78,6 +79,8 @@ Takes nothing.
 | `bracket_take_profit_levels` | array | no |  |
 | `bracket_take_profit_loop` | boolean | no |  |
 | `bracket_next_day_market` | boolean | no |  |
+| `bracket_enter_by` | string | no |  |
+| `bracket_close_by` | string | no |  |
 | `bracket_trade_budget` | number | no |  |
 | `bracket_auto_size` | string | no |  |
 | `bracket_exit_split` | string | no |  |
@@ -110,6 +113,7 @@ Takes nothing.
 | `preview_id` | string | no |  |
 | `trade_budget` | number | no |  |
 | `auto_size` | object | no |  |
+| `entry_filters` | object | no |  |
 | `legs` | array | no |  |
 | `link_mode` | string | no | `""` |
 | `held_position` | string | no |  |
@@ -146,6 +150,8 @@ Takes nothing.
 | `bracket_take_profit_levels` | array | no |  |
 | `bracket_take_profit_loop` | boolean | no |  |
 | `bracket_next_day_market` | boolean | no |  |
+| `bracket_enter_by` | string | no |  |
+| `bracket_close_by` | string | no |  |
 | `bracket_trade_budget` | number | no |  |
 | `bracket_auto_size` | string | no |  |
 | `bracket_exit_split` | string | no |  |
@@ -179,7 +185,7 @@ THE CARD'S FIELDS, BY GROUP (each one is a parameter of this tool, typed and des
   Entry: enter_side, enter_order_type, enter_limit_price, enter_trigger_metric, enter_trigger_operator, enter_trigger_value.
   Exits: order_strategy, bracket_stop_loss_stop_price, bracket_stop_loss_limit_price, bracket_stop_loss_stop_pct, bracket_stop_loss_trailing_pct, bracket_take_profit_limit_price, bracket_take_profit_limit_pct, bracket_price_basis, exit_order_type, bracket_stop_loss_order_type, exit_limit_price, exit_trigger_metric, exit_trigger_operator, exit_trigger_value.
   Take-profit ladder: bracket_take_profit_levels, bracket_take_profit_loop, bracket_next_day_market, bracket_exit_split.
-  Timing: enter_at_time, exit_at_time.
+  Timing: enter_at_time, exit_at_time, bracket_enter_by, bracket_close_by.
   Linked trades: oco_group, label, cancels_labels, activates_labels.
   Spreads: spread_strategy, spread_side, spread_direction, spread_legs_spec, spread_legs, spread_take_profit_pct, spread_take_profit_price, spread_take_profit_stock, spread_stop, spread_take_profit_close_with, spread_stop_close_with, spread_close_at.
   Exits are optional: no stop and no target is an entry only. A % stop or target is the option's premium (stop negative: -30); a $ level is the stock price unless bracket_price_basis is "contract". A stock bracket needs BOTH a stop price and a target price. order_strategy is worked out from the exits you set when left out.
@@ -187,6 +193,8 @@ THE CARD'S FIELDS, BY GROUP (each one is a parameter of this tool, typed and des
 IMPORTANT: Do NOT call this tool directly for a new trade — call Preview-Trading-Trigger first and let the user confirm by clicking 'Activate trigger' in the preview card. A LINKED SET (legs + link_mode) is the exception: its preview is a check that saves nothing, so after the person says yes this tool is called with the same legs, link_mode and account_id.
 
 ARMING A PREVIEW: pass preview_id (from Preview-Trading-Trigger). The saved preview row itself is armed in place — same id, no duplicate. rule and symbol may be omitted (the saved ones stand) or given to edit on the way; account_id is required if the preview was saved without one.
+
+FILTER TRADES (optional; leave it out and the trigger is as it always was): entry_filters, judged the moment it would enter, and a "no" buys nothing, ends the trigger and tells the person why. Keys: max_spread_pct, min_open_interest, min_volume, iv {min,max} (percent), delta {min,max}, max_theta ($/day), stock_price {min,max}, max_day_move_pct, max_gap_pct, day_direction with|against, vix {min,max}, earnings_days, skip_news_days true, max_buying_power_pct. Example {"max_spread_pct": 8, "vix": {"max": 25}}.
 
 SIZE BY MONEY: pass bracket_trade_budget (or `trade_budget`, the same, in DOLLARS) INSTEAD of a contract count or share quantity when the person said an amount — 'put $500 into it'. Atlas works out how many fit at the price the order actually pays, as close under the budget as whole units allow and never over, and re-sizes at the real fill. Never send both a budget and a count.
 
@@ -288,6 +296,7 @@ AUTO SIZING (with a budget only): `auto_size` = {"start": "account", "account_pc
 | `is_active` | boolean | no |  |
 | `symbol` | string | no |  |
 | `account_id` | string | no |  |
+| `entry_filters` | object | no |  |
 | `asset_class` | string | no |  |
 | `option_type` | string | no |  |
 | `strike` | number | no |  |
@@ -320,6 +329,8 @@ AUTO SIZING (with a budget only): `auto_size` = {"start": "account", "account_pc
 | `bracket_take_profit_levels` | array | no |  |
 | `bracket_take_profit_loop` | boolean | no |  |
 | `bracket_next_day_market` | boolean | no |  |
+| `bracket_enter_by` | string | no |  |
+| `bracket_close_by` | string | no |  |
 | `bracket_trade_budget` | number | no |  |
 | `bracket_auto_size` | string | no |  |
 | `bracket_exit_split` | string | no |  |
@@ -381,7 +392,7 @@ AUTO SIZING (with a budget only): `auto_size` = {"start": "account", "account_pc
 
 ## `Reactivate-Trigger`
 
-🔴 acts. Move a fired trigger from the archive back to the active triggers table, resetting it to phase='enter' so it starts monitoring prices again from scratch.
+🔴 acts. Start a fired trigger again as a new active trigger (a trade that happened stays in the history), resetting it to phase='enter' so it starts monitoring prices again from scratch.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|

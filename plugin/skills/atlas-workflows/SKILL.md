@@ -88,6 +88,15 @@ option's `option_type`, `strike`, `expiry`), a size (`contracts`, `quantity`,
   All levels in percent or all in dollars, never mixed. The last one takes
   whatever is left.
 - **A time to be out by**: `exit_at_time`.
+- **Enter by and Close by** (optional): `bracket_enter_by` ends an entry that
+  has not filled by then (a part fill keeps what it bought, and that is
+  managed); `bracket_close_by` sells whatever is held at market by then. Each
+  is `"today"`, `"HH:MM"` (New York, today), a date (`"2026-12-24"`: that
+  day's close, and Close by sells shortly before it) or a date and time. Not
+  after the contract's last day. Left out, the entry waits
+  until it fills, is cancelled or the workflow's day ends. The author's choice:
+  a run never makes one up. A fixed date that has passed stops the run with a
+  clear message, so prefer `"today"` or a time for a workflow that repeats.
 - **Either/or**: give two trades a `label` each and list the other's label in
   `cancels_labels`, and whichever fills first cancels the other (a call and a
   put on the same level).
@@ -259,13 +268,19 @@ These are shapes to start from, not rules. Change anything.
   left out stays as it is.
 - A paused workflow is turned back on with `Workflow-Restore`.
 - `Workflow-Review` shows a run that is waiting for approval, and places it,
-  edits it or throws it away.
+  edits it or throws it away. `reason` (optional) is why, in the person's own
+  words: the workflow reads it at its next run, and it is in the journal.
 - `Workflow-Abort` stops a run in progress.
 - `Workflow-Journal` reads and edits the journal; `Workflow-History` shows
   earlier versions and puts one back.
 - `Workflow-Discover` and `Workflow-Import` find a public workflow and make
   the person a copy that follows its author. `Workflow-Follow` makes that copy
   their own, or follows the author again.
+- **A follower does not run it.** The author's runs bring the trades, so
+  `Workflow-Run` on a copy that follows is refused (`follows_author`). To stop
+  getting them, the person unsubscribes; to run it themselves, they make the
+  copy their own. Changing what it trades (a target, a stop) makes it their
+  own too; their broker, size, budget and filters do not.
 - `Workflow-Delete` removes one for good. Only when the person asks.
 
 ## What to keep in mind

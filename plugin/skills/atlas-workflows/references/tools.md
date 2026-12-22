@@ -259,6 +259,7 @@ Args:
 | `review_id` | string | no | `""` |
 | `reasoning` | string | no |  |
 | `triggers` | array | no |  |
+| `reason` | string | no |  |
 
 ## `Workflow-Abort`
 
@@ -288,6 +289,7 @@ Args:
 | `workflow_id` | string | yes |  |
 | `platform` | string | no | `"other"` |
 | `since` | string | no | `""` |
+| `followers` | boolean | no | `false` |
 
 ## `Workflow-Journal`
 

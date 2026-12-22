@@ -51,3 +51,5 @@ Takes nothing.
 | `group_id` | string | yes |  |
 | `mine` | boolean | no | `false` |
 | `platform` | string | no | `"other"` |
+| `followers` | boolean | no | `false` |
+| `since` | string | no | `""` |

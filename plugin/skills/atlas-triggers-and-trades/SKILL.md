@@ -90,6 +90,22 @@ Exits are optional (no stop and no target is an entry only):
   `bracket_take_profit_levels`.
 - **A time to be out by**: `exit_at_time`, an ISO date-time with its offset
   (`"2026-12-18T15:45:00-05:00"`).
+- **Enter by and Close by** (optional): `bracket_enter_by` ends an entry that
+  has not filled by then (a part fill keeps what it bought, and that is
+  managed); `bracket_close_by` sells whatever is held at market by then. Each
+  is `"today"`, `"HH:MM"` (New York, today), a date (`"2026-12-24"`: that
+  day's close, and Close by sells shortly before it) or a date and time. Not
+  after the contract's last day. Left out, the entry waits until it
+  fills, is cancelled or the contract expires. Only when the person says so:
+  never invent one. `Update-Trading-Trigger` changes them later;
+  `"none"` takes one off.
+- **Filter trades** (optional): `entry_filters`, judged at the moment it would
+  enter. A "no" buys nothing, ends the trigger and tells the person why.
+  `{"max_spread_pct": 8, "vix": {"max": 25}}`. Keys: `max_spread_pct`,
+  `min_open_interest`, `min_volume`, `iv`, `delta`, `max_theta`, `stock_price`,
+  `max_day_move_pct`, `max_gap_pct`, `day_direction` (`with` / `against`),
+  `vix`, `earnings_days`, `skip_news_days`, `max_buying_power_pct`. A new set
+  replaces the old one whole; `{}` clears it. Left out, nothing is filtered.
 - `order_strategy` is worked out from the exits you set when you leave it out.
 
 Then:

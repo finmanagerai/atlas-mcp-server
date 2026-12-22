@@ -445,6 +445,24 @@
       "required": false
     },
     {
+      "name": "bracket_enter_by",
+      "rule_path": "enter_by",
+      "label": "Enter by",
+      "help": "Optional. \"today\" (until today's close) or a time \"HH:MM\" (New York, today). An entry not filled by then ends; a part fill keeps what it bought, and that is managed. Left out: the entry waits until it fills, is cancelled or the day ends. The author's choice: echo the template value verbatim; never invent it.",
+      "kind": "string",
+      "placeholder": "10:30",
+      "required": false
+    },
+    {
+      "name": "bracket_close_by",
+      "rule_path": "close_by",
+      "label": "Close by",
+      "help": "Optional. Whatever is held is sold at market by then: \"today\", a time \"HH:MM\" (New York, today), a date \"2026-12-24\" (sold shortly before the close on that day) or a date and time. Not after the contract's last day. The author's choice: echo the template value verbatim; never invent it.",
+      "kind": "string",
+      "placeholder": "15:45",
+      "required": false
+    },
+    {
       "name": "bracket_trade_budget",
       "rule_path": "_budget_cents",
       "label": "Most to put into this trade ($)",
@@ -1410,6 +1428,40 @@
       ],
       "default": "false",
       "short": "true = a take-profit limit that ended unfilled at the close (a day order) sells the rest at market at the next open, instead of waiting for the price to come back."
+    },
+    {
+      "name": "bracket_enter_by",
+      "rule_path": "enter_by",
+      "label": "Enter by",
+      "help": "Optional. \"today\" (until today's close) or a time \"HH:MM\" (New York, today). An entry not filled by then ends; a part fill keeps what it bought, and that is managed. Left out: the entry waits until it fills, is cancelled or the day ends. The author's choice: echo the template value verbatim; never invent it.",
+      "kind": "string",
+      "placeholder": "10:30",
+      "required": false,
+      "group": "timing",
+      "applies_to": [
+        "stock",
+        "option",
+        "spread"
+      ],
+      "default": "none: the entry waits until it fills, is cancelled or the contract expires (on a workflow, until the end of its day)",
+      "short": "ENTER BY: an entry not filled by then ends (a part fill keeps what it bought, and that is managed). A date \"2026-12-24\" (= that day's close) or a date and time (New York time, or with its offset), \"today\", or \"HH:MM\" (today)."
+    },
+    {
+      "name": "bracket_close_by",
+      "rule_path": "close_by",
+      "label": "Close by",
+      "help": "Optional. Whatever is held is sold at market by then: \"today\", a time \"HH:MM\" (New York, today), a date \"2026-12-24\" (sold shortly before the close on that day) or a date and time. Not after the contract's last day. The author's choice: echo the template value verbatim; never invent it.",
+      "kind": "string",
+      "placeholder": "15:45",
+      "required": false,
+      "group": "timing",
+      "applies_to": [
+        "stock",
+        "option",
+        "spread"
+      ],
+      "default": "none",
+      "short": "CLOSE BY: whatever is held is sold at market by then. A date \"2026-12-24\" = sold shortly before the close on that day; a date and time; \"today\"; or \"HH:MM\" (today). Not after the contract's last day."
     },
     {
       "name": "bracket_trade_budget",

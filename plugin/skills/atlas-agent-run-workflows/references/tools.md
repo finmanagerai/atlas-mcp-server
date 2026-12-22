@@ -184,6 +184,7 @@ Example (nothing to do):
 | `review_id` | string | no | `""` |
 | `reasoning` | string | no |  |
 | `triggers` | array | no |  |
+| `reason` | string | no |  |
 
 ## `Trigger-Workflow-Schema`
 

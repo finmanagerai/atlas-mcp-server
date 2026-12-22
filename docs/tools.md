@@ -129,7 +129,7 @@ decide when to ask you first:
 | `List-Fired-Triggers` | 🟢 reads | List the user's completed (fired) triggers from the archive. |
 | `List-Trading-Triggers` | 🟢 reads | List the user's trading triggers — watching (is_active=true), paused, and saved PREVIEWS (is_active=false with rule._preview). |
 | `Preview-Trading-Trigger` | 🟡 adds | Check a trade and save it as an unarmed PREVIEW for the person to approve; nothing is sent. |
-| `Reactivate-Trigger` | 🔴 acts | Move a fired trigger from the archive back to the active triggers table, resetting it to phase='enter' so it starts monitoring prices again from scratch. |
+| `Reactivate-Trigger` | 🔴 acts | Start a fired trigger again as a new active trigger (a trade that happened stays in the history), resetting it to phase='enter' so it starts monitoring prices again from… |
 | `Trigger-Workflow-Schema` | 🟢 reads | Every field of a TRADE CARD, the shape the trigger tools, Workflow-Create (output_schema.triggers) and a script's atlas.trade all take: type, allowed values, group… |
 | `Update-Trading-Trigger` | 🔴 acts | Edit one trading trigger in place: pass trigger_id and ONLY the trade card fields you are changing (e.g. bracket_stop_loss_stop_price, bracket_take_profit_limit_pct… |
 
@@ -303,7 +303,7 @@ decide when to ask you first:
 | `Agent-Task-Test` | 🟢 reads | Test a tracker (a small Python check the chat writes for the person) on today's bars, and show what it would have caught: each bar of today's session is handed to its… |
 | `Agent-Task-Update` | 🔴 acts | Change a task: its title, its job (prompt), what wakes it, what it may use, its own limits, what trades it leaves alone, or its state (on / stopped / building). |
 | `Agents-Open` | 🟢 reads | Show the person's agents: each one's name, when it runs, what it has said lately and its specialists. |
-| `Browser-Act` | 🟡 adds | Do one thing on the page a browser session is on, then read it again, as a person with a mouse and keys would: click, right_click, double_click, hover, drag (one thing… |
+| `Browser-Act` | 🟡 adds | Do one thing, or several in a row (steps), on the page a browser session is on, then read it again, as a person with a mouse and keys would: click, right_click… |
 | `Browser-Close` | 🟡 adds | Close a browser session (or all of the person's), which also lifts the pause on trading tools once none is open. |
 | `Browser-Open` | 🟡 adds | Open a browser session on a web page and read it. |
 | `Browser-Read` | 🟡 adds | Read a page in a browser session opened with Browser-Open: go to another address (url), or read the page it is on again (after the person signed in, or after… |
