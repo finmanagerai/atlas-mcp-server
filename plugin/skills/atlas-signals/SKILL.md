@@ -194,6 +194,16 @@ sets the owner's OWN order on the plays they post there, with
 - `Signal-Trade-Settings` reads and saves the person's defaults: which
   account, the budget for one trade (`max_per_trade`), and per group the
   breaker and `trade_filters` (above).
+- **Pause instead of leaving or deleting**: `Signal-Trade-Settings` with
+  `group_id` and `paused: true`, sent by itself; `paused: false` resumes. A
+  group they follow or pay for: nothing new is taken for them and they are not
+  messaged about new plays; every setting is kept. A group they own: nobody can
+  post to it until they resume, so ask first, it reaches every follower. Either
+  way an order still waiting for its entry is held and comes back on resume,
+  and open trades keep their stop and targets. Offer it when they say "stop
+  these for a while". The list says `paused`, and `owner_paused` when it is the
+  owner's. An agent is paused with `Agent-Task-Manage` (stop, resume), a
+  workflow with `Workflow-Operate`.
 - `Signal-Group-Create`, `Signal-Group-Change` and `Signal-Group-Performance`
   are for a group the person runs.
 
