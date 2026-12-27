@@ -305,7 +305,7 @@ letters, digits and `_`. Types:
 | `broker` | one of the person's broker accounts (several broker settings are fine) |
 | `signal_group` | one of their signal groups |
 | `workflow` | one of their workflows |
-| `workflow_folder` | one of their workflow folders |
+| `workflow_project` | one of their projects of workflows |
 | `alert` | one of their alerts |
 | `number` | a number |
 | `text` | text |
