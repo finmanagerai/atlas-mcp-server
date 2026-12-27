@@ -88,6 +88,15 @@ Exits are optional (no stop and no target is an entry only):
 - **A target**, one of: `bracket_take_profit_limit_pct` (`50` = up 50%) or
   `bracket_take_profit_limit_price`; or several with
   `bracket_take_profit_levels`.
+- **An option SOLD to open** wins as its premium falls, and the same two
+  fields say so, counted from the price it really fills at: "buy it back at
+  half the premium" is `bracket_take_profit_limit_pct: 50`, "out if the
+  premium doubles" is `bracket_stop_loss_stop_pct: -100`. Give a premium as a
+  price (with `bracket_price_basis: "contract"`) only when the person names
+  that price: half and double of the limit are wrong as soon as it fills
+  better. **A spread sold for a credit** the same way, with its own fields:
+  half the credit is `spread_take_profit_pct: 50`, doubled is
+  `spread_stop: {"basis": "premium", "max_loss_pct": 100}`.
 - **A time to be out by**: `exit_at_time`, an ISO date-time with its offset
   (`"2026-12-18T15:45:00-05:00"`).
 - **Enter by and Close by** (optional): `bracket_enter_by` ends an entry that
