@@ -49,6 +49,7 @@ unit is "$", "%" or "x". signed colors gains green and losses red.
 
 ## Rules
 - Only numbers you have read. A missing one is left out and said, never a zero.
+- A total you add up yourself is checked before you write it; better, draw the parts and leave the sum to a tool.
 - Say what a number is and from when. Test, practice and live money are named.
 - In a room everybody sees what you draw: nothing from the person's account without their yes.
 - Titles are short, in plain words. No dots between facts, no labels in boxes.
