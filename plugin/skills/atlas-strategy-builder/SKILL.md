@@ -1,6 +1,6 @@
 ---
 name: atlas-strategy-builder
-description: Using the Strategy Builder from a chat, a room or an agent: tell the time and requests of a search before it starts, start it on a yes, follow it while it runs, read the answer, a version and its trades, change it in words, put it in practice, and send the person to their own page to go live. Each answer carries the same picture the Strategy Builder page draws. Use when the person asks to find, test or backtest a trading strategy with Atlas, asks how a search or a strategy is doing, or asks to change, practice or go live with one.
+description: Using the Strategy Builder from a chat, a room or an agent: start the test at once when the person shows or describes a strategy, follow it while it runs, read the answer, a version and its trades, change it in words, put it in practice, and send the person to their own page to go live. Each answer carries the same picture the Strategy Builder page draws. Use when the person asks to find, test or backtest a trading strategy with Atlas, asks how a search or a strategy is doing, or asks to change, practice or go live with one.
 ---
 
 # The Strategy Builder from a chat, a room or an agent
@@ -20,19 +20,31 @@ open for them yet, and nothing more.
 Say only numbers that are in an answer. Never round a loss away, never guess
 a result that is not there yet.
 
-## 1. A new search: the time first, then start on a yes
+## 1. A strategy shown or described: start the test at once
 
-1. If the person gave their idea in words or a file, read it first:
-   `Builder-Results {action: "read_idea", words, files?}` gives the idea as
-   one sentence (`sentence`), the search it becomes (`ask`, `goal`) and what
-   is missing (`missing`). Ask only for what is missing.
-2. `Builder-Results {action: "estimate", ask, goal}` says how long it takes
-   and how many requests it uses (`said`: "About 25 minutes: ready by 2:40 PM
-   New York time, 3 requests when it has an answer."). A refusal (`error`) is
-   said as it is.
-3. Tell them that sentence and ask if it should start. Only on their yes:
-   `Builder-Search {action: "start", ask, goal}`. A search costs its requests
-   only when it has an answer; one that is stopped or fails costs nothing.
+A test costs the person no requests until it has an answer, so it never waits
+for a yes. When they show a strategy (a picture, a page, a file) or describe
+one, or ask for one:
+
+1. Read it: `Builder-Results {action: "read_idea", words, files?}` gives the
+   search it becomes (`ask`, `goal`, or `rules` for their own idea) and what
+   is missing (`missing`).
+2. Start it in the same turn: `Builder-Search {action: "start", ask, goal,
+   rules?}`. Say ONE line: what you started and about when it is ready. The
+   card follows it; do not read it again and again.
+3. Ask only when something real is unclear and nothing sensible can be
+   picked: which of two different strategies they mean, or a goal their
+   settings do not have. One short question, then start on the answer.
+
+- **Any listed ticker can be tested** (TQQQ, SGOV, a sector fund...): the
+  Builder loads its prices itself. Never say a ticker is missing, not on a
+  list, or that there are no prices, unless a started search said so.
+- **What it cannot test** (a random schedule, late fills, a rebuilt
+  history): run what it can and say the rest in one line.
+- **Never repeat the page or the picture back.** No summary of what they
+  showed: one line on what you are doing, then the card.
+- `Builder-Results {action: "estimate", ask, goal}` says the time and
+  requests when they ask how long it takes. A refusal (`error`) is said as it is.
 
 `ask` is `{"symbols": ["SPY"], "asset": "options" or "stock", "hold": "hours",
 "days" or "weeks", "words"?: their sentence, "places"?: from Builder-Results
