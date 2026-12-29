@@ -218,7 +218,7 @@ letters, digits and `_`. Types:
 |---|---|
 | `signal_group` | one of their signal groups |
 | `workflow` | one of their workflows |
-| `workflow_folder` | one of their workflow folders |
+| `workflow_project` | one of their projects of workflows |
 | `alert` | one of their alerts |
 | `number` | a number |
 | `text` | text |
