@@ -390,6 +390,17 @@ thing he asked for, often more than once.
   transparent: no background colour of your own on the page or on a piece.
   A side-panel widget's colour is the person's choice in the panel, never
   the agent's.
+- **One edge value, one share of the window.** Every margin at the
+  window's edge is the same proportion of the window's width, so a page looks
+  the same on every screen: `--edge: clamp(10px, 2vw, 28px)` (about 12px at
+  600 wide, 20px at 1024, 26px at 1280), plus the device's safe
+  area where there is one (`max(var(--edge), env(safe-area-inset-top))` at
+  the top, the same on the other sides). The gap from the floating top
+  buttons to the first content is that value. Every floating piece (the top
+  buttons, a scroll-down arrow, a chat box, a speaker bubble) keeps that
+  distance from the window's edges and from each other, and never covers
+  text or another piece. A down arrow sits wholly inside its column, above
+  the chat box. Never a fixed pixel gap instead.
 - **Say less.** One line where you were going to write three. No subtitle
   that repeats the title or the card ("Your trades", under "Trades"). No
   description a button already says. No value said twice.
