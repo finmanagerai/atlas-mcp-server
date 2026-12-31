@@ -1,6 +1,6 @@
 ---
 name: atlas-strategy-builder
-description: Using the Strategy Builder from a chat, a room or an agent: start the test at once when the person shows or describes a strategy, follow it while it runs, read the answer, a version and its trades, change it in words, put it in practice, and send the person to their own page to go live. Each answer carries the same picture the Strategy Builder page draws. Use when the person asks to find, test or backtest a trading strategy with Atlas, asks how a search or a strategy is doing, or asks to change, practice or go live with one.
+description: Using the Strategy Builder from a chat, a room or an agent: make the plan and send it at once when the person shows or describes a strategy (they confirm it in Atlas), follow it while it runs, read the answer, its versions and trades, change it in words, put it in practice, ask the person to go live or roll back, or run it yourself from its template. Each answer carries the same picture the Strategy Builder page draws. Use when the person asks to find, test or backtest a trading strategy with Atlas, asks how a search or a strategy is doing, or asks to change, practice or go live with one.
 ---
 
 # The Strategy Builder from a chat, a room or an agent
@@ -20,21 +20,29 @@ open for them yet, and nothing more.
 Say only numbers that are in an answer. Never round a loss away, never guess
 a result that is not there yet.
 
-## 1. A strategy shown or described: start the test at once
+## 1. A strategy shown or described: the plan, then the person confirms
 
-A test costs the person no requests until it has an answer, so it never waits
-for a yes. When they show a strategy (a picture, a page, a file) or describe
-one, or ask for one:
+Nothing runs until the person confirms the plan in Atlas. Never ask "should I
+start" and never confirm for them. When they show a strategy (a picture, a
+page, a file) or describe one, or ask for one:
 
-1. Read it: `Builder-Results {action: "read_idea", words, files?}` gives the
-   search it becomes (`ask`, `goal`, or `rules` for their own idea) and what
-   is missing (`missing`).
+1. Make the plan: `Builder-Results {action: "plan", words, files?, ask?,
+   goal?, run?, visuals?}`. It has their words and a short version
+   (`prompt`), every option and where it came from (`items`: chosen, typed
+   or guessed), the run settings (`run`), the pictures (`visuals`), and the
+   team (`team`: each explorer's name and prompt, the steps, the Skeptic and
+   its five tests, the Judge and its rules). Show it in a few lines.
 2. Start it in the same turn: `Builder-Search {action: "start", ask, goal,
-   rules?}`. Say ONE line: what you started and about when it is ready. The
-   card follows it; do not read it again and again.
-3. Ask only when something real is unclear and nothing sensible can be
+   rules?, run?, visuals?}`. The answer is `waiting` with `request.link`:
+   Atlas shows them the same plan and it starts when they confirm. Say ONE
+   line: what you sent, and that it starts once they confirm it.
+3. They change something ("only Mondays", "two explorers"): `plan` again
+   with `change: <their words>` (or the new `run`), show the new plan and
+   start that one. Every change makes a new plan they confirm.
+4. `Builder-Results {action: "request", request}` says if they confirmed.
+5. Ask only when something real is unclear and nothing sensible can be
    picked: which of two different strategies they mean, or a goal their
-   settings do not have. One short question, then start on the answer.
+   settings do not have. One short question, then go on with the answer.
 
 - **Any listed ticker can be tested** (TQQQ, SGOV, a sector fund...): the
   Builder loads its prices itself. Never say a ticker is missing, not on a
@@ -49,7 +57,9 @@ one, or ask for one:
 `ask` is `{"symbols": ["SPY"], "asset": "options" or "stock", "hold": "hours",
 "days" or "weeks", "words"?: their sentence, "places"?: from Builder-Results
 choices}`. `goal` is `{"aims"?, "max_fall_pct"?, "start"?}`; left out, their
-own settings are used.
+own settings are used. `run` is `{"explorers": 1-3, "rounds": 1-5,
+"versions_per_explorer": 1-5, "search_limit": 10-60}`; Atlas keeps it inside
+those bounds whatever is sent. `visuals` are ids from the plan's `visuals`.
 
 ## 2. While it runs
 
@@ -80,19 +90,35 @@ person it is running and when it will be ready.
 
 Each of these answers has `said`, a sentence with the main numbers: use it.
 
-## 4. Change, practice, go live
+## 4. Versions, change, practice, go live
 
-- `Builder-Search {action: "tweak", strategy, words}`: changes it in words
-  and tests the new version (a new search; follow it as in 2).
+- `Builder-Search {action: "tweak", strategy, words}`: changes it in words.
+  The person confirms its plan in Atlas, and the new version lands in Test,
+  in the same strategy (also from one that runs live or in practice).
+- `Builder-Results {action: "versions", strategy}`: every version, numbered,
+  with its measures and which one runs. `{action: "pushes", strategy}`: what
+  went live, newest first.
 - `Builder-Search {action: "practice", strategy, start?}`: practice money, no
   order. It gives the strategy a Strategy Manager of its own.
 - `pause` / `resume`: its practice.
-- **Going live is the person's own press, never a tool's.** `Builder-Search
-  {action: "go_live", strategy}` says if it is time (or how many more days and
-  trades of practice it needs) and gives `open`, the manager's page where they
-  press Go live and choose the account and amounts. When `can_press` is false
-  the Go live button is not on that page yet: say so, and that the page shows
-  how practice goes. Give them that link. Never say it went live.
+- **Going live is the person's own press, never a tool's.**
+  `Builder-Results {action: "accounts"}` lists what may be picked: practice
+  and their connected brokers. `Builder-Search {action: "go_live", strategy,
+  account_id, search?}` (search: the version) asks them: Atlas shows the
+  account and, when a version runs already, the script it runs now and the
+  new one; they confirm or decline. The answer is `waiting` with `request`;
+  read it with `request`. An account that is not theirs, or none connected:
+  a `connect` card with a link. Pass it on; never connect a broker yourself.
+  Without `account_id`, `go_live` says if it is time (or how many more days
+  and trades of practice it needs) and gives `open`, the page where they
+  press Go live. Never say it went live before the answer says so.
+- `Builder-Search {action: "rollback", strategy, push}`: back to an earlier
+  push; it asks the person the same way.
+- `{action: "delete_version", strategy, search}` and `{action: "delete_push",
+  strategy, push}`: never the one that runs.
+- `{action: "watcher", strategy, on}`: with the Watcher off, the Strategy
+  Builder makes a new version by itself when the strategy goes off track; it
+  lands in Test, and going live still waits for the person.
 - Starting a practice over (another amount or version) can be done 5 times a
   day from a chat; after that, on its page.
 
@@ -117,3 +143,18 @@ numbers beside it. The card itself is for the screen only; you never see it.
   as JSON), with one sentence above it. Never change its numbers.
 - Everywhere, `link` (and `all_trades`) opens the same search on the Strategy
   Builder page in Atlas.
+
+## 6. Running it yourself (an outside agent)
+
+`Builder-Results {action: "template", ...the same as plan}` gives the plan as
+one JSON: the breakdown, the team's prompts, the run settings, the steps and
+limits, how to spin up that many sub-agents at once, and `choices:
+["atlas_runs_it", "i_run_it"]`.
+
+- `atlas_runs_it`: `Builder-Search start`, as in 1 (the person confirms).
+- `i_run_it`: your own sub-agents are the explorers, with Builder-Lab
+  `brief`, `try`, `check` and `finish`. Rules become trades only in Atlas's
+  lab, and `finish` runs the chosen ones again there. The finished search
+  lands in Test, shown as made outside until that re-run matches.
+- The CLI: `atlas strategy plan`, `atlas strategy template ... --save
+  plan.json`, `atlas strategy start ... --atlas`, `atlas strategy request`.
