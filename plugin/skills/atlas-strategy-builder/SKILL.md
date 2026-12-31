@@ -114,11 +114,15 @@ Each of these answers has `said`, a sentence with the main numbers: use it.
   press Go live. Never say it went live before the answer says so.
 - `Builder-Search {action: "rollback", strategy, push}`: back to an earlier
   push; it asks the person the same way.
-- `{action: "delete_version", strategy, search}` and `{action: "delete_push",
-  strategy, push}`: never the one that runs.
-- `{action: "watcher", strategy, on}`: with the Watcher off, the Strategy
-  Builder makes a new version by itself when the strategy goes off track; it
-  lands in Test, and going live still waits for the person.
+- `{action: "delete", strategy}`, `{action: "delete_version", strategy,
+  search}` and `{action: "delete_push", strategy, push}` ask the person the
+  same way: they confirm or decline in Atlas. Never the one that runs.
+- `rename` (name) and `share` (on) are done at once. `Builder-Results
+  {action: "script", strategy}` opens the script it runs now.
+- `{action: "watcher", strategy, on}`: with the Watcher off it says nothing in
+  the thread; when the strategy goes off track, the Strategy Builder makes a
+  re-tweak and asks the person to confirm its plan; the new version lands in
+  Test, and going live still waits for the person.
 - Starting a practice over (another amount or version) can be done 5 times a
   day from a chat; after that, on its page.
 
@@ -153,7 +157,8 @@ limits, how to spin up that many sub-agents at once, and `choices:
 
 - `atlas_runs_it`: `Builder-Search start`, as in 1 (the person confirms).
 - `i_run_it`: your own sub-agents are the explorers, with Builder-Lab
-  `brief`, `try`, `check` and `finish`. Rules become trades only in Atlas's
+  `brief`, `try`, `check` and `finish`. A `brief` with no search asks the
+  person first; once they confirm, `request` has its `got.search_id`. Rules become trades only in Atlas's
   lab, and `finish` runs the chosen ones again there. The finished search
   lands in Test, shown as made outside until that re-run matches.
 - The CLI: `atlas strategy plan`, `atlas strategy template ... --save
