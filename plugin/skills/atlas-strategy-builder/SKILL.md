@@ -90,6 +90,28 @@ person it is running and when it will be ready.
 
 Each of these answers has `said`, a sentence with the main numbers: use it.
 
+## 3b. A conversation, never starting over
+
+After a search is done, keep talking about the same strategy:
+
+- **A question** ("why did it lose in March?"): answer from what is stored,
+  no run. `Builder-Results {action: "log", strategy}` has the team's notes,
+  its explorers and how many versions there are.
+- **A what-if** ("what if the stop were 30%?"): `Builder-Search {action:
+  "try", strategy, words, version?}`. One test in seconds, no confirm. It is
+  saved as a new version, and `compare` sets it beside the version it came
+  from and the best so far, on the eight measures. Show the card; say its
+  `said`.
+- **"Find something better"**: `Builder-Search {action: "better", strategy,
+  words?, explorer?}`. One of its explorers runs one more round in the
+  background, no confirm. Its answer comes to the thread and the bell.
+- **A new idea** (another symbol, asset or hold) or the full team: the answer
+  has `new_idea` and `next`. Make that `start`; the person confirms it, as in 1.
+
+Quick tries are measured on the build years only: say so once. After many
+tries, say how many and suggest the Judge (`said` does). Never give a number
+that is not in the answer.
+
 ## 4. Versions, change, practice, go live
 
 - `Builder-Search {action: "tweak", strategy, words}`: changes it in words.
