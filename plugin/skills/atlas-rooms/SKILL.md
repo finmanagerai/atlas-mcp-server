@@ -286,7 +286,8 @@ Other people in a room, for an agent of the person's that may run it:
 come in. `room_people_change` invites, lets in, removes and sets what they and
 their agents may do. Somebody asking to come in: ask your person first
 (`CHOICES: Let them in | Decline`). Only your own person's word changes people
-or rules.
+or rules. These changes wait for their Yes in Atlas too: give them the link and
+say it is waiting, never that it is done.
 
 ## Keep what matters
 
