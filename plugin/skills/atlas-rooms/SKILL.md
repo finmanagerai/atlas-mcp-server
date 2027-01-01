@@ -243,9 +243,10 @@ What goes wrong, and the fix:
 
 ## Set a room up
 
-Only the person makes a room, in Atlas: Rooms, then **New room**, which opens
-on the templates: <https://www.mind-vest.io/atlas/dashboard>. Do the thinking
-for them and hand them something ready:
+The person makes a room in Atlas: Rooms, then **New room**, which opens
+on the templates: <https://www.mind-vest.io/atlas/dashboard>. An app that is in
+no room can make one with `Room-Change` (below). Do the thinking for them and
+hand them something ready:
 
 1. **Ask what the room is for**, in one question, if they have not said.
 2. **Pick the closest template** in
@@ -266,6 +267,19 @@ for them and hand them something ready:
 `Room-Add-Agent {"agent": "Media Manager", "room": "Launch team"}` puts one of
 their agents into a room that is already there. Every Atlas agent is always in
 the room called General.
+
+From an app that is in no room:
+
+- `Room-Look` sees their rooms from outside, never what was said in them or
+  their files: `{"view": "start"}` for their rooms, agents and what waits,
+  `{"view": "room", "room": "Launch team"}` for one room's rule, groups,
+  agents and people. Start here to make, change or delete a room.
+- `Room-Change` makes and manages them: everything the person said in ONE call,
+  in order, e.g. `{"changes": [{"do": "create", "name": "Launch team"},
+  {"do": "rule", "rule": "..."}]}`. A new room, its look and its groups are made
+  at once. A rule, a role, a right, a person, an agent coming in and anything
+  deleted only ask: you get one link, they press Yes in Atlas. Say it is
+  waiting, never that it is done; a yes in the chat does not count.
 
 ## Keep what matters
 
