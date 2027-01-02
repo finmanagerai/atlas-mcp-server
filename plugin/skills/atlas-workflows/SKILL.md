@@ -34,6 +34,9 @@ and a workflow with three fields set is a fine workflow.
    meant, the trade above all.
 5. `Workflow-Update` with `status: "active"` when the person says to turn it
    on. `Workflow-Run` runs it once now, to try it.
+   Orders are placed by Atlas's own cloud when the workflow runs, in the
+   broker account the person chose, never by you; a run can be held for their
+   approval (`preview_before_place`).
 6. `Workflow-Logs` for what each run decided and why; `Workflow-Performance`
    for the closed trades and the totals.
 

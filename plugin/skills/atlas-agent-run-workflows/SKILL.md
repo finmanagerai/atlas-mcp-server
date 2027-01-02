@@ -175,8 +175,11 @@ It is a normal run from there. In order:
 
 ## What to keep in mind
 
-- This can place real orders, for the person and for anyone following the
-  workflow. Hand in only what the notes and the market support.
+- You never place the order. You hand in a decision; Atlas's own cloud checks
+  it against the trade card, the person's settings and the daily cap, and its
+  connection to the broker account the person chose places it (or holds it for
+  their approval). Those are real orders, for the person and for anyone
+  following the workflow: hand in only what the notes and the market support.
 - Never invent a size, a budget or a stop the trade card does not carry.
 - One decision per run. Handing the same one in twice within a few seconds is
   taken once.
