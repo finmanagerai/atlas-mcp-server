@@ -475,7 +475,7 @@
       "name": "bracket_auto_size",
       "rule_path": "_auto_size",
       "label": "Auto sizing",
-      "help": "Only beside bracket_trade_budget (refused without one). An object that moves the budget of the NEXT trade at its entry, and can pause the workflow for the day: {\"start\": \"amount\" (the budget typed) | \"account\" (account_pct % of the account's value, never more than the budget), \"account_pct\": 1-100, \"down_after\": N losses in a row, \"down_by\": amount, \"down_unit\": \"pct\" (of the start, up to 100) | \"usd\", \"up_after\": N wins in a row, \"up_by\": amount, \"up_unit\": \"pct\" (up to 500) | \"usd\", \"pause_loss\": {\"amount\", \"unit\": \"usd\" | \"pct\" (of the account) | \"trades\" (that many losing trades today, back tomorrow unless said), \"resume\": \"tomorrow\" | \"week\" | \"manual\"}, \"pause_profit\": {\"amount\", \"unit\" (\"trades\" = winning trades today), \"resume\"}}. One step from the start, never compounding; the next opposite result goes back to the start; a $0 trade counts as neither; never under one contract/share when the start buys one. Wins and losses are this person's closed trades of this workflow. A pause counts today's closed trades of the workflow; resume says how long: \"tomorrow\" (back at the next trading day's open), \"week\" (back at the open a week later), \"manual\" or left out (until it is turned back on). Open trades keep their stops. An object that changes nothing is refused. A trigger on its own (no workflow) takes only start/account_pct. The AUTHOR's setting: a decision step never writes it (it is pinned from the card).",
+      "help": "Only beside bracket_trade_budget (refused without one). An object that moves the budget of the NEXT trade at its entry, and can pause the workflow for the day: {\"start\": \"amount\" (the budget typed) | \"account\" (account_pct % of the account's value, never more than the budget), \"account_pct\": 1-100, \"down_after\": N losses in a row, \"down_by\": amount, \"down_unit\": \"pct\" (of the start, up to 100) | \"usd\", \"up_after\": N wins in a row, \"up_by\": amount, \"up_unit\": \"pct\" (up to 500) | \"usd\", \"down_do\": \"more\" (size up after losses instead) and \"up_do\": \"less\" (size down after wins instead), only when asked for, \"pause_loss\": {\"amount\", \"unit\": \"usd\" | \"pct\" (of the account) | \"trades\" (that many losing trades today, back tomorrow unless said), \"resume\": \"tomorrow\" | \"week\" | \"manual\"}, \"pause_profit\": {\"amount\", \"unit\" (\"trades\" = winning trades today), \"resume\"}}. One step from the start, never compounding; the next opposite result goes back to the start; a $0 trade counts as neither; never under one contract/share when the start buys one. Wins and losses are this person's closed trades of this workflow. A pause counts today's closed trades of the workflow; resume says how long: \"tomorrow\" (back at the next trading day's open), \"week\" (back at the open a week later), \"manual\" or left out (until it is turned back on). Open trades keep their stops. An object that changes nothing is refused. A trigger on its own (no workflow) takes only start/account_pct. The AUTHOR's setting: a decision step never writes it (it is pinned from the card).",
       "kind": "object",
       "required": false
     },
@@ -1196,7 +1196,7 @@
         "option"
       ],
       "default": "the stock price",
-      "short": "\"contract\" = $ stop/target levels are the OPTION premium, not the stock price."
+      "short": "\"contract\" = $ stop/target levels are the OPTION premium, not the stock price. Only for a premium the person names; a share of the premium is a % of the fill. Bought: target 50 = premium up 50%, stop -50 = premium down 50%. Sold to open: target 50 = premium down 50%, stop -100 = premium doubled (only when sold to open)."
     },
     {
       "name": "exit_order_type",
@@ -1483,7 +1483,7 @@
       "name": "bracket_auto_size",
       "rule_path": "_auto_size",
       "label": "Auto sizing",
-      "help": "Only beside bracket_trade_budget (refused without one). An object that moves the budget of the NEXT trade at its entry, and can pause the workflow for the day: {\"start\": \"amount\" (the budget typed) | \"account\" (account_pct % of the account's value, never more than the budget), \"account_pct\": 1-100, \"down_after\": N losses in a row, \"down_by\": amount, \"down_unit\": \"pct\" (of the start, up to 100) | \"usd\", \"up_after\": N wins in a row, \"up_by\": amount, \"up_unit\": \"pct\" (up to 500) | \"usd\", \"pause_loss\": {\"amount\", \"unit\": \"usd\" | \"pct\" (of the account) | \"trades\" (that many losing trades today, back tomorrow unless said), \"resume\": \"tomorrow\" | \"week\" | \"manual\"}, \"pause_profit\": {\"amount\", \"unit\" (\"trades\" = winning trades today), \"resume\"}}. One step from the start, never compounding; the next opposite result goes back to the start; a $0 trade counts as neither; never under one contract/share when the start buys one. Wins and losses are this person's closed trades of this workflow. A pause counts today's closed trades of the workflow; resume says how long: \"tomorrow\" (back at the next trading day's open), \"week\" (back at the open a week later), \"manual\" or left out (until it is turned back on). Open trades keep their stops. An object that changes nothing is refused. A trigger on its own (no workflow) takes only start/account_pct. The AUTHOR's setting: a decision step never writes it (it is pinned from the card).",
+      "help": "Only beside bracket_trade_budget (refused without one). An object that moves the budget of the NEXT trade at its entry, and can pause the workflow for the day: {\"start\": \"amount\" (the budget typed) | \"account\" (account_pct % of the account's value, never more than the budget), \"account_pct\": 1-100, \"down_after\": N losses in a row, \"down_by\": amount, \"down_unit\": \"pct\" (of the start, up to 100) | \"usd\", \"up_after\": N wins in a row, \"up_by\": amount, \"up_unit\": \"pct\" (up to 500) | \"usd\", \"down_do\": \"more\" (size up after losses instead) and \"up_do\": \"less\" (size down after wins instead), only when asked for, \"pause_loss\": {\"amount\", \"unit\": \"usd\" | \"pct\" (of the account) | \"trades\" (that many losing trades today, back tomorrow unless said), \"resume\": \"tomorrow\" | \"week\" | \"manual\"}, \"pause_profit\": {\"amount\", \"unit\" (\"trades\" = winning trades today), \"resume\"}}. One step from the start, never compounding; the next opposite result goes back to the start; a $0 trade counts as neither; never under one contract/share when the start buys one. Wins and losses are this person's closed trades of this workflow. A pause counts today's closed trades of the workflow; resume says how long: \"tomorrow\" (back at the next trading day's open), \"week\" (back at the open a week later), \"manual\" or left out (until it is turned back on). Open trades keep their stops. An object that changes nothing is refused. A trigger on its own (no workflow) takes only start/account_pct. The AUTHOR's setting: a decision step never writes it (it is pinned from the card).",
       "kind": "object",
       "required": false,
       "group": "size",
@@ -1823,7 +1823,7 @@
   "worked_examples": {
     "stock_bracket": {
       "title": "Stock bracket",
-      "description": "Buy 10 AAPL at market now; stop at $240, take profit at $270 (share prices). A stock bracket needs BOTH a stop price and a target price: the broker holds them as one order.",
+      "description": "Buy 10 AAPL at market now; stop at $240, take profit at $270 (share prices). A stop or a target alone is fine too: Atlas watches it.",
       "cards": [
         {
           "symbol": "AAPL",
@@ -1855,6 +1855,23 @@
           "bracket_take_profit_limit_pct": 50,
           "bracket_stop_loss_stop_pct": -30,
           "exit_at_time": "2026-12-18T15:45:00-05:00"
+        }
+      ]
+    },
+    "shares_trailing_stop": {
+      "title": "Shares by a budget with a trailing stop",
+      "description": "Buy up to $5,000 of NVDA shares once NVDA trades at 185 or above; no target, only a trailing stop 8% behind the best price since the fill.",
+      "cards": [
+        {
+          "symbol": "NVDA",
+          "asset_class": "stock",
+          "bracket_trade_budget": 5000,
+          "enter_side": "buy",
+          "enter_order_type": "market",
+          "enter_trigger_operator": "gte",
+          "enter_trigger_value": 185,
+          "order_strategy": "bracket",
+          "bracket_stop_loss_trailing_pct": 8
         }
       ]
     },
@@ -2083,7 +2100,7 @@
     "version": "2026-10-26",
     "description": "Source-of-truth catalog of Atlas alert types — the SAME menu a person uses in the app's alert form. READ this (via the List-Alert-Types tool) and create alerts the SAME way a human navigates the form: pick a type whose create_ui is true, then fill its conditions using ONLY the options listed here (the `label` is the exact wording the app shows on the button). For anything about a Greek / dealer exposure — the 'wall' (king node) shifting to a new strike OR the price crossing a flip level, a strike where the Greek's exposure changes sign (the 'gamma flip') — the ONLY type is 'Greek exposure move' (king_node); which of the two it watches is conditions.move_mode. There is NO separate 'greek flip' / 'gamma flip' TYPE in the app; never create one. Types with create_ui:false (only `custom`) are EDIT-ONLY — not in the create form, so do NOT create them. Create with the Create-Alert tool, or with Manage-Alerts inside an alert-creator workflow. Periodic exposure metrics sample ~every 5 min; price/flow_rank check every few seconds.",
     "common": {
-      "symbol": "Ticker. Required for every type EXCEPT flow_rank, top_flow and trigger_event.",
+      "symbol": "Ticker. Required for every type EXCEPT flow_rank, top_flow, trigger_event and webhook.",
       "expiration_date": "Optional YYYY-MM-DD on greek/exposure types to scope to ONE expiry (e.g. 'SPY GEX flip for 05/06'); omit for the whole chain.",
       "active_from_time": "Optional HH:MM in US/Eastern — the app's 'Active from' time. Only evaluate at/after this each day (pairs with active_to_time to bound an intraday window).",
       "active_to_time": "Optional HH:MM in US/Eastern — the app's 'Active until' time. Only evaluate at/before this each day.",
@@ -2093,7 +2110,7 @@
       "notify_discord": "The app's 'Send a DM when it fires' toggle (default true). Auto-suppressed if a connected workflow already DMs.",
       "notes": "Optional free-text note (top-level field, max ~2000 chars). Attach context or a directive for the workflow/task this alert triggers — e.g. 'Only go long if SPY is green on the day.' When the alert fires, the note is FORWARDED to the triggered workflow/task's agent AND shown in the alert DM. Optional; omit for none.",
       "fan_out": "Identical alerts (same type+symbol+conditions) across many users are evaluated ONCE and the DM is fanned out per subscriber.",
-      "on_fire": "Optional 'When it goes off, also…' actions (any combination): run workflows (workflow_id for one, or workflow_ids:[...] for many), run run-once tasks (task_ids:[...]), re-arm triggers (reactivate_trigger_id for one, or reactivate_trigger_ids:[...] for many), arm a NEW trigger ({\"trigger\": {symbol, broker_account_id, rule}}), or place a LIVE order ({\"order\": {symbol, broker_account_id, rule, \"live\": true}} — double-gated: needs live:true AND the server switch). REAL TIME: \"buddy\": true (or {\"text\": their own words, \"title\": a short headline}) writes the fire into the person's chat and sends it to their phone within seconds; use it whenever they ask to be TOLD when a price or a contract gets somewhere. \"tracker\": {\"name\": \"<saved tracker>\"} runs that tracker once, at the fire, with the price (keep the tracker with on_alert: true).",
+      "on_fire": "Optional 'When it goes off, also…' actions (any combination): run workflows (workflow_id for one, or workflow_ids:[...] for many), run run-once tasks (task_ids:[...]), re-arm triggers (reactivate_trigger_id for one, or reactivate_trigger_ids:[...] for many), arm a NEW trigger ({\"trigger\": {symbol, broker_account_id, rule}}), or place a LIVE order ({\"order\": {symbol, broker_account_id, rule, \"live\": true}} — double-gated: needs live:true AND the server switch). REAL TIME: \"buddy\": true (or {\"text\": their own words, \"title\": a short headline}) writes the fire into the person's chat and sends it to their phone within seconds; use it whenever they ask to be TOLD when a price or a contract gets somewhere. \"tracker\": {\"name\": \"<saved tracker>\"} runs that tracker once, at the fire, with the price (keep the tracker with on_alert: true); a webhook's body rides along exactly as it came. \"room\": {\"id\": \"<one of the person's own rooms>\", \"say\": \"body\" | \"line\"} posts in that room: a webhook's body exactly as it came (any other alert, its message), or one line that it went off.",
       "intraday_only": "Optional bool, default false. false = a change that happened while the market was SHUT still counts: the last reading of the previous session is compared against the first of this one, so an overnight/weekend move fires at the open. true = only a change DURING one session counts; the first reading of each ET day just re-arms the alert. Supported on king_node, level_approach, volume_spike, volume_shift, flow_rank, top_flow, price and contract_price. SEPARATE from the contract roll: an alert with no expiration_date pinned follows the FRONT expiry, which rolls daily, and the worker always re-baselines on a roll rather than reporting it as a move — so a roll never fires, whatever this is set to.",
       "expiration_range": "Optional how far out, on king_node / volume_spike / level_approach (a Greek wall) and flow: '0dte' (the nearest expiry; the default on exposure types), '1w', '1m', '3m', '6m' (exposure is summed across every expiry in the window; on flow it keeps only trades on contracts expiring inside it), or 'any' (flow only, the default: no filter). Set this OR expiration_date, never both."
     },
@@ -2364,12 +2381,12 @@
         "label": "My trigger acts",
         "create_ui": true,
         "symbol_required": false,
-        "description": "My trigger acts — alerts you when one of your OWN trading triggers acts: it places/exits a trade, is paused, or is deleted. No ticker needed. Pick which events to watch; optionally scope to a single trigger, one source workflow/task, one signal group (any trigger a play from that group placed), and/or one broker account.",
+        "description": "My trigger acts — alerts you when one of your OWN trading triggers acts: it places/exits a trade, is paused, or is deleted. No ticker needed. Pick which events to watch; optionally scope to a single trigger, one source workflow/task, one Signal (any trigger a play from that Signal placed), and/or one broker account.",
         "conditions": {
           "events": "one or more of: placed | exited | paused | deleted",
           "trigger_id": "optional: only this trigger id (omit = any of your triggers)",
           "source_workflow_id": "optional: only triggers created by this workflow or task id. Omit for any. \"none\" = only triggers no workflow or task created (your own, or a play's)",
-          "signal_group_id": "optional: only triggers that came from this signal group id — any play posted to or taken from that group. Omit for any. \"none\" = only triggers that did NOT come from a signal group",
+          "signal_group_id": "optional: only triggers that came from this Signal id — any play posted to or taken from that Signal. Omit for any. \"none\" = only triggers that did NOT come from a Signal",
           "broker_account_id": "optional: only triggers trading through this broker account (omit = any broker)"
         },
         "example": {
@@ -2378,6 +2395,27 @@
           "conditions": {
             "events": [
               "placed"
+            ]
+          }
+        }
+      },
+      {
+        "type": "webhook",
+        "label": "Webhook",
+        "create_ui": true,
+        "symbol_required": false,
+        "description": "Webhook: goes off when anything is sent to the alert's own secret address (a charting site's alert, a bank, a payment service, a script, anything that can send a web request). Not only for trading: no ticker needed. The address is made with the alert and shown once (in the answer as hook_url); Alert-Webhook-Address makes a new one and the old one stops working. What is sent (JSON, plain text, anything, up to 32 KB) is NEVER parsed or changed: the workflow gets it in trigger_payload.body as the text it was (with trigger_payload.content_type), the agent it wakes (on_fire.tracker) and the room it posts in (on_fire.room) get it exactly as sent, and the DM shows its first lines as text. Every call is kept on the alert's page as it came, newest first (200, 30 days). Goes off at any time of day unless active_from_time / active_to_time are set; there is no cooldown: every call within 30 a minute an address may fire. Pause and expires_at work as on every alert. Optional: only when the message has words, or a JSON field has a value (that check reads a copy and changes nothing).",
+        "conditions": {
+          "match_words": "optional: words that must all be in the message (any case), as a list or split by commas; at most 10 (like paid)",
+          "match_field": "optional: a JSON field of the message, dots for one inside another (like event or data.status); goes with match_value",
+          "match_value": "optional: the value match_field must have (any case); goes with match_field"
+        },
+        "example": {
+          "name": "Invoice paid",
+          "alert_type": "webhook",
+          "conditions": {
+            "match_words": [
+              "paid"
             ]
           }
         }

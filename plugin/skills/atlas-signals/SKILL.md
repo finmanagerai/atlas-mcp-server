@@ -1,20 +1,20 @@
 ---
 name: atlas-signals
-description: Post, read, take and manage plays (signals) on Atlas, where a play is one trade idea written down in full and shared with a board or a group. Use when the person wants to post a trade call, read what was posted, take a play into their own account, follow a group, or change how plays are handled for them.
+description: Post, read, take and manage signals on Atlas, where a signal is one trade idea written down in full and shared with a board or a group. Use when the person wants to post a trade call, read what was posted, take a signal into their own account, follow a group, or change how signals are handled for them.
 ---
 
-# Plays (signals)
+# Signals
 
-A play is one trade somebody is calling: what to buy, where to get in, where
+A signal is one trade somebody is calling: what to buy, where to get in, where
 to take profit, where to get out, and how much. It is posted to the community
 board or to a group, and the people who follow it can take it.
 
-This page says what is possible. Almost every field is optional: a play can be
+This page says what is possible. Almost every field is optional: a signal can be
 as little as a contract and "take it now".
 
-- `references/play.json`: every field of a play, the rule about units, and
+- `references/play.json`: every field of a signal, the rule about units, and
   worked examples. `Signal-Schema` answers with the same thing live.
-- `references/tools.md`: every field each play tool accepts.
+- `references/tools.md`: every field each signal tool accepts.
 
 ## Posting one
 
@@ -25,11 +25,11 @@ as little as a contract and "take it now".
 3. To change one that is up, `Signal-Update`, not a second post: posting again
    leaves both on the board. `Signal-Delete` takes one down.
 
-Posting is a real action. The play is visible to other people at once, people
+Posting is a real action. The signal is visible to other people at once, people
 who chose automatic taking get an order placed for them, and with
 `trade_for_me` the person's own order goes in too. Post only what they said.
 
-### What a play can carry
+### What a signal can carry
 
 | Part | Fields | Notes |
 |---|---|---|
@@ -40,11 +40,11 @@ who chose automatic taking get an order placed for them, and with
 | How much | `contracts` or `quantity`, **or** `trade_budget` in dollars | One or the other |
 | When | `enter_at`, `exit_at` | Optional times to get in by, or be out by |
 | Its last day | `enter_by`, `close_by` | Optional. An entry not filled by `enter_by` ends; what is held is sold at market by `close_by`. `"today"`, `"HH:MM"` (New York), a date, or a date and time. Every taker's order carries them |
-| Why, and how sure | `reason`, `score` (1 to 10) | A play with no score counts as 10 |
+| Why, and how sure | `reason`, `score` (1 to 10) | A signal with no score counts as 10 |
 | Where | `group_id` | Empty for the community board |
 | In it yourself | `trade_for_me`, `broker_account_id` | Places the author's own order |
 | Two trades, one idea | `second_leg`, `link_mode` | `"oco"`: whichever fills first cancels the other. `"oeo"`: the second starts only once the first fills |
-| A spread (several legs, one trade) | `spread` | Vertical, iron condor, butterfly, iron butterfly, straddle or strangle as ONE play: every taker gets every leg as one order. Leave `strike`, `option_type`, `entries`, `tps` and `stop` out; the fields are in Signal-Schema's `spread_plays` |
+| A spread (several legs, one trade) | `spread` | Vertical, iron condor, butterfly, iron butterfly, straddle or strangle as ONE signal: every taker gets every leg as one order. Leave `strike`, `option_type`, `entries`, `tps` and `stop` out; the fields are in Signal-Schema's `spread_plays` |
 
 ### The one thing that goes wrong: units
 
@@ -109,18 +109,18 @@ is a different trade.
 ## Reading and taking
 
 - `Signal-List` reads a board a page at a time: `board` is `community` or
-  `private`, or pass one `group_id`. `Signal-Show` shows one play.
-- `Signal-Take` takes a play into the person's own account. It can carry
+  `private`, or pass one `group_id`. `Signal-Show` shows one signal.
+- `Signal-Take` takes a signal into the person's own account. It can carry
   their own size (`contracts`), their own limit for the trade
   (`max_per_trade`), and the account. Taking places a real order.
-- Before you take a play by hand for them, call `Signal-Filter-Check` with its
+- Before you take a signal by hand for them, call `Signal-Filter-Check` with its
   `signal_id`. If it breaks any of their filters, say which in plain words
   and take it only if they still want it ("take anyway"). Filters never stop
   a hand take.
-- `Signal-My-Order` changes or pulls the person's own order on a play.
-- `Signal-Pending` and `Signal-Answer` are for plays waiting on the person's
+- `Signal-My-Order` changes or pulls the person's own order on a signal.
+- `Signal-Pending` and `Signal-Answer` are for signals waiting on the person's
   yes or no. Ask "are you sure?" first, as the app does. Send the `revision`
-  of the play they saw: if the author changed it since, nothing is placed and
+  of the signal they saw: if the author changed it since, nothing is placed and
   the answer is code `changed` with `changes` (what, was, now). Tell them what
   changed and ask again. `reason` is optional: why, in their own words, kept
   with their answer. Never make one up.
@@ -133,12 +133,12 @@ is a different trade.
 |---|---|
 | "Post it, $500 of it" | `Signal-Post` `trade_budget: 500` (never with `contracts`/`quantity`). A spread: `trade_budget` sizes by what one spread can lose |
 | "Size my own order from my account" (author) | `Signal-Post` `auto_size` beside `trade_budget`: `{"start": "account", "account_pct": 40}`. It sizes the poster's own order only |
-| "Never more than $300 a play for me" | `Signal-Trade-Settings` `max_per_trade: 300` (with `group_id` for one group) |
-| "Stop taking this group's plays if I lose $200 today" | `Signal-Trade-Settings` `group_id`, `pause_loss: {"amount": 200, "unit": "usd", "resume": "tomorrow"}` (`pause_profit` the same; `{}` turns one off) |
+| "Never more than $300 a signal for me" | `Signal-Trade-Settings` `max_per_trade: 300` (with `group_id` for one group) |
+| "Stop taking this group's signals if I lose $200 today" | `Signal-Trade-Settings` `group_id`, `pause_loss: {"amount": 200, "unit": "usd", "resume": "tomorrow"}` (`pause_profit` the same; `{}` turns one off) |
 | "Turn it back on" | `Signal-Trade-Settings` `group_id`, `accept_mode: "auto"` |
 | "Only puts, rated 7+, tight spreads" | `Signal-Trade-Settings` `group_id` (`"community"` for the board), `trade_filters: {"kinds": ["puts"], "min_score": 7, "max_spread_pct": 10}` |
 | "Sell everything at TP2" (a group they follow or own) | `Signal-Trade-Settings` `group_id`, `take_all_at_tp: 2`. Later targets do nothing for them; no target moves. `0` turns it off |
-| "Also put this group's plays on Robinhood, $300 each" (a group they follow or own) | `Signal-Trade-Settings` `group_id`, `add_accounts: [{"account_id": "<from the read>", "budget_dollars": 300}]` (or `"contracts": 2`). It adds that account, or changes its size, and keeps the others. For two groups, one call each |
+| "Also put this group's signals on Robinhood, $300 each" (a group they follow or own) | `Signal-Trade-Settings` `group_id`, `add_accounts: [{"account_id": "<from the read>", "budget_dollars": 300}]` (or `"contracts": 2`). It adds that account, or changes its size, and keeps the others. For two groups, one call each |
 | "Take Alpaca off that group" | `Signal-Trade-Settings` `group_id`, `remove_accounts: ["<its account_id>"]`. Only that one comes off |
 
 Account ids come from `Signal-Trade-Settings` with no arguments (`accounts`);
@@ -149,15 +149,15 @@ A group they pay for takes only `accept_mode` and `max_per_trade`.
 ## Trade settings for a group the person owns
 
 On the website a group owner has a **Trade settings** button on Signals. It
-sets the owner's OWN order on the plays they post there, with
+sets the owner's OWN order on the signals they post there, with
 `Signal-Trade-Settings` and that `group_id`:
 
 | When the person asks | Do |
 |---|---|
-| "Put my own plays in my other account" | `broker_account_id` |
-| "$400 of each of my plays" / "2 contracts" | `max_per_trade: 400` or `contracts: 2` (0 goes back to what each play says) |
+| "Put my own signals in my other account" | `broker_account_id` |
+| "$400 of each of my signals" / "2 contracts" | `max_per_trade: 400` or `contracts: 2` (0 goes back to what each signal says) |
 | "Size mine up and down with my record" | `auto_size`, only with `max_per_trade` |
-| "Stop my own orders if I lose $300 today" | `pause_loss: {"amount": 300, "unit": "usd"}` (`pause_profit` the same). The plays still post to followers |
+| "Stop my own orders if I lose $300 today" | `pause_loss: {"amount": 300, "unit": "usd"}` (`pause_profit` the same). The signals still post to followers |
 | "Turn my own orders back on" (after the breaker) | `resume_own_orders: true` |
 | "Sell everything at TP2" | `take_all_at_tp: 2` |
 
@@ -168,7 +168,7 @@ sets the owner's OWN order on the plays they post there, with
   what was saved, `{}` clears it. Never on an author's own row; the author is
   never filtered. Filters never stop a hand take: the website shows which
   filters it breaks and offers "Take anyway", and you call
-  `Signal-Filter-Check` first and say which it breaks (above). A skipped play
+  `Signal-Filter-Check` first and say which it breaks (above). A skipped signal
   sends ONE notice naming the filter.
 - The keys: `kinds` (calls/puts/shares/spreads), `max_spread_pct`,
   `min_score` (1-10), `min_open_interest`, `min_volume`,
@@ -183,13 +183,13 @@ sets the owner's OWN order on the plays they post there, with
 - Open interest, expiry, strike, IV, delta and theta are options only (a
   spread: each leg, net delta and theta). Market filters are checked at the
   entry and skip only when the number is readable; `max_contract_cost` skips
-  a play whose price cannot be known.
+  a signal whose price cannot be known.
 
 ## Groups and following
 
 - `Signal-Discover` finds public groups. `Signal-Follow` follows one or stops,
-  and sets how its plays are handled: `accept_mode` is `manual` (the default:
-  nothing is placed, each play is taken by hand) or `auto` (each new play is
+  and sets how its signals are handled: `accept_mode` is `manual` (the default:
+  nothing is placed, each signal is taken by hand) or `auto` (each new signal is
   placed for the person, sized from their budget).
 - `Signal-Trade-Settings` reads and saves the person's defaults: which
   account, the budget for one trade (`max_per_trade`), and per group the
@@ -197,7 +197,7 @@ sets the owner's OWN order on the plays they post there, with
 - **Pause instead of leaving or deleting**: `Signal-Trade-Settings` with
   `group_id` and `paused: true`, sent by itself; `paused: false` resumes. A
   group they follow or pay for: nothing new is taken for them and they are not
-  messaged about new plays; every setting is kept. A group they own: nobody can
+  messaged about new signals; every setting is kept. A group they own: nobody can
   post to it until they resume, so ask first, it reaches every follower. Either
   way an order still waiting for its entry is held and comes back on resume,
   and open trades keep their stop and targets. Offer it when they say "stop
@@ -207,15 +207,15 @@ sets the owner's OWN order on the plays they post there, with
 - `Signal-Group-Create`, `Signal-Group-Change` and `Signal-Group-Performance`
   are for a group the person runs.
 
-## Once a play is a trade
+## Once a signal is a trade
 
 Only the author steers it: `Trade-Take-Profit` and `Trade-Edit-Exit` are the
-author's. Somebody who took a play can close their own position with
+author's. Somebody who took a signal can close their own position with
 `Trade-Close`. See the `atlas-triggers-and-trades` skill.
 
 ## What to keep in mind
 
-- Ask for targets. A play with none is allowed, and is rarely what was meant.
+- Ask for targets. A signal with none is allowed, and is rarely what was meant.
 - Never send a size and a budget together.
 - Switch a follow to `auto` only when the person asks for it: from then on
   orders are placed for them without a question each time.

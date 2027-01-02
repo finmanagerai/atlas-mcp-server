@@ -32,7 +32,7 @@ first look around.
      in each run; Atlas checks it and carries it out on the person's own
      terms. See `atlas-agent-run-workflows`, and `atlas-agent-run-loop` for
      running it on a schedule.
-   - **Read plays**: the trade ideas posted on the community board and in the
+   - **Read signals**: the trade ideas posted on the community board and in the
      groups they follow. See `atlas-signals`.
    - **See their account**: holdings, orders, open trades and results.
    - **Put agents to work**: three ready-made agents, or one of their own. See
@@ -50,7 +50,7 @@ first look around.
   their own setups (workflows, alerts) does not.
 - **Nothing is bought, sold or changed at a broker from here.** Placing an
   order, setting up a trade that waits for a price, closing a trade, and
-  posting or taking a play are done in Atlas itself, on the dashboard. When
+  posting or taking a signal are done in Atlas itself, on the dashboard. When
   the person asks for one of those, say so and give them the dashboard link.
   Do not look for another way to do it.
 - A workflow is a plan the person writes and switches on. Atlas runs it later

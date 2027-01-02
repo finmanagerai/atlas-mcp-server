@@ -25,12 +25,31 @@ Takes nothing.
 | Field | Type | Needed | Default |
 |---|---|---|---|
 | `account_id` | string | yes |  |
+| `where` | array | no |  |
+| `top` | integer | no |  |
+| `by` | string | no |  |
+| `sort` | string | no |  |
+| `limit` | integer | no |  |
+| `next` | string | no |  |
+| `fields` | array | no |  |
+| `group_by` | array | no |  |
+| `all` | boolean | no | `false` |
 
 ## `All-Account-Holdings`
 
 🟢 reads. Everything held across ALL linked brokerage accounts: stocks, ETFs, options, crypto and more, each tagged with the account it is in. `accounts` lists every account with how many positions it has and when the broker last reported them, or why it could not be read.
 
-Takes nothing.
+| Field | Type | Needed | Default |
+|---|---|---|---|
+| `where` | array | no |  |
+| `top` | integer | no |  |
+| `by` | string | no |  |
+| `sort` | string | no |  |
+| `limit` | integer | no |  |
+| `next` | string | no |  |
+| `fields` | array | no |  |
+| `group_by` | array | no |  |
+| `all` | boolean | no | `false` |
 
 ## `Preview-Trading-Trigger`
 
@@ -100,6 +119,7 @@ Takes nothing.
 | `spread_take_profit_close_with` | string | no |  |
 | `spread_stop_close_with` | string | no |  |
 | `spread_close_at` | string | no |  |
+| `bracket_leave_rest_open` | boolean | no |  |
 
 ## `Create-Trading-Trigger`
 
@@ -171,6 +191,7 @@ Takes nothing.
 | `spread_take_profit_close_with` | string | no |  |
 | `spread_stop_close_with` | string | no |  |
 | `spread_close_at` | string | no |  |
+| `bracket_leave_rest_open` | boolean | no |  |
 
 The tool's own description, in full:
 
@@ -178,6 +199,7 @@ The tool's own description, in full:
 Arm a trade: Atlas watches it and places it at the broker by itself. Call Preview-Trading-Trigger first and arm with its preview_id once the person says yes (the widget's 'Activate trigger' does this). Takes the same card fields and must-haves as Preview: (1) symbol + asset_class; (2) quantity / contracts / spreads or bracket_trade_budget; (3) enter_side + enter_order_type. account_id is required to arm. All fields: Trigger-Workflow-Schema.
 
 MORE OF YOUR ACCOUNTS: accounts [{account_id, contracts} or {account_id, budget_dollars}] puts the SAME trade on each of those accounts too (real, paper or virtual, from Broker-Connections), each with ITS OWN size: contracts = a whole count (shares on a stock), budget_dollars = sized by that budget at the fill; one or the other per account. account_id stays the main account and keeps the card's own size. Example: 2 contracts on the main account and 4 on another = contracts 2 + accounts [{account_id: 'B', contracts: 4}]. Each is exited on its own. Works for market and limit entries and for linked sets.
+EACH ACCOUNT MAY HAVE ITS OWN SETTINGS beside its size; what it does not name is as on the main account, and null means none on that account: auto_size (as this tool's auto_size, beside budget_dollars), trade_filters (as entry_filters here), take_all_at_tp (2 = sell everything at the 2nd target), exit_split ('front' sells more early, 'back' more late, 'even', or 'follow' = as on the card), notify {dm, phone} (where that account's order messages go). Example: accounts [{account_id: 'B', budget_dollars: 500, take_all_at_tp: 1, trade_filters: {max_spread_pct: 8}, notify: {dm: false, phone: true}}]. filters_off / exits_off true keep an account's values without using them.
 
 THE CARD'S FIELDS, BY GROUP (each one is a parameter of this tool, typed and described):
   What to trade: asset_class, option_type, strike, expiry.
@@ -188,7 +210,7 @@ THE CARD'S FIELDS, BY GROUP (each one is a parameter of this tool, typed and des
   Timing: enter_at_time, exit_at_time, bracket_enter_by, bracket_close_by.
   Linked trades: oco_group, label, cancels_labels, activates_labels.
   Spreads: spread_strategy, spread_side, spread_direction, spread_legs_spec, spread_legs, spread_take_profit_pct, spread_take_profit_price, spread_take_profit_stock, spread_stop, spread_take_profit_close_with, spread_stop_close_with, spread_close_at.
-  Exits are optional: no stop and no target is an entry only. A % stop or target is the option's premium (stop negative: -30); a $ level is the stock price unless bracket_price_basis is "contract". A stock bracket needs BOTH a stop price and a target price. order_strategy is worked out from the exits you set when left out.
+  Exits are optional: no stop and no target is an entry only. A % stop or target is the option's premium (stop negative: -30); a $ level is the stock price unless bracket_price_basis is "contract". A stop or a target may stand alone; no entry price = market. order_strategy is worked out from the exits you set when left out.
 
 IMPORTANT: Do NOT call this tool directly for a new trade — call Preview-Trading-Trigger first and let the user confirm by clicking 'Activate trigger' in the preview card. A LINKED SET (legs + link_mode) is the exception: its preview is a check that saves nothing, so after the person says yes this tool is called with the same legs, link_mode and account_id.
 
@@ -350,6 +372,7 @@ AUTO SIZING (with a budget only): `auto_size` = {"start": "account", "account_pc
 | `spread_take_profit_close_with` | string | no |  |
 | `spread_stop_close_with` | string | no |  |
 | `spread_close_at` | string | no |  |
+| `bracket_leave_rest_open` | boolean | no |  |
 
 ## `Delete-Trading-Trigger`
 
@@ -376,6 +399,14 @@ AUTO SIZING (with a budget only): `auto_size` = {"start": "account", "account_pc
 | `until` | string | no | `""` |
 | `newest` | integer | no | `0` |
 | `offset` | integer | no | `0` |
+| `where` | array | no |  |
+| `top` | integer | no |  |
+| `by` | string | no |  |
+| `sort` | string | no |  |
+| `next` | string | no |  |
+| `fields` | array | no |  |
+| `group_by` | array | no |  |
+| `all` | boolean | no | `false` |
 
 ## `List-Fired-Triggers`
 
@@ -389,6 +420,14 @@ AUTO SIZING (with a budget only): `auto_size` = {"start": "account", "account_pc
 | `until` | string | no | `""` |
 | `newest` | integer | no | `0` |
 | `offset` | integer | no | `0` |
+| `where` | array | no |  |
+| `top` | integer | no |  |
+| `by` | string | no |  |
+| `sort` | string | no |  |
+| `next` | string | no |  |
+| `fields` | array | no |  |
+| `group_by` | array | no |  |
+| `all` | boolean | no | `false` |
 
 ## `Reactivate-Trigger`
 
@@ -486,6 +525,14 @@ ACCOUNT RULE: If the user has more than one connected broker account, you MUST s
 |---|---|---|---|
 | `statuses` | array | no |  |
 | `limit` | integer | no | `50` |
+| `where` | array | no |  |
+| `top` | integer | no |  |
+| `by` | string | no |  |
+| `sort` | string | no |  |
+| `next` | string | no |  |
+| `fields` | array | no |  |
+| `group_by` | array | no |  |
+| `all` | boolean | no | `false` |
 
 ## `Trade-Close`
 
@@ -526,6 +573,7 @@ ACCOUNT RULE: If the user has more than one connected broker account, you MUST s
 | `spread_take_profit` | object | no |  |
 | `stop_close_with` | string | no |  |
 | `take_profit_close_with` | string | no |  |
+| `leave_rest_open` | boolean | no |  |
 
 ## `Trade-Edit-Entry`
 

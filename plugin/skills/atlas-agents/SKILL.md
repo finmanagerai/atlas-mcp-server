@@ -23,9 +23,9 @@ reply and files waiting. The `atlas-rooms` skill has the rest.
 ## Agent or workflow? Decide first, say it in one line
 
 - **Workflow** = a TRADE PLAN. It runs on an alert or a schedule and places,
-  sends or reviews plays ("buy SPY calls when the wall flips", "every 9:35 check
-  QQQ and send a play to my group"). See the `atlas-workflows` skill
-  (`Workflow-Create`, `Workflow-Templates`; a workflow that sends plays
+  sends or reviews signals ("buy SPY calls when the wall flips", "every 9:35 check
+  QQQ and send a signal to my group"). See the `atlas-workflows` skill
+  (`Workflow-Create`, `Workflow-Templates`; a workflow that sends signals
   writes them in its `output_schema.plays`).
 - **Agent** = a STANDING WORKER WITH A JOB TITLE. It watches, tells and looks
   after things over time ("watch my positions and tell me at +25%", "tell me

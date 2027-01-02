@@ -40,6 +40,14 @@ what is possible.
 | `from_time` | string | no |  |
 | `to_time` | string | no |  |
 | `theme` | string | no | `"dark"` |
+| `where` | array | no |  |
+| `top` | integer | no |  |
+| `by` | string | no |  |
+| `sort` | string | no |  |
+| `next` | string | no |  |
+| `fields` | array | no |  |
+| `group_by` | array | no |  |
+| `all` | boolean | no | `false` |
 
 The tool's own description, in full:
 
@@ -48,46 +56,47 @@ Return options-flow trades — a historical record of the trades
     that printed. Not a live feed.
 
     GIVE IT TIME. A big name (SPY, QQQ, SPX, NVDA) across several expiries, a
-    wide date range, or a cold read can take several minutes, up to about ten.
-    Wait for it rather than retrying (a retry starts the read again); narrow it
-    with expiration_date / expiry_within_days, a strike, min_premium or a
-    shorter date range to make it quick.
+wide date range, or a cold read can take several minutes, up to about ten.
+Wait for it rather than retrying (a retry starts the read again); narrow it
+with expiration_date / expiry_within_days, a strike, min_premium or a
+shorter date range to make it quick.
 
-    ── Three modes (chosen by what you pass) ────────────────────────
-      1. **Top-N feed** — `symbol` omitted. Iterates the tickers Atlas
-         streams, pulls each ticker's prints for the current trading day,
-         ranks by **premium descending**. Returns the biggest
-         block/sweep prints across the universe. Symbols you've queried
-         today bubble into the pool too (and retire overnight).
+── Three modes (chosen by what you pass) ────────────────────────
+  1. **Top-N feed** — `symbol` omitted. Iterates the tickers Atlas
+     streams, pulls each ticker's prints for the current trading day,
+     ranks by **premium descending**. Returns the biggest
+     block/sweep prints across the universe. Symbols you've queried
+     today bubble into the pool too (and retire overnight).
 
-      2. **Single-symbol, no specific contract** — `symbol=X` with no
-         `expiration_date`/`strike`/`option_symbol`. Reads the recorded
-         flow first; if empty (e.g. a ticker Atlas does not stream, like
-         INTC), **automatically falls back** to a
-         multi-expiry historical scan: every expiration within the
-         next 30 days, top-volume strikes per expiry, trades + matched
-         historical NBBO for real `bs`/`side` derivation. Set
-         `include_historical_fallback=false` to disable.
+  2. **Single-symbol, no specific contract** — `symbol=X` with no
+     `expiration_date`/`strike`/`option_symbol`. Reads the recorded
+     flow first; if empty (e.g. a ticker Atlas does not stream, like
+     INTC), **automatically falls back** to a
+     multi-expiry historical scan: every expiration within the
+     next 30 days, top-volume strikes per expiry, the trades of
+     each. Set
+     `include_historical_fallback=false` to disable.
 
-      3. **Specific contract** — `symbol=X` with `expiration_date=Y`
-         and `strike=Z` (or `option_symbol=O:...`). Stored-only, no
-         fallback. Use this when the user wants a specific contract
-         drilldown.
+  3. **Specific contract** — `symbol=X` with `expiration_date=Y`
+     and `strike=Z` (or `option_symbol=O:...`). Only what Atlas
+     recorded: a contract is recorded while a trade or an alert
+     needs it. Empty here means nobody was recording it, NOT that it
+     did not trade; say that.
 
-      4. **Several names at once** — `symbols=["PANW","NET","CRWD"]` (or a
-         comma-separated `symbol`). Pulls each one and RANKS them against
-         each other by total premium, with the call/put lean and whether
-         the money is opening or closing positions. This is the peer
-         comparison — "which of these has the flow" — in ONE call instead
-         of one per name, and a ticker with nothing on the tape says so
-         rather than being dropped. Up to 8 names.
+  4. **Several names at once** — `symbols=["PANW","NET","CRWD"]` (or a
+     comma-separated `symbol`). Pulls each one and RANKS them against
+     each other by total premium, with the call/put lean and whether
+     the money is opening or closing positions. This is the peer
+     comparison — "which of these has the flow" — in ONE call instead
+     of one per name, and a ticker with nothing on the tape says so
+     rather than being dropped. Up to 8 names.
 
-      5. **`view="contract"`** — the per-hour PREMIUM HISTOGRAM for one
-         contract: a bar per market hour (9 AM .. 3 PM ET) stacking
-         opening premium over closing, with the dominant side labelled.
-         Name the contract the same way mode 3 does. This is the whole
-         session off the stored tape, not just the prints in the table,
-         and it renders in the same widget as the board.
+  5. **`view="contract"`** — the per-hour PREMIUM HISTOGRAM for one
+     contract: a bar per market hour (9 AM .. 3 PM ET) stacking
+     opening premium over closing, with the dominant side labelled.
+     Name the contract the same way mode 3 does. It holds the time
+     Atlas was recording that contract, which the title names, and
+     it renders in the same widget as the board.
 
     ── Defaults applied ─────────────────────────────────────────────
       * **`trade_type`**: defaults to `"block,sweep"` in top-N AND
@@ -114,9 +123,19 @@ Return options-flow trades — a historical record of the trades
     ── Row shape ────────────────────────────────────────────────────
       Every row is one trade. Never aggregated, never net-flow. Each
       carries:
-        * `side` ∈ {"buy", "sell", "unknown"} — derived from
-          price-vs-NBBO; "unknown" when confidence is too low to
-          commit (no percentage shown).
+        * `side`: "buy" or "sell" when the price was at (or right next
+          to) the ask or the bid in force at the exact moment of the
+          trade; "middle" when it was in between. "unknown" with `side_pending` is not looked up yet: say
+          so, ask again in a minute. `sides` counts them.
+        * `side_label`: what to SAY and show: "buy" (nearer the ask),
+          "sell" (nearer the bid), or empty when it was exactly between
+          them or there was no bid and ask: then a dash. Never write
+          "middle" to a person.
+        * NEVER work out bullish or bearish from a trade whose `side`
+          is not buy or sell.
+        * `combined`: true for a part of a combined order (several legs,
+          or tied to shares). Its `side_label` is that one leg's; it
+          says nothing about direction.
         * `bs` ∈ {"ask", "above", "mid", "below", "bid", "unknown"} —
           descriptive position relative to the NBBO at print time.
         * `cp` ∈ {"call", "put"}.
@@ -138,14 +157,14 @@ Return options-flow trades — a historical record of the trades
       "AMD 6/20 chain").
 
     ── Non-streamed tickers and staleness ───────────────────────────
-      For tickers we don't stream (INTC, GME, etc.) the historical
-      fallback gives a snapshot at query time — every call is a fresh
-      pull, no cache. Querying again later in the same day
-      surfaces any new prints. The next trading day, the symbol
-      automatically retires from the top-N pool unless re-queried —
-      so yesterday's block doesn't keep showing as #1 today. To pull
-      yesterday's record explicitly: `Options-Flow(symbol=GME,
-      from_date=<yesterday>)`.
+  For tickers we don't stream (INTC, GME, etc.) the historical
+  fallback gives a snapshot at query time — every call is a fresh
+  pull, no cache. Querying again later in the same day
+  surfaces any new prints. The next trading day, the symbol
+  automatically retires from the top-N pool unless re-queried —
+  so yesterday's block doesn't keep showing as #1 today. To pull
+  yesterday's record explicitly: `Options-Flow(symbol=GME,
+  from_date=<yesterday>)`.
 
     Args:
         symbol: Underlying ticker (e.g. SPY); omit for top-N across universe.
@@ -169,7 +188,11 @@ Return options-flow trades — a historical record of the trades
         expiry_within_days: Top-N + historical fallback; only include
                             contracts expiring within N days of today
                             (default 30).
-        action: Side filter — "buy" or "sell" (rows derived from NBBO).
+        action: Side filter — "buy" or "sell": only trades known to be
+                that, the largest looked at first. "buy,sell": only trades
+                known to be bought or sold; one in the middle, a part of a
+                combined order or one whose side is not known is left out.
+                Leave it empty for every trade.
         open_close: Filter to "open" or "close" rows.
         trade_type: Comma-list filter — e.g. "block,sweep", "block",
                     "sweep", "iso". Empty string ("") opts back into the
@@ -188,10 +211,9 @@ Return options-flow trades — a historical record of the trades
 Returns one row per trade: time, ticker, expiry, strike, cp, side, bs, spot,
 size, price, premium, type, volume, open_interest, volume_to_oi_ratio, tag.
 
-Reads from the stored options-flow tape (historical record of large prints,
-not a real-time feed). Default last 20 rows. Pass symbol only for all
-stored trades on that ticker, or narrow with option_symbol /
-expiration_date + strike. Optional side filters call vs put.
+A record of the trades that printed, not a real-time feed. Pass symbol
+only for that ticker, or narrow with option_symbol / expiration_date +
+strike. Optional side filters call vs put.
 Unusual tags use volume_to_oi_ratio = volume / open_interest:
   normal (<1), unusual (1-3), very_unusual (3-10), extreme_unusual (>=10).
 
@@ -200,6 +222,8 @@ Use for the stored option trade tape (historical record). Requires symbol
 unless running the top-N feed; optionally filter by contract or date range.
 Default limit 200 — wide enough that the widget's per-contract hourly
 histogram has material to aggregate without a second call.
+
+ASK FOR JUST WHAT YOU NEED: Usually best: top=20 by="premium", or a summary: group_by="side". In `where`, side is buy or sell and cp is call or put. all=true gives every trade kept of the session.
 ````
 
 ## `Options-Flow-Contract`
@@ -260,13 +284,25 @@ histogram has material to aggregate without a second call.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
-| `symbol` | string | yes |  |
+| `symbol` | string | no | `""` |
 | `expiration` | string | no |  |
 | `from_expiration` | string | no |  |
 | `to_expiration` | string | no |  |
 | `expiration_range` | string | no |  |
 | `sort_by` | string | no | `"volume"` |
 | `limit` | integer | no | `20` |
+| `symbols` | array | no |  |
+| `around_spot` | string | no |  |
+| `above_spot` | string | no |  |
+| `below_spot` | string | no |  |
+| `where` | array | no |  |
+| `top` | integer | no |  |
+| `by` | string | no |  |
+| `sort` | string | no |  |
+| `next` | string | no |  |
+| `fields` | array | no |  |
+| `group_by` | array | no |  |
+| `all` | boolean | no | `false` |
 
 ## `Volume-and-OI-Charts`
 
@@ -291,7 +327,10 @@ histogram has material to aggregate without a second call.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
-| `symbol` | string | yes |  |
+| `symbol` | string | no | `""` |
+| `symbols` | array | no |  |
+| `fields` | array | no |  |
+| `next` | string | no |  |
 
 ## `Price-Data-OHLCV`
 
@@ -299,13 +338,23 @@ histogram has material to aggregate without a second call.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
-| `symbol` | string | yes |  |
+| `symbol` | string | no | `""` |
 | `interval` | string | no | `"1d"` |
 | `period` | string | no | `"3mo"` |
 | `start` | string | no |  |
 | `end` | string | no |  |
 | `timestamp` | string | no |  |
 | `bars` | integer | no |  |
+| `symbols` | array | no |  |
+| `where` | array | no |  |
+| `top` | integer | no |  |
+| `by` | string | no |  |
+| `sort` | string | no |  |
+| `limit` | integer | no |  |
+| `next` | string | no |  |
+| `fields` | array | no |  |
+| `group_by` | array | no |  |
+| `all` | boolean | no | `false` |
 
 ## `Multi-Timeframe-Price-Overview`
 
@@ -368,11 +417,15 @@ histogram has material to aggregate without a second call.
 
 ## `Chart-Vision-Analysis`
 
-🟢 reads. Answer questions about Atlas charts (Greek heatmaps, net exposure bars, price candles, volume, open interest).
+🟢 reads. Draws an Atlas chart and hands it back as a picture, with the chart's plain facts, for you to read yourself (no second model reads it).
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
-| `question` | string | yes |  |
+| `question` | string | no | `""` |
+| `chart_tool` | string | no | `""` |
+| `args` | string | no |  |
+| `symbol` | string | no | `""` |
+| `interval` | string | no | `""` |
 
 ## `Ticker-Symbol-Lookup`
 
@@ -388,12 +441,25 @@ histogram has material to aggregate without a second call.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
-| `symbol` | string | yes |  |
+| `symbol` | string | no | `""` |
 | `expiration` | string | no |  |
 | `from_expiration` | string | no |  |
 | `to_expiration` | string | no |  |
 | `expiration_range` | string | no |  |
 | `max_expirations` | integer | no | `12` |
+| `symbols` | array | no |  |
+| `around_spot` | string | no |  |
+| `above_spot` | string | no |  |
+| `below_spot` | string | no |  |
+| `where` | array | no |  |
+| `top` | integer | no |  |
+| `by` | string | no |  |
+| `sort` | string | no |  |
+| `limit` | integer | no |  |
+| `next` | string | no |  |
+| `fields` | array | no |  |
+| `group_by` | array | no |  |
+| `all` | boolean | no | `false` |
 
 ## `Single-Option-Quote`
 
@@ -428,6 +494,18 @@ histogram has material to aggregate without a second call.
 | `date` | string | yes |  |
 | `to_date` | string | no |  |
 | `strike_window` | integer | no |  |
+| `around_spot` | string | no |  |
+| `above_spot` | string | no |  |
+| `below_spot` | string | no |  |
+| `where` | array | no |  |
+| `top` | integer | no |  |
+| `by` | string | no |  |
+| `sort` | string | no |  |
+| `limit` | integer | no |  |
+| `next` | string | no |  |
+| `fields` | array | no |  |
+| `group_by` | array | no |  |
+| `all` | boolean | no | `false` |
 
 ## `Historical-Contract-Greeks`
 
@@ -442,6 +520,15 @@ histogram has material to aggregate without a second call.
 | `from_date` | string | yes |  |
 | `to_date` | string | no |  |
 | `include_greeks` | boolean | no | `true` |
+| `where` | array | no |  |
+| `top` | integer | no |  |
+| `by` | string | no |  |
+| `sort` | string | no |  |
+| `limit` | integer | no |  |
+| `next` | string | no |  |
+| `fields` | array | no |  |
+| `group_by` | array | no |  |
+| `all` | boolean | no | `false` |
 
 ## `Greek-Exposure`
 
@@ -449,12 +536,25 @@ histogram has material to aggregate without a second call.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
-| `symbol` | string | yes |  |
+| `symbol` | string | no | `""` |
 | `expiration` | string | no |  |
 | `num_expirations` | integer | no |  |
 | `from_expiration` | string | no |  |
 | `to_expiration` | string | no |  |
 | `expiration_range` | string | no |  |
+| `symbols` | array | no |  |
+| `around_spot` | string | no |  |
+| `above_spot` | string | no |  |
+| `below_spot` | string | no |  |
+| `where` | array | no |  |
+| `top` | integer | no |  |
+| `by` | string | no |  |
+| `sort` | string | no |  |
+| `limit` | integer | no |  |
+| `next` | string | no |  |
+| `fields` | array | no |  |
+| `group_by` | array | no |  |
+| `all` | boolean | no | `false` |
 
 ## `Greek-Exposure-Heatmap`
 
@@ -495,6 +595,7 @@ histogram has material to aggregate without a second call.
 | `expiration_range` | string | no |  |
 | `mark` | string | no |  |
 | `theme` | string | no | `"dark"` |
+| `orientation` | string | no | `"horizontal"` |
 
 ## `Earnings-Calendar`
 

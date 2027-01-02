@@ -145,6 +145,14 @@ An agent's specialists: list them, spin one up for a job, write what it
 |---|---|---|---|
 | `name` | string | yes |  |
 | `limit` | integer | no | `30` |
+| `where` | array | no |  |
+| `top` | integer | no |  |
+| `by` | string | no |  |
+| `sort` | string | no |  |
+| `next` | string | no |  |
+| `fields` | array | no |  |
+| `group_by` | array | no |  |
+| `all` | boolean | no | `false` |
 
 ## `Agent-Task-Update`
 

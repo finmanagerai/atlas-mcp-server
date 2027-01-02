@@ -19,7 +19,7 @@
 
 - **Read**: market data, and your own things: your plan and usage, your
   connected broker accounts with their balances, holdings and history, your
-  workflows, alerts, plays, strategies and saved memory.
+  workflows, alerts, signals, strategies and saved memory.
 - **Change**: only through tools that say so. [tools.md](tools.md) marks every
   tool as reads, adds, changes or acts, and your assistant uses that to ask
   you first.
@@ -29,7 +29,7 @@
 - **Not on your computer.** Atlas runs on its own servers. It does not read
   your files and does not run commands on your machine.
 - **Only your own account.** A tool answers for the person who is signed in.
-  Other people's public workflows and plays come without their personal
+  Other people's public workflows and signals come without their personal
   details or anything about their broker.
 
 ## Orders
@@ -47,7 +47,7 @@
 
 Looking something up (market data, a broker read, a web search) and placing an
 order use one request of your plan. Working on your own setups (workflows,
-alerts, plays, previews) does not. `Subscription-Status` shows how many
+alerts, signals, previews) does not. `Subscription-Status` shows how many
 requests you have used and how many are left.
 
 When the month's requests are used up, the tool says so. An assistant should

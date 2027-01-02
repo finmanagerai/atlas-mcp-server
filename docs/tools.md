@@ -3,17 +3,17 @@
 GENERATED from the live server. Do not edit by hand: it is rewritten from
 the same list the server hands to every client, so it cannot fall behind.
 
-197 tools at `https://atlasmcp.finmanagerai.com/mcp`. The names are the
+237 tools at `https://atlasmcp.finmanagerai.com/mcp`. The names are the
 ones your client shows (some add a prefix of their own, such as `mcp__atlas__`).
 
 Each tool says what it can do at its worst, and your client uses that to
 decide when to ask you first:
 
-- 🟢 **reads** (104): looks something up and changes nothing.
-- 🟡 **adds** (29): makes something new of yours (a preview, a
+- 🟢 **reads** (117): looks something up and changes nothing.
+- 🟡 **adds** (41): makes something new of yours (a preview, a
   folder, a copy) and touches nothing else.
-- 🟠 **changes** (29): changes or removes something of yours.
-- 🔴 **acts** (35): can send or change a real order, start a run,
+- 🟠 **changes** (35): changes or removes something of yours.
+- 🔴 **acts** (44): can send or change a real order, start a run,
   or change what other people see. Only on your say-so.
 
 ## Stocks
@@ -58,7 +58,7 @@ decide when to ask you first:
 
 | Tool | | What it does |
 |---|---|---|
-| `Chart-Vision-Analysis` | 🟢 reads | Answer questions about Atlas charts (Greek heatmaps, net exposure bars, price candles, volume, open interest). |
+| `Chart-Vision-Analysis` | 🟢 reads | Draws an Atlas chart and hands it back as a picture, with the chart's plain facts, for you to read yourself (no second model reads it). |
 | `Multi-Chart-View` | 🟢 reads | Advanced: combine different chart families and/or symbols in one call (charts= JSON array). |
 | `Price-Chart` | 🟢 reads | Candlestick price chart with volume + optional indicators. |
 
@@ -151,15 +151,16 @@ decide when to ask you first:
 | `Signal-Answer` | 🔴 acts | Say yes or no to a signal that was sent to you (see Signal-Pending). |
 | `Signal-Broker` | 🟠 changes | See or set the DEFAULT broker account signals go to. |
 | `Signal-Delete` | 🔴 acts | Take down a signal you posted, before anybody is in it. |
-| `Signal-Discover` | 🟢 reads | Public signal groups other people run, to follow. |
+| `Signal-Discover` | 🟢 reads | Public Signals other people run, to follow (a Signal is a place signals are posted). |
 | `Signal-Filter-Check` | 🟢 reads | Which of the user's own Filter trades a signal breaks RIGHT NOW, each in words, before they take it by hand (a too-wide bid/ask spread, a symbol off their list, more… |
-| `Signal-Follow` | 🔴 acts | Follow a public signal group (or stop following it), and set how its signals are handled for you. |
-| `Signal-Group-Change` | 🔴 acts | Change or delete one of the person's signal groups. |
-| `Signal-Group-Create` | 🟡 adds | Make a new signal group: a place of your own to post signals to. |
-| `Signal-Group-Performance` | 🟢 reads | Closed-trade performance of ONE signal group: a private group you own or belong to, a public group you follow, or the Community board. |
-| `Signal-Groups` | 🟢 reads | List the places you can post a signal to, and the groups you follow. |
+| `Signal-Follow` | 🔴 acts | Follow, or stop following, a public Signal (a place signals are posted), and set how its signals are handled for you. |
+| `Signal-Group-Change` | 🔴 acts | Change or delete one of the person's Signals (a Signal is a place signals are posted). |
+| `Signal-Group-Create` | 🟡 adds | Make a new Signal: a place of your own to post signals to. |
+| `Signal-Group-Performance` | 🟢 reads | Closed-trade performance of ONE Signal (a place signals are posted): a private Signal you own or belong to, a public Signal you follow, or the Community board. |
+| `Signal-Groups` | 🟢 reads | List the places you can post a signal to, and the Signals you follow (a Signal is a place signals are posted). |
 | `Signal-List` | 🟢 reads | Read the signals on the community board, or the private ones. |
 | `Signal-My-Order` | 🔴 acts | Change or cancel YOUR OWN order on a signal: somebody else's signal you took, OR your own signal (the author has the same surface). |
+| `Signal-Only-From` | 🟠 changes | "Only plays from <workflow>": a filter on a Signal (a place signals are posted), for somebody in it. |
 | `Signal-Pending` | 🟢 reads | The signals sent to you that are waiting for your answer: from the groups you pay for or follow with "manual" chosen. |
 | `Signal-Post` | 🔴 acts | Publish one trade idea, called a signal, under the user's name: the stock or option contract, the entry price, the profit targets and the stop. |
 | `Signal-Schema` | 🟢 reads | READ THIS BEFORE POSTING OR TAKING A PLAY. |
@@ -168,22 +169,21 @@ decide when to ask you first:
 | `Signal-Trade-Settings` | 🔴 acts | See or change how signals are traded for you: the "Trade settings" of the Signals page, for one group or for everything. |
 | `Signal-Update` | 🔴 acts | Change a signal that is still live, instead of posting a second one. |
 
-## Strategy
+## Prompts
 
 | Tool | | What it does |
 |---|---|---|
-| `Autofetch-Strategy` | 🟢 reads | Given a question in natural language, return the best-matching strategies for this user (up to 10), including titles, content, and related material. |
-| `Fetch-Strategy` | 🟢 reads | Load one strategy by id with full content and related material. |
-| `List-Strategy` | 🟢 reads | List this user's strategies (id, title, visibility, dates) without full body text. |
-| `Strategy-Create` | 🟡 adds | Create a new strategy. - title: name (required). - content: optional JSON string; leave empty for a blank strategy. - visibility: private, invite-only, unlisted… |
-| `Strategy-Delete` | 🟠 changes | Delete one of your strategies, for good. strategy_id: the UUID from List-Strategy or Strategy-Open. |
-| `Strategy-Discover` | 🟢 reads | Search the public strategy marketplace (Discover). |
-| `Strategy-Duplicate` | 🟡 adds | Duplicate a shared strategy into your library. |
-| `Strategy-Import` | 🟡 adds | Copy a catalog or shared strategy into this user's account as a new private strategy (content and attachments). - strategy_id: id of the strategy to copy (required). |
-| `Strategy-Open` | 🟢 reads | Read the signed-in user's strategy. |
-| `Strategy-Preview` | 🟢 reads | Same as Strategy-Open but echoes edits you propose, so you can show them to the person in the chat. |
-| `Strategy-Save-Instructions` | 🟠 changes | Save the user's strategy-selection notes. - instructions: text to store; leave empty to clear. |
-| `Strategy-Update` | 🔴 acts | Save changes to an existing strategy. |
+| `Prompt-Create` | 🟡 adds | Save a new prompt. |
+| `Prompt-Delete` | 🟠 changes | Delete one of the person's prompts, for good. prompt_id: from Prompt-Read. |
+| `Prompt-Discover` | 🟢 reads | Search the prompts other people share with everybody. |
+| `Prompt-Files` | 🟠 changes | The files kept with one of the person's saved prompts: list them, add a text file, remove one, or choose who sees one. |
+| `Prompt-Find` | 🟢 reads | Given a question in plain words, bring the person's saved prompts that fit it best (up to 10), whole, with their files. |
+| `Prompt-Import` | 🟡 adds | Copy a prompt somebody shares into this person's account, as their own private one, with its text and files. - prompt_id: from Prompt-Discover, or from a link they were… |
+| `Prompt-Notes` | 🟢 reads | Read the person's own notes on which of their prompts to use when (read only). - platform, parameters: only for Discord. |
+| `Prompt-Notes-Save` | 🟠 changes | Save the person's notes on which of their prompts to use when. |
+| `Prompt-Open` | 🟢 reads | Read the person's prompts to work on them with the person: text, tools, journal, shared ones they can take, and their notes. |
+| `Prompt-Read` | 🟢 reads | Read the person's saved prompts (called strategies before). |
+| `Prompt-Update` | 🔴 acts | Save changes to a saved prompt. |
 
 ## Workflow
 
@@ -203,8 +203,6 @@ decide when to ask you first:
 | `Workflow-Duplicate` | 🟡 adds | Duplicate a workflow into your library — YOUR OWN, or any shared one. |
 | `Workflow-Export` | 🟢 reads | Export a workflow's full flow graph + markdown rendering. |
 | `Workflow-Files` | 🟠 changes | The files one of the person's workflows keeps: what its calculations saved (Python code, tables, charts, notes). |
-| `Workflow-Folder-Change` | 🔴 acts | Make, change, share, file into or take apart the person's workflow folders, or import a shared folder. |
-| `Workflow-Folders` | 🟢 reads | The person's workflow folders, and folders others have shared. |
 | `Workflow-Follow` | 🟠 changes | Stop following a workflow's author, or follow them again. |
 | `Workflow-History` | 🟠 changes | A workflow's earlier versions, and going back to one. |
 | `Workflow-Import` | 🟡 adds | Clone a workflow into the caller's account — their OWN, or any public/unlisted one. |
@@ -215,12 +213,14 @@ decide when to ask you first:
 | `Workflow-Operate` | 🔴 acts | Pause or turn on a workflow that somebody else owns and has made you an operator of. |
 | `Workflow-Performance` | 🟢 reads | Closed-trade performance for one workflow the caller owns. |
 | `Workflow-Preview` | 🟢 reads | Preview a new workflow, or changes to an existing one, without saving anything. |
+| `Workflow-Project-Change` | 🔴 acts | Make, change, share, file into or take apart the person's projects of workflows (called folders before), or import a shared project. |
+| `Workflow-Projects` | 🟢 reads | The person's projects (called folders before; each holds workflows of theirs, to keep the list tidy), and projects others have shared. |
 | `Workflow-Proposal-Comment` | 🟡 adds | Leave feedback on a suggested change. |
 | `Workflow-Proposals` | 🟢 reads | Changes proposed to a workflow: list them (workflow_id) or show one (proposal_id). |
 | `Workflow-Restore` | 🔴 acts | Turn a PAUSED workflow back on. |
 | `Workflow-Review` | 🔴 acts | A workflow set to "review before it places" holds each run until somebody approves it. |
 | `Workflow-Run` | 🔴 acts | Run one of the caller's workflows once, now, instead of waiting for its schedule or alert. |
-| `Workflow-Templates` | 🟡 adds | Atlas's ready-made templates, the website's Templates page: look here FIRST for a known setup ("something like a 0DTE GEX sniper"). action 'list' with `query` (a few… |
+| `Workflow-Templates` | 🟡 adds | Atlas's own ready-made setups: look here FIRST for a known setup ("something like a 0DTE GEX sniper"). action 'list' with `query` (a few words) finds them; action… |
 | `Workflow-Trade-Settings` | 🔴 acts | See or change a workflow's TRADE SETTINGS: how its trades are placed for you, the same settings as the workflow's Trade settings on the website. |
 | `Workflow-Update` | 🔴 acts | Update fields on an existing workflow owned by the caller. |
 
@@ -228,14 +228,20 @@ decide when to ask you first:
 
 | Tool | | What it does |
 |---|---|---|
+| `Account-Change` | 🟠 changes | Remove, sign out, refresh or cancel something in the person's own account, when they ask for it. |
+| `Account-Settings` | 🟡 adds | The person's own Atlas settings, and their display name. |
 | `Arrange-Tabs` | 🟠 changes | The order of the tabs in the person's website and phone apps, and the ones they put under More: list them, set one bar's, or put a bar back to how it came. |
-| `Get-Instructions` | 🟢 reads | Read the signed-in user's saved instructions (read-only). |
 | `Money-Guards` | 🟠 changes | The person's own money guards in one place: the daily loss limit and the drawdown cap per workflow, and holding their new entries for the rest of today. |
+| `Notifications` | 🟢 reads | The notifications in Atlas from today and yesterday, newest first (is_new: not read yet), and which kinds the person has chosen to see. |
+| `Notifications-Change` | 🟡 adds | Mark notifications as read, or choose which kinds are shown. |
+| `Setup-Links` | 🔴 acts | The person's setup links. |
+| `Setup-Start` | 🔴 acts | Go through a setup link for the person: somebody gave them one, and it sets everything up. |
 | `Side-Panel-Widgets` | 🟠 changes | The widgets in the person's side panel on the website and the phone apps, under Recents: list them, add one, change one, remove one, or move one. |
 | `Subscription-Status` | 🟢 reads | Get the authenticated user's subscription tier, monthly usage, remaining requests, and limits. |
 | `Support-Report` | 🟡 adds | Tell the Atlas team about a problem the person hit, so they can fix it. |
 | `Watch` | 🔴 acts | Watch a position on a plan the person agreed to, change or stop a watch, and set how much Atlas speaks up about watched positions. |
 | `Watch-List` | 🟢 reads | What Atlas is watching for the person, each with its plan, plus their level, check interval, muted tickers and anything paused today. |
+| `Workspace-Me` | 🟢 reads | What can I do on Atlas: what this person has and may do here, in one look. |
 
 ## Memory
 
@@ -243,6 +249,7 @@ decide when to ask you first:
 |---|---|---|
 | `Chat-Continue` | 🟠 changes | Send words into ONE of the person's existing chats, as if they had typed them there, so it carries on with its work: a chat on the Atlas website, or a project chat on… |
 | `Chat-Recent` | 🟢 reads | The person's chats that were active in the last few hours, everywhere: on the Atlas website and, while they have Memory sharing switched on (Profile, Memory), the… |
+| `Chat-Search` | 🟢 reads | Search the person's own Atlas chats for something said before (older than what you can see), then read it whole. |
 | `Computer-Session` | 🟠 changes | Open a working session, on the Atlas website or on one of the person's own computers (Atlas Studio), and hand it a job, the way a lead hands a colleague a brief: a NEW… |
 | `Memory` | 🟢 reads | What Atlas remembers about the signed-in person. |
 | `Memory-Change` | 🟠 changes | Write, change, forget or bring back what Atlas remembers about the person, and its nightly tidy-up. |
@@ -265,6 +272,7 @@ decide when to ask you first:
 | Tool | | What it does |
 |---|---|---|
 | `Alert-Fires` | 🟢 reads | Recent alert fires, each with the message it carried. |
+| `Alert-Webhook-Address` | 🔴 acts | Ask the person to make a webhook alert's secret address. |
 | `Create-Alert` | 🔴 acts | Create a streaming alert that DMs the user on Discord (and optionally runs a workflow / arms a trigger / places an order) when a condition matches. |
 | `Delete-Alert` | 🟠 changes | Switch an alert off and hide it — one, or a whole pile at once. |
 | `List-Alert-Types` | 🟢 reads | The catalog of alert types you can create — read THIS before calling Create-Alert to learn what alerts exist and how to fill each one's conditions. |
@@ -294,6 +302,7 @@ decide when to ask you first:
 | `Agent-Task-Import` | 🟡 adds | Take an agent from the agent marketplace: it becomes one of the person's own agents with its job, script and files. |
 | `Agent-Task-Learn` | 🟠 changes | A task changes ITSELF from its own person's feedback (its Learning specialist): its job text or its check script, kept so it can be undone. |
 | `Agent-Task-List` | 🟢 reads | The trackers the person keeps (the small checks Buddy runs for them): each one's name, what it watches, its tickers and bar size, how often it runs and whether it is… |
+| `Agent-Task-Log-Trade` | 🟠 changes | Book a trade an agent took somewhere Atlas does not place orders (a broker's own website, RixTrade, another app) into that agent's Performance. |
 | `Agent-Task-Manage` | 🟠 changes | Everything Atlas does by itself for this person, as one list of tasks: the morning brief, the evening check-in, and each tracker. |
 | `Agent-Task-Publish` | 🟡 adds | Put a PUBLIC copy of one of the person's agents in the agent marketplace, so others can take it, WITHOUT the person's details. |
 | `Agent-Task-Save-Code` | 🟠 changes | Keep a tracker in the person's files so Buddy runs it by itself; when its check fires, the person is told in their chat and on their phone in the tracker's own title and… |
@@ -304,23 +313,59 @@ decide when to ask you first:
 | `Agent-Task-Update` | 🔴 acts | Change a task: its title, its job (prompt), what wakes it, what it may use, its own limits, what trades it leaves alone, or its state (on / stopped / building). |
 | `Agents-Open` | 🟢 reads | Show the person's agents: each one's name, when it runs, what it has said lately and its specialists. |
 | `Browser-Act` | 🟡 adds | Do one thing, or several in a row (steps), on the page a browser session is on, then read it again, as a person with a mouse and keys would: click, right_click… |
-| `Browser-Close` | 🟡 adds | Close a browser session (or all of the person's), which also lifts the pause on trading tools once none is open. |
+| `Browser-Close` | 🟡 adds | Close a browser session (or all of yours), which also lifts the pause on trading tools once none is open. |
 | `Browser-Open` | 🟡 adds | Open a browser session on a web page and read it. |
 | `Browser-Read` | 🟡 adds | Read a page in a browser session opened with Browser-Open: go to another address (url), or read the page it is on again (after the person signed in, or after… |
 | `Browser-Sign-Ins` | 🟡 adds | The sites the person is kept signed in to in browser sessions, or forget one (or all). |
 | `Browser-Tab` | 🟡 adds | Tabs in one browser session, like a real browser: open a page in a new tab (new, with url), show another tab (switch, with tab), close one (close, with tab), or list… |
+| `Builder-Lab` | 🟡 adds | Run a Strategy Builder search yourself: you (or your sub-agents) are the explorers, Atlas is the lab and the Judge. |
+| `Builder-Results` | 🟢 reads | The Strategy Builder's results: the person's own tested strategies, read from the tests themselves. |
+| `Builder-Search` | 🟡 adds | Steer the Strategy Builder: Describe, Test, Live. start and tweak send the plan to the person, who confirms it in Atlas before anything runs. |
+| `Chart-Pictures` | 🟢 reads | Several market charts as PNG pictures (market_picture.pictures: the Discord drawing, logo and time on each). |
 | `Computer-Tasks` | 🟠 changes | The tasks that run on the person's own computers (in Atlas Studio), on every computer that is on: list them, read one's files, change what it is told, or stop, resume or… |
 | `Discord-Watch` | 🟡 adds | Let one of the person's agents watch a Discord channel and act on what is posted there. |
 | `Discord-Watch-List` | 🟢 reads | The Discord channels the person's agents watch: for each, the server, the channel, whose messages wake the agent, the person's instructions, whether it is on or paused… |
+| `Draw-Chart` | 🟢 reads | Numbers you have, as a picture (visuals.py). |
 | `Files` | 🟡 adds | The person's own files, all in one place, as Profile > Files shows them: one folder per workflow (named after the workflow), Trackers, and what the chat keeps (notes… |
+| `Group-Public-Record` | 🟢 reads | A Signal's results (its author's closed trades: totals and the last few), for anybody, when its owner chose to show them in public. `group` is its name or id. found… |
+| `Invite-Link-Public` | 🟢 reads | The asker's own invite link, to share where others see it, when they chose to show it in public. |
 | `List-Tool-Safety` | 🟢 reads | List every Atlas tool by its exact name, with what it says about its own safety: whether it only reads, whether it can change or remove something, whether it reaches… |
+| `Make-File` | 🟡 adds | Make a file and keep it in the person's Atlas Files: a PDF report, a CSV table (opens in Excel and Sheets), plain text, Markdown, JSON or an HTML page. |
+| `Make-Film` | 🟡 adds | Make a short silent film (MP4) from an animated page you write: to explain something step by step or show numbers moving, with real pictures (their own from Atlas Files… |
+| `Make-Picture` | 🟡 adds | Make a picture (PNG) from a page you write: a chart, a drawing, a finding the person can look at or send on. |
+| `Market-Chart` | 🟢 reads | One market chart, opened on exactly what was asked (market_picture.py draws and explains it). |
 | `Notify-Delivery` | 🟢 reads | Was a Discord DM delivered? |
+| `Partner-Company` | 🟢 reads | The person's own affiliate company: its link, how many joined and pay, what it earned, its team, the people it brought, or what was paid out. |
+| `Partner-Company-Change` | 🟡 adds | ASK to change the person's own affiliate company or its team. |
 | `Phone-Button` | 🟢 reads | Was the button pressed on a notification you sent with Phone-Notify? |
 | `Phone-Notify` | 🟡 adds | Send a notification to the signed-in person's own phone (the MindVest Atlas app), from a script, a local project, the CLI or a chat. |
 | `Price-Exposure-Chart` | 🟢 reads | A price chart with the net Greek EXPOSURE stamped on it: candles at any timeframe (5m, 10m, 15m, 1h, ...) and, on the same price axis, each strike's net exposure as a… |
 | `Room-Add-Agent` | 🟡 adds | Put one of the person's agents in one of their rooms, as the + on the room does. |
+| `Room-Change` | 🟠 changes | Make and manage the person's own rooms from outside: for an app that is in no room. |
+| `Room-Look` | 🟢 reads | The person's rooms seen from outside, to manage them: for an app that is in no room. |
 | `Rooms` | 🟢 reads | See the person's rooms. |
+| `Store-Bot` | 🟡 adds | THEIR OWN ATLAS BOT: what it reads with every post in the Discord channels that feed their signals. |
+| `Store-Import` | 🟡 adds | IMPORT MEMBERS: the people who already pay the seller, from the seller's own list, into a Signal of theirs. |
+| `Store-Public-Listing` | 🟢 reads | A Store listing's name, kind, seller and monthly price, for anybody, when its seller chose to show it in public. found false = not shown in public. |
 | `Virtual-Accounts` | 🟠 changes | The person's virtual accounts: simulated money to try Atlas with before a real broker. |
+| `Webhook-Add` | 🔴 acts | Ask the person to add an https address Atlas posts their notifications to: everything they can get on their phone, by Discord or in the bell (trades, alert fires with… |
+| `Webhook-Change` | 🔴 acts | Turn a webhook off at once (on false), or ask the person to change what it gets or turn it on again: NOTHING IS CHANGED by that ask until they press Yes in Atlas. |
+| `Webhook-List` | 🟢 reads | The person's own webhooks: where Atlas posts their notifications (the address's host and its last 4 characters), which kinds each gets (an empty list = all), whether it… |
+| `Webhook-Remove` | 🟠 changes | Remove one of the person's webhooks. |
+| `Webhook-Test` | 🟡 adds | Send one signed test event ({"type": "test"}) to a webhook now and say whether its address answered. |
+
+## Store
+
+| Tool | | What it does |
+|---|---|---|
+| `Invite-Links` | 🟢 reads | The person's own link to invite people to Atlas, how many came, and one link for each thing a new person can start with: trading, AI agents working together, building an… |
+| `Open-Link` | 🟡 adds | A link to the one page in Atlas where the person does what only they can do: connect a broker, a bank or a service, pick a plan, or pay for something. |
+| `Store` | 🟢 reads | The person's own store on Atlas: what they sell and to whom, sales this month, what they earned, payouts to their bank and discount codes. |
+| `Store-Change` | 🔴 acts | Change one thing the person sells. |
+| `Store-Discount` | 🔴 acts | ASK for a discount code or a discount for people in the person's Store. |
+| `Store-Person` | 🔴 acts | ASK to take out, keep or give a free month to one person who pays the seller. |
+| `Store-Set-Up` | 🔴 acts | Sell a signal or a workflow for a price a month, all of it in one go: makes the signals that are not there yet, gives each its icon, makes ONE link to share, and ASKS… |
+| `Store-Words` | 🟡 adds | What buyers read and see for one thing in their Store: "What they get" (a list of up to 8 lines, 120 letters each) and its picture. |
 
 ## The owner's phone
 

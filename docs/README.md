@@ -6,7 +6,7 @@
 | [tools.md](tools.md) | Every tool, and what each can do. Written from the live server |
 | [security.md](security.md) | Signing in, what Atlas can and cannot do, your plan |
 | [examples.md](examples.md) | Things to ask, and the tools behind them |
-| [plugin/skills](../plugin/skills) | What is possible with workflows, alerts, plays and orders: every field, with templates |
+| [plugin/skills](../plugin/skills) | What is possible with workflows, alerts, signals and orders: every field, with templates |
 | [ci.md](ci.md) | A small test that Atlas is reachable |
 
 ## A page for each assistant

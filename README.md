@@ -124,7 +124,7 @@ with it:
 | `atlas-market-data` | Scanning options flow and analyzing real-time stock market data |
 | `atlas-workflows` | Building a plan Atlas runs for you: every field, with templates |
 | `atlas-alerts` | Being told when something happens, and starting a workflow when it does |
-| `atlas-signals` | Posting, reading and taking plays |
+| `atlas-signals` | Posting, reading and taking signals |
 | `atlas-triggers-and-trades` | Direct triggers, linked trades (either/or and one-starts-the-other), orders, and managing an open trade |
 | `atlas-agent-run-workflows` | A workflow your own assistant runs: it registers it, picks up the runs that are waiting, and hands in what it decided |
 | `atlas-agent-run-loop` | The loop that wakes your assistant by itself: the wake-up, a check that costs nothing when no run is waiting, and the stages of one run |
@@ -146,8 +146,8 @@ To have your own assistant wake itself on a timer, see
 [docs/agent-run-loop.md](docs/agent-run-loop.md).
 
 **The ChatGPT and Codex archive is a smaller edition.** It reads the market,
-your account and plays, and builds and runs workflows and alerts. It does not
-place an order, set up a waiting trade, or post or take a play by hand: that
+your account and signals, and builds and runs workflows and alerts. It does not
+place an order, set up a waiting trade, or post or take a signal by hand: that
 skill is left out of it, with the pages about trading in the others, and the
 server does not offer it those tools. That is
 done in Atlas itself and from the other apps. Its script workflow skill
@@ -211,7 +211,7 @@ When SPY breaks above 600, buy the nearest call with $500, take half off at
 Tell me when a call sweep over $250k prints on NVDA.
 ```
 
-**Post or take a play**
+**Post or take a signal**
 
 ```text
 Post it to my group: SPY 780 calls at 2.10, out at +50% and +100%, stop 30%.
@@ -245,7 +245,7 @@ In short:
   alert goes off, or when you press Run.
 - **Alerts**: a price level, a large options trade, a volume spike, a
   technical cross, a move in dealer exposure, or your own trades.
-- **Plays**: one trade idea, written down in full, shared with a board or a
+- **Signals**: one trade idea, written down in full, shared with a board or a
   group.
 - **Orders and trades**: preview, place, cancel, and manage a trade that is
   open, in your own connected broker account.

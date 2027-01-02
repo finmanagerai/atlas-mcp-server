@@ -84,7 +84,7 @@ ones in [tools.md](tools.md).
 
 → `Create-Alert`
 
-## Plays
+## Signals
 
 > Post it to my group: SPY 780 calls at 2.10, out at +50% and +100%, stop 30%.
 

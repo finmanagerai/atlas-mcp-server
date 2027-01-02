@@ -11,7 +11,7 @@ claude mcp add --transport http atlas https://atlasmcp.finmanagerai.com/mcp
 Then run `/mcp` inside a `claude` session and choose `atlas`. It opens Atlas's
 sign-in page in your browser; sign in and approve. No key is needed.
 
-To get the skills as well (what is possible with workflows, alerts, plays and
+To get the skills as well (what is possible with workflows, alerts, signals and
 orders, with templates), install the plugin instead:
 
 ```bash

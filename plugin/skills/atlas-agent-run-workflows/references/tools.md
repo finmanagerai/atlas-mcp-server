@@ -172,6 +172,14 @@ Example (nothing to do):
 | `workflow_id` | string | yes |  |
 | `limit` | integer | no | `25` |
 | `platform` | string | no | `"other"` |
+| `where` | array | no |  |
+| `top` | integer | no |  |
+| `by` | string | no |  |
+| `sort` | string | no |  |
+| `next` | string | no |  |
+| `fields` | array | no |  |
+| `group_by` | array | no |  |
+| `all` | boolean | no | `false` |
 
 ## `Workflow-Review`
 
@@ -205,6 +213,15 @@ Takes nothing.
 | `until` | string | no | `""` |
 | `newest` | integer | no | `0` |
 | `offset` | integer | no | `0` |
+| `where` | array | no |  |
+| `top` | integer | no |  |
+| `by` | string | no |  |
+| `sort` | string | no |  |
+| `limit` | integer | no |  |
+| `next` | string | no |  |
+| `fields` | array | no |  |
+| `group_by` | array | no |  |
+| `all` | boolean | no | `false` |
 
 ## `Create-Alert`
 

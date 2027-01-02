@@ -12,7 +12,7 @@ Takes nothing.
 
 ## `Signal-Groups`
 
-🟢 reads. List the places you can post a signal to, and the groups you follow.
+🟢 reads. List the places you can post a signal to, and the Signals you follow (a Signal is a place signals are posted).
 
 Takes nothing.
 
@@ -29,7 +29,7 @@ Takes nothing.
 | `strike` | number | no |  |
 | `expiration_date` | string | no | `""` |
 | `contracts` | integer | no |  |
-| `quantity` | integer | no |  |
+| `quantity` | number | no |  |
 | `trade_budget` | number | no |  |
 | `entry` | number | no |  |
 | `entry_unit` | string | no | `""` |
@@ -37,6 +37,8 @@ Takes nothing.
 | `entries` | array | no |  |
 | `targets` | array | no |  |
 | `tps` | array | no |  |
+| `contract_month` | string | no | `""` |
+| `exchange` | string | no | `""` |
 | `stop` | number | no |  |
 | `tp_unit` | string | no | `"pct"` |
 | `stop_unit` | string | no | `"pct"` |
@@ -48,15 +50,19 @@ Takes nothing.
 | `score` | integer | no |  |
 | `tp_close_with` | string | no | `""` |
 | `stop_close_with` | string | no | `""` |
+| `leave_rest_open` | boolean | no | `false` |
 | `called_at` | string | no | `""` |
 | `group_id` | string | no | `""` |
-| `trade_for_me` | boolean | no | `false` |
+| `trade_for_me` | boolean | no |  |
 | `broker_account_id` | string | no | `""` |
 | `second_leg` | object | no |  |
 | `link_mode` | string | no | `""` |
 | `spread` | object | no |  |
 | `auto_size` | object | no |  |
 | `accounts` | array | no |  |
+| `preview` | boolean | no | `false` |
+| `preview_id` | string | no | `""` |
+| `adds_to` | string | no | `""` |
 
 The tool's own description, in full:
 
@@ -97,6 +103,12 @@ Publish one trade idea, called a signal, under the user's name: the stock
     CHANGING A PLAY THAT IS STILL LIVE? Use Signal-Update, not this. Posting
     again leaves the first call on the board as well, so the same trade sits
     there twice and both are armed. This tool is for a NEW call only.
+
+    ADDING A LEG to a play the user posted and is in ("add the 590 call to my
+    SPY play"): post the new contract with adds_to = that play's signal id. It
+    is part of the same play and goes to the same Signal. Only the user's own
+    order is placed. Followers are NOT added: each is asked and takes it or
+    not, so never tell the user everybody adds.
 
     SEND EVERY NUMBER THE USER GAVE, UNDER THE NAMES BELOW. A field name this
     tool does not recognise is a number that never arrives, and a play whose
@@ -159,12 +171,21 @@ Publish one trade idea, called a signal, under the user's name: the stock
     Args:
         symbol: The ticker, e.g. "SPY".
         side: "buy" or "sell".
-        asset_class: "option" (default) or "stock".
+        asset_class: "option" (default), "stock", "future", "crypto" or "forex".
+            A future: symbol is its root ("MES"), contract_month its month,
+            contracts its size, prices in points. Crypto: symbol is the pair
+            ("BTC/USD"), quantity a part of a coin or trade_budget dollars.
+            Forex: symbol is the pair ("EUR/USD"), quantity in units
+            (100,000 = one lot). These three are placed by Atlas Studio on the
+            follower's own computer; a group's trade settings may refuse them.
         option_type: "call" or "put". Options only.
         strike: The strike price. Options only.
         expiration_date: Expiry as YYYY-MM-DD. Options only.
-        contracts: How many contracts the CALLER is taking. Options only.
-        quantity: How many shares the CALLER is taking. Stock only.
+        contract_month: A future's month, "2027-03". Futures only.
+        exchange: A future's exchange, e.g. "CME". Futures only, optional.
+        contracts: How many contracts the CALLER is taking. Options and futures.
+        quantity: How many shares the CALLER is taking (stock), coins (crypto)
+            or units (forex).
             Both size the caller's OWN position only — a follower always trades
             their own budget, never the number posted here.
             DO NOT SEND EITHER UNLESS THE USER STATED A SIZE. Left out, the
@@ -186,7 +207,8 @@ Publish one trade idea, called a signal, under the user's name: the stock
             out when your order enters. {"start": "amount" | "account",
             "account_pct": 1-100, "down_after": N losses in a row, "down_by",
             "down_unit": "pct"|"usd", "up_after": N wins in a row, "up_by",
-            "up_unit"}. Sizes the caller's own order only; a taker is sized
+            "up_unit"} ("down_do": "more" sizes up after losses, "up_do":
+            "less" sizes down after wins). Sizes the caller's own order only; a taker is sized
             by their own settings. A follower's pause at a day's loss/profit
             is Signal-Trade-Settings pause_loss / pause_profit.
         entry: The price to get in at. Leave empty for "take it now, at market".
@@ -223,12 +245,24 @@ Publish one trade idea, called a signal, under the user's name: the stock
             [{"target": 50, "quantity": "40%", "stop_after": 0},
              {"target": 100, "quantity": "remaining", "stop_after": 50}].
             quantity is a number, a "40%", or "remaining"; the last level always
-            closes what is left. stop_after MOVES THE STOP once that level pays
+            closes what is left, unless leave_rest_open. stop_after MOVES THE STOP once that level pays
             — 0 means break-even, 50 means lock in 50 — and stop_after_unit
             ("pct" default, "price", or "trail": a REAL trailing stop that
             starts when the target before it fills, stop_after being the
             distance in % behind the best price from then on) says what it is in. Left unsaid, the
             levels split the position evenly and the stop does not move.
+            As many targets as the user gives, no fixed number. A target may be a
+            TIME instead of a price: {"at": "15:30", "quantity": 2} sells that
+            amount at 15:30 New York time (or a full ISO time); a level has
+            "target" or "at", never both.
+        leave_rest_open: true when the user wants part of the trade to stay
+            open after the last target ("sell 1 at TP1, 1 at TP2, leave the
+            rest"). Then every target needs its own quantity, together less
+            than the size. The rest stays under the stop until they add a
+            target (Trade-Edit-Exit add_levels) or close it (Trade-Close).
+            With no stop, tell them nothing covers the rest.
+            Never set it unless they said so. Somebody who takes the signal
+            with fewer contracts is out earlier: one contract is sold at TP1.
         stop: Where to get out if it goes wrong. Write it as a positive number;
             it is stored as a loss either way.
         tp_unit / stop_unit: What those numbers mean — "pct" (% of the
@@ -264,17 +298,28 @@ Publish one trade idea, called a signal, under the user's name: the stock
             Signal-Update if they change their mind. Never invent a rating they
             did not give. It is an opinion only: nothing sizes, filters or
             places off it.
-        group_id: One of your groups (from Signal-Groups) — private, and it
-            reaches the people who follow that group. Leave empty to post to the
+        group_id: One of your Signals (a Signal is a place signals are posted; from Signal-Groups) — private, and it
+            reaches the people who follow that Signal. Leave empty to post to the
             community board, where anybody can read it and NOBODY trades it
             automatically. The board allows 20 plays per person per day (resets
             at midnight New York time); groups have no limit.
         trade_for_me: Place it in YOUR OWN account too. Off unless the user says
-            to take their own play.
+            to take their own play. On a preview change, left out = as saved.
         broker_account_id: Which account to use. Leave empty in almost every
             case — Atlas uses the broker the user saved for posting. Pass one
             only when they name an account for this play, or when Signal-Broker
             shows they have not saved one.
+        preview: True = send it as a PREVIEW: checked exactly as a post, saved for
+            the user only, drawn as the same signal card in Atlas, and NOTHING
+            happens: nobody following sees it, no order, nothing booked. It
+            stays a preview until the user presses Post now in Atlas (only they
+            can). Use it when they want to look before it goes out. The answer
+            has `preview.id`.
+        preview_id: Change a preview: send its id, symbol, and only what
+            changes; every field left out (or left at its default) keeps its
+            saved value, trade_for_me too. A size replaces a budget and the
+            other way round. It stays a preview. Signal-List board="previews"
+            lists them (in pages); Signal-Delete preview_id removes one.
         accounts: With trade_for_me, YOUR OWN order on more of your accounts
             too: [{account_id, contracts} or {account_id, budget_dollars}],
             each with its own size (a whole count, shares on a stock, or a
@@ -282,7 +327,9 @@ Publish one trade idea, called a signal, under the user's name: the stock
             account above (or your saved one) is the main account and keeps
             the play's size. Example: contracts 2, broker_account_id "A",
             accounts [{account_id: "B", contracts: 4}] = 2 on A and 4 on B.
-            Only your own order; takers are never affected.
+            Only your own order; takers are never affected. An account may
+            also carry its own auto_size, trade_filters, take_all_at_tp,
+            exit_split and notify, as in Signal-Trade-Settings.
         second_leg: The other trade of a linked pair, as a dict of this tool's
             own fields (symbol, side, asset_class, option_type, strike,
             expiration_date, contracts, entries, targets, stop, tp_unit,
@@ -306,6 +353,9 @@ Publish one trade idea, called a signal, under the user's name: the stock
             the debit it pays): $2,000 on a 2.00 credit is 10 spreads, for
             you and every taker. Leave strike, option_type, entries, targets and
             stop out.
+        adds_to: The signal id of the user's own open play this leg is added
+            to. Posted to that play's Signal unless group_id names it. Only
+            the user is placed; followers are asked.
 ````
 
 ## `Signal-Update`
@@ -321,7 +371,7 @@ Publish one trade idea, called a signal, under the user's name: the stock
 | `strike` | number | no |  |
 | `expiration_date` | string | no | `""` |
 | `contracts` | integer | no |  |
-| `quantity` | integer | no |  |
+| `quantity` | number | no |  |
 | `trade_budget` | number | no |  |
 | `entry` | number | no |  |
 | `entry_unit` | string | no | `""` |
@@ -329,6 +379,8 @@ Publish one trade idea, called a signal, under the user's name: the stock
 | `entries` | array | no |  |
 | `targets` | array | no |  |
 | `tps` | array | no |  |
+| `contract_month` | string | no | `""` |
+| `exchange` | string | no | `""` |
 | `stop` | number | no |  |
 | `tp_unit` | string | no | `""` |
 | `stop_unit` | string | no | `""` |
@@ -340,6 +392,7 @@ Publish one trade idea, called a signal, under the user's name: the stock
 | `score` | integer | no |  |
 | `tp_close_with` | string | no | `""` |
 | `stop_close_with` | string | no | `""` |
+| `leave_rest_open` | boolean | no |  |
 | `trade_for_me` | boolean | no |  |
 | `broker_account_id` | string | no | `""` |
 | `spread` | object | no |  |
@@ -350,7 +403,8 @@ Publish one trade idea, called a signal, under the user's name: the stock
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
-| `signal_id` | string | yes |  |
+| `signal_id` | string | no | `""` |
+| `preview_id` | string | no | `""` |
 
 ## `Signal-List`
 
@@ -363,6 +417,14 @@ Publish one trade idea, called a signal, under the user's name: the stock
 | `limit` | integer | no | `20` |
 | `days` | integer | no | `0` |
 | `before` | string | no | `""` |
+| `where` | array | no |  |
+| `top` | integer | no |  |
+| `by` | string | no |  |
+| `sort` | string | no |  |
+| `next` | string | no |  |
+| `fields` | array | no |  |
+| `group_by` | array | no |  |
+| `all` | boolean | no | `false` |
 
 ## `Signal-Show`
 
@@ -472,13 +534,13 @@ Takes nothing.
 
 ## `Signal-Discover`
 
-🟢 reads. Public signal groups other people run, to follow.
+🟢 reads. Public Signals other people run, to follow (a Signal is a place signals are posted).
 
 Takes nothing.
 
 ## `Signal-Follow`
 
-🔴 acts. Follow a public signal group (or stop following it), and set how its signals are handled for you.
+🔴 acts. Follow, or stop following, a public Signal (a place signals are posted), and set how its signals are handled for you.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
@@ -492,7 +554,7 @@ Takes nothing.
 The tool's own description, in full:
 
 ````text
-Follow a public signal group (or stop following it), and set how its signals are handled for you.
+Follow, or stop following, a public Signal (a place signals are posted), and set how its signals are handled for you.
 
     "Import" a whole group of plays: it appears in the user's Signals list as a
     group they read but do not post to, and every play in it can be taken with
@@ -539,28 +601,35 @@ Follow a public signal group (or stop following it), and set how its signals are
 | `notify_board_dm` | boolean | no |  |
 | `budget_account_id` | string | no | `""` |
 | `dm_trades` | boolean | no |  |
+| `paused` | boolean | no |  |
 | `trade_filters` | object | no |  |
 | `pause_loss` | object | no |  |
 | `pause_profit` | object | no |  |
 | `take_all_at_tp` | integer | no |  |
+| `own_exits` | object | no |  |
 | `auto_size` | object | no |  |
 | `resume_own_orders` | boolean | no |  |
 | `account_mode` | string | no | `""` |
 | `accounts` | array | no |  |
 | `add_accounts` | array | no |  |
 | `remove_accounts` | array | no |  |
+| `filters_off` | boolean | no |  |
+| `exits_off` | boolean | no |  |
+| `notify_phone` | boolean | no |  |
 
 ## `Signal-Group-Create`
 
-🟡 adds. Make a new signal group: a place of your own to post signals to.
+🟡 adds. Make a new Signal: a place of your own to post signals to.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
-| `name` | string | yes |  |
+| `name` | string | no | `""` |
+| `copy_of` | string | no | `""` |
+| `trade_settings` | object | no |  |
 
 ## `Signal-Group-Change`
 
-🔴 acts. Change or delete one of the person's signal groups.
+🔴 acts. Change or delete one of the person's Signals (a Signal is a place signals are posted).
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
@@ -569,11 +638,13 @@ Follow a public signal group (or stop following it), and set how its signals are
 | `name` | string | no |  |
 | `visibility` | string | no |  |
 | `tags` | array | no |  |
+| `trade_settings` | object | no |  |
+| `clear_trade_settings` | boolean | no |  |
 | `stop_subscribers` | boolean | no |  |
 
 ## `Signal-Group-Performance`
 
-🟢 reads. Closed-trade performance of ONE signal group: a private group you own or belong to, a public group you follow, or the Community board.
+🟢 reads. Closed-trade performance of ONE Signal (a place signals are posted): a private Signal you own or belong to, a public Signal you follow, or the Community board.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|

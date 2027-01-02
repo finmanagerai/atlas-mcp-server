@@ -61,8 +61,8 @@
         "Workflow-Discover",
         "Workflow-Import",
         "Workflow-Follow",
-        "Workflow-Folders",
-        "Workflow-Folder-Change"
+        "Workflow-Projects",
+        "Workflow-Project-Change"
       ],
       "full": [
         "Workflow-Create",

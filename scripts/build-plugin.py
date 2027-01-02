@@ -48,6 +48,15 @@ OPENAI_CATEGORIES = {
 # Never shipped, whoever asks.
 NEVER = {".DS_Store", "__pycache__", ".git"}
 SECRET_WORDS = ("Bearer ", "api_key", "apikey", "secret", "password", "token=")
+# Words about a secret, never one: a webhook alert "fires on a POST to its own
+# secret address" (the server's own description, 2027-01). Taken out before the check.
+SECRET_PROSE = ("secret address",)
+
+
+def looks_secret(text: str) -> list[str]:
+    for phrase in SECRET_PROSE:
+        text = text.replace(phrase, "")
+    return [w for w in SECRET_WORDS if w in text]
 
 
 def files_under(top: set[str]) -> list[str]:
@@ -114,9 +123,8 @@ def check() -> list[str]:
         if rel.endswith((".png", ".jpg", ".jpeg", ".webp")):
             continue
         text = open(os.path.join(SRC, rel), errors="replace").read()
-        for word in SECRET_WORDS:
-            if word in text:
-                wrong.append(f"{rel} contains {word!r}: nothing that looks like a credential goes in an archive")
+        for word in looks_secret(text):
+            wrong.append(f"{rel} contains {word!r}: nothing that looks like a credential goes in an archive")
     return wrong
 
 
@@ -193,9 +201,8 @@ def check_chatgpt_edition() -> list[str]:
         if rel.endswith((".png", ".jpg", ".jpeg", ".webp")):
             continue
         text = open(path, errors="replace").read()
-        for word in SECRET_WORDS:
-            if word in text:
-                wrong.append(f"{rel} (ChatGPT edition) contains {word!r}")
+        for word in looks_secret(text):
+            wrong.append(f"{rel} (ChatGPT edition) contains {word!r}")
         # A page a person wrote must not tell a model to call a tool this
         # edition is not offered. (The generated field lists quote the tools'
         # own descriptions, which may mention another tool in passing.)

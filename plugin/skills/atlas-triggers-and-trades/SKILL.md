@@ -182,7 +182,7 @@ The same idea exists elsewhere under other names:
 
 - In a **workflow's trade**, each entry of `output_schema.triggers` takes
   `label`, `cancels_labels` and `activates_labels` (see `atlas-workflows`).
-- In a **play**, `second_leg` with `link_mode` (see `atlas-signals`).
+- In a **signal**, `second_leg` with `link_mode` (see `atlas-signals`).
 
 ## Templates
 
@@ -311,7 +311,7 @@ above:
 The `trade_id` comes from `List-Trading-Triggers`.
 
 When the trade was started by somebody else (a workflow the person follows, a
-play they took), they can close their own position, and the exits stay the
+signal they took), they can close their own position, and the exits stay the
 author's to move.
 
 ## What to keep in mind

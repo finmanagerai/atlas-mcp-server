@@ -105,7 +105,7 @@ Args:
         code's EVERY_S, else 60). Faster for a stop, slower for a page.
     every_min: older way, in minutes.
     scope: only these trades: {"type": "workflow" | "group" | "trigger", "ids": [...]}
-        (a workflow, a signal group, one trade), or "all" (default).
+        (a workflow; a Signal, a place signals are posted; one trade), or "all" (default).
     may_act: true ONLY after the person said yes: its "do" (no new entries today, pause a
         workflow's new entries today) is then done when it fires. Never closes anything.
     about: one line saying what it watches, in the person's words.
@@ -160,3 +160,11 @@ Takes nothing.
 | `symbol` | string | no | `""` |
 | `include` | string | no | `"all"` |
 | `limit` | integer | no | `25` |
+| `where` | array | no |  |
+| `top` | integer | no |  |
+| `by` | string | no |  |
+| `sort` | string | no |  |
+| `next` | string | no |  |
+| `fields` | array | no |  |
+| `group_by` | array | no |  |
+| `all` | boolean | no | `false` |

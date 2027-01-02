@@ -85,7 +85,10 @@ Create a streaming alert that DMs the user on Discord (and optionally
         "reactivate_trigger_id": "...", "order": {...place a LIVE order...},
         "buddy": true | {"text", "title", "chat_id"} (tell them in the chat
         and on the phone), "tracker": {"name": "..."} (run that saved
-        tracker once, with the fire)}.
+        tracker once, with the fire; a webhook's body exactly as it came),
+        "room": {"id": "<one of their own rooms>", "say": "body" | "line"}
+        (post in that room: a webhook's body exactly as it came, any other
+        alert its message, or one line that it went off)}.
         ⚠️ on_fire.order places a REAL broker order automatically — double-gated
         (needs "live": true AND the server ALERT_LIVE_ORDERS_ENABLED switch);
         otherwise skipped and the user is DM'd it was not armed. Prefer
@@ -99,20 +102,35 @@ Create a streaming alert that DMs the user on Discord (and optionally
         legacy singular keys still work and are de-duped in). A workflow
         is named by its id or its exact name (the name is stored as its
         id); a made-up word is refused. See List-Alert-Types for shapes.
+        on_fire.channel: true also posts the fire (its name and what changed)
+        in the server channel where the person posts their own signals,
+        besides the DM. Only when they ask for it.
 
         Args:
             name:        Free-text label (shown in the DM and on the dashboard).
             symbol:      Ticker. Required for all types EXCEPT flow_rank.
             alert_type:  flow | king_node | volume_spike | volume_shift | price |
                          contract_price | level_approach | flow_rank | top_flow |
-                         technicals | trigger_event | options_ratio.
+                         technicals | trigger_event | options_ratio | webhook.
+                         webhook = fired by a POST to its own secret address
+                         (a charting site, a bank, a payment service, a
+                         script: anything), no symbol needed. The
+                         address is never given to you: the person makes and
+                         copies it on the alert's page (the answer's `open`
+                         link). What was posted rides the fire exactly as it
+                         came, never parsed (trigger_payload.body, the text
+                         as sent; trigger_payload.content_type). No cooldown:
+                         every call within 30 a minute may fire.
+                         Optional conditions.match_words (every word must be
+                         in the body) and match_field + match_value (that
+                         JSON field equals it).
                          options_ratio = who LEADS, calls or puts: conditions.
                          ratio_source "open_interest" (checked daily) or
                          "unusual_flow" (premium, checked hourly);
                          ratio_trigger "flip" (the leader changes) or "lead"
                          with lead_side + lead_x (e.g. puts, 2 = "puts lead 2x
                          or more"); optional min_dte / max_dte /
-                         strikes_around_spot (default 50) / strike_range.
+                         strikes_around_spot (default 100) / strike_range.
                          There is NO greek/gamma
                          "flip" TYPE — every Greek / dealer-exposure alert is
                          king_node (conditions.metric picks the Greek), and
@@ -156,6 +174,11 @@ Create a streaming alert that DMs the user on Discord (and optionally
                            one session. Works on king_node, level_approach,
                            volume_spike, volume_shift, flow_rank, top_flow,
                            price and contract_price.
+                         • flow conditions.trade_type — "sweep" fires on a
+                           sweep OR a block (a large swept order is labelled
+                           a block by its size); "block" on blocks only.
+                           conditions.action "buy" / "sell" / "buy,sell"
+                           match only trades known to be bought or sold.
                          A flip never goes off just because it starts on that
                          side: it needs a real crossing between two checks. And
                          when no expiration_date is pinned the alert follows the
@@ -184,7 +207,7 @@ Create a streaming alert that DMs the user on Discord (and optionally
                          to the triggered workflow's agent AND shown in the
                          alert DM. Optional; omit for none.
             created_by_workflow_id: Internal — the alert_creator workflow that
-                         authored this alert (set automatically by Manage-Alerts).
+                         authored this alert (set automatically when a workflow makes it).
                          Leave unset for a stand-alone alert.
 
             discord_message: Optional — the person's OWN Discord message for
@@ -268,6 +291,15 @@ Patch an existing alert's fields without recreating.
 | `until` | string | no | `""` |
 | `newest` | integer | no | `0` |
 | `offset` | integer | no | `0` |
+| `where` | array | no |  |
+| `top` | integer | no |  |
+| `by` | string | no |  |
+| `sort` | string | no |  |
+| `limit` | integer | no |  |
+| `next` | string | no |  |
+| `fields` | array | no |  |
+| `group_by` | array | no |  |
+| `all` | boolean | no | `false` |
 
 ## `Alert-Fires`
 
@@ -282,3 +314,11 @@ Patch an existing alert's fields without recreating.
 | `until` | string | no | `""` |
 | `newest` | integer | no | `0` |
 | `offset` | integer | no | `0` |
+| `where` | array | no |  |
+| `top` | integer | no |  |
+| `by` | string | no |  |
+| `sort` | string | no |  |
+| `next` | string | no |  |
+| `fields` | array | no |  |
+| `group_by` | array | no |  |
+| `all` | boolean | no | `false` |

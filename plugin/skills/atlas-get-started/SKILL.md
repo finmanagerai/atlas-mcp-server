@@ -30,7 +30,7 @@ plan in their own broker account. This skill is the first look around.
      Atlas's data and the runner's libraries. See `atlas-script-workflows`.
    - **Set an alert**: be told when something happens in the market. See
      `atlas-alerts`.
-   - **Post or take a play**: one trade idea, written down in full, shared
+   - **Post or take a signal**: one trade idea, written down in full, shared
      with a group or taken from one. See `atlas-signals`.
    - **Place and manage a trade**: preview an order, place it, and move its
      exits. See `atlas-triggers-and-trades`.
@@ -46,7 +46,7 @@ plan in their own broker account. This skill is the first look around.
 ## What to keep in mind
 
 - Looking something up uses one request of the person's plan. Working on
-  their own setups (workflows, alerts, plays, previews) does not.
+  their own setups (workflows, alerts, signals, previews) does not.
 - Nothing is bought or sold unless the person says so. A tool that can send
   or change an order is marked for it, and your client will ask first.
 - Atlas does not give investment advice. Say what the data shows and what

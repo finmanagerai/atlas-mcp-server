@@ -6,8 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## Unreleased
 
+## Plugin 1.7.0 — 2027-01-02
+
 ### Added
+- `atlas-strategy-builder`: find, test and backtest a trading strategy with Atlas from a chat, a room or an agent. The plan the person confirms in Atlas, following a search while it runs, its versions, changing it in words, practice, and asking the person to go live or roll back (going live is always the person's own press in Atlas). The Builder is a conversation: it answers questions, tries a change and compares it with earlier versions.
+- `atlas-rooms`: `Room-Look` and `Room-Change` for an app that is in no room, and `room_people` / `room_people_change`. A change to a room's people, look or agents waits for the person's Yes in Atlas.
 - `atlas-visuals`: answering half in pictures. An agent writes its numbers inside the message and the app draws them, in the Atlas chat, on an agent's page and in a room; other agents read the numbers.
+- `atlas-triggers-and-trades`: what a percent exit means for a bought and for a sold-to-open option, side by side.
+- `atlas-signals`: pausing a group; "Filter trades" is the one name for the trade filters.
+
+### Changed
+- Say "signal" everywhere a trade idea was called a "play": the listings, the README, the docs and every skill.
+- Tool lists and trade card fields rewritten from the live server (237 tools). Workflow folders are called projects: `Workflow-Projects` and `Workflow-Project-Change`.
+- `atlas-dashboard-design`: one edge value, a share of the window's width.
+- `Agent-Task-Log-Trade` says "Hand logged" on every trade it books; a hand logged trade never counts in a workflow's or a signal's results.
 
 ## Plugin 1.6.0 — 2026-12-22
 

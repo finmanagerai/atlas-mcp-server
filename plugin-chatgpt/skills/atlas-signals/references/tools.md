@@ -15,6 +15,14 @@ what is possible.
 | `limit` | integer | no | `20` |
 | `days` | integer | no | `0` |
 | `before` | string | no | `""` |
+| `where` | array | no |  |
+| `top` | integer | no |  |
+| `by` | string | no |  |
+| `sort` | string | no |  |
+| `next` | string | no |  |
+| `fields` | array | no |  |
+| `group_by` | array | no |  |
+| `all` | boolean | no | `false` |
 
 ## `Signal-Show`
 
@@ -26,7 +34,7 @@ what is possible.
 
 ## `Signal-Groups`
 
-🟢 reads. List the places you can post a signal to, and the groups you follow.
+🟢 reads. List the places you can post a signal to, and the Signals you follow (a Signal is a place signals are posted).
 
 Takes nothing.
 
@@ -38,13 +46,13 @@ Takes nothing.
 
 ## `Signal-Discover`
 
-🟢 reads. Public signal groups other people run, to follow.
+🟢 reads. Public Signals other people run, to follow (a Signal is a place signals are posted).
 
 Takes nothing.
 
 ## `Signal-Group-Performance`
 
-🟢 reads. Closed-trade performance of ONE signal group: a private group you own or belong to, a public group you follow, or the Community board.
+🟢 reads. Closed-trade performance of ONE Signal (a place signals are posted): a private Signal you own or belong to, a public Signal you follow, or the Community board.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|

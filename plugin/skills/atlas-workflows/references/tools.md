@@ -87,13 +87,13 @@ Args — pass each as a flag; this is the FULL field set (nothing lives only in 
     - an INPUT tool (`tools`): what to ask it for (which symbol, expiration, timeframe, how far back) and what in its answer matters to the decision. E.g. Greek-Exposure-Single-Expiration: "SPY, today's expiration. Find the strike with the largest gamma and say whether price is above or below it."
     - an OUTPUT tool (`output_tools`): when to call it and what to send. E.g. Signal-Post: "Only when the write-up ends in a trade. Post that one contract with its entry, two targets and the stop."
   The answer lists any tool you left without a note under `tools_without_notes`: fill them with Workflow-Update before you tell the person the workflow is ready.
-  output_schema: the TRADE / trigger contract the AI fills. OPTIONAL — a workflow does NOT have to place a trade at all; omit it (or leave {}) for purpose analysis/draft, or any trading workflow that should only reason/report this run. When you DO want one, EVERY trade knob is here and editable: symbol, asset_class, option_type (call/put), side (buy/sell), strike, expiry, contracts (option) or quantity (shares), enter_order_type (market/limit) + enter_limit_price, entry watch, bracket stop-loss + take-profit ($ or %), a TRAILING STOP, the take-profit SCALE-OUT LADDER (bracket_take_profit_levels[] + bracket_take_profit_loop), how the exits split across those levels (bracket_exit_split: follow/front/back/even), and label-based OCO/OEO (cancels_labels / activates_labels). SIZING BY MONEY: instead of contracts/quantity a trade can carry bracket_trade_budget (the most it may spend, in dollars) — then OMIT contracts/quantity entirely and Atlas works out how many fit at the price the order actually pays, as close under the budget as whole units allow. Set a budget only when the user asked for one; never invent it. Beside a budget, bracket_auto_size moves the NEXT trade's budget at its entry and can pause the workflow for the day: {start: amount|account, account_pct 1-100, down_after N losses in a row + down_by + down_unit pct|usd, up_after N wins + up_by + up_unit, pause_loss {amount, unit usd|pct|trades, resume tomorrow|week|manual}, pause_profit {amount, unit, resume}}; unit 'trades' counts the day's losing (pause_loss) or winning (pause_profit) trades and comes back tomorrow unless said otherwise ('after 2 losses stop for the day' = pause_loss {amount: 2, unit: 'trades'}); a subscriber's own sits beside their own budget and never forks. Only when the user asked for it. Every card field is typed and described in this tool's input schema under output_schema.triggers[]; Trigger-Workflow-Schema adds the groups, the defaults and worked examples (stock bracket, option limit + 50% target + stop + close time, a ladder by budget, an iron condor, a credit put vertical with a stock stop, a debit call vertical, an OCO pair). On a workflow card order_strategy is REQUIRED ("bracket" for a stop and/or target, "one_triggers_other" for an exit watch or an entry only).
+  output_schema: the TRADE / trigger contract the AI fills. OPTIONAL — a workflow does NOT have to place a trade at all; omit it (or leave {}) for purpose analysis/draft, or any trading workflow that should only reason/report this run. When you DO want one, EVERY trade knob is here and editable: symbol, asset_class, option_type (call/put), side (buy/sell), strike, expiry, contracts (option) or quantity (shares), enter_order_type (market/limit) + enter_limit_price, entry watch, bracket stop-loss + take-profit ($ or %), a TRAILING STOP, the take-profit SCALE-OUT LADDER (bracket_take_profit_levels[] + bracket_take_profit_loop), how the exits split across those levels (bracket_exit_split: follow/front/back/even), and label-based OCO/OEO (cancels_labels / activates_labels). SIZING BY MONEY: instead of contracts/quantity a trade can carry bracket_trade_budget (the most it may spend, in dollars) — then OMIT contracts/quantity entirely and Atlas works out how many fit at the price the order actually pays, as close under the budget as whole units allow. Set a budget only when the user asked for one; never invent it. Beside a budget, bracket_auto_size moves the NEXT trade's budget at its entry and can pause the workflow for the day: {start: amount|account, account_pct 1-100, down_after N losses in a row + down_by + down_unit pct|usd, up_after N wins + up_by + up_unit (down_do 'more' sizes up after losses, up_do 'less' sizes down after wins), pause_loss {amount, unit usd|pct|trades, resume tomorrow|week|manual}, pause_profit {amount, unit, resume}}; unit 'trades' counts the day's losing (pause_loss) or winning (pause_profit) trades and comes back tomorrow unless said otherwise ('after 2 losses stop for the day' = pause_loss {amount: 2, unit: 'trades'}); a subscriber's own sits beside their own budget and never forks. Only when the user asked for it. Every card field is typed and described in this tool's input schema under output_schema.triggers[]; Trigger-Workflow-Schema adds the groups, the defaults and worked examples (stock bracket, option limit + 50% target + stop + close time, a ladder by budget, an iron condor, a credit put vertical with a stock stop, a debit call vertical, an OCO pair). On a workflow card order_strategy is REQUIRED ("bracket" for a stop and/or target, "one_triggers_other" for an exit watch or an entry only).
   THE STOP-LOSS IS ONE OF THREE KEYS on a trade (never two): bracket_stop_loss_stop_price (a fixed price), bracket_stop_loss_stop_pct (a fixed percent from entry), or bracket_stop_loss_trailing_pct: a TRAILING STOP, the form's "Trailing %". It sits that many percent behind the BEST price since entry and only ever tightens, on shares and on options: {"bracket_stop_loss_trailing_pct": 20} gets out when the trade gives back 20% from its best. Use it when the person says "trailing stop", "trail it" or "let it run but protect the gain". This is the trade's own stop; the stop that moves up after each ladder level is the level's stop_after_pct / stop_after_price instead.
   ONE CARD, EVERY TICKER: output_schema.trades_mode is 'manual' (the default when absent) or 'auto'. MANUAL = the entries in `triggers` ARE the trades, one per ticker, exactly those. AUTO = `triggers` holds exactly ONE entry used as a TEMPLATE: leave its symbol null so each run picks the tickers itself, leave option_type / label / cancels_labels / activates_labels off so it decides the call-vs-put side and any one-cancels-other pairing, and every value you DO fix on that one entry (a 30% take-profit, a stop, a size, a budget, a ladder) is applied to every trade it creates. Use auto when the user says 'find me the setups' rather than naming tickers. AUTO WITH TWO OR MORE ENTRIES IS REJECTED (400) — only the first would ever be used. `plays_mode` is the same switch for the `plays` list a signal_creator sends.
   PLAYS (signal_creator): output_schema.plays is a list of plays written in the SAME shape as `triggers` — a play IS a trade card, renamed at send time, so every trade field above applies to it. Three things a play carries that a trade does not:
     * `score` on each play: conviction, an integer 1-10. OMIT it to let the run rate each play itself — that is the default and usually right.
     * `plays_reason` (top-level, next to `plays`): ONE sentence every play this workflow sends carries. Omit it and the run writes each play's own from what it saw that run, which is worth more to a follower than a line written weeks earlier. Set it and that sentence is pinned on all.
-    * `plays_destinations` (top-level): where they go. A list where 'community' is the public board and anything else is a signal group id (from Signal-Groups). Omit for the board. SEVERAL destinations is still ONE play — one signal, one tracked trade, one exit — reaching everybody across those groups; it is NOT one play per group.
+    * `plays_destinations` (top-level): where they go. A list where 'community' is the public board and anything else is the id of a Signal (a place signals are posted) (from Signal-Groups). Omit for the board. SEVERAL destinations is still ONE play — one signal, one tracked trade, one exit — reaching everybody across those groups; it is NOT one play per group.
   A play workflow needs NO broker. broker_account_id is optional there and used only by a play carrying `trade_for_me: true`, which puts the AUTHOR's own money in — never set that unless the user asked for it.
   broker_account_id: broker account id to trade in. Required to activate a trading workflow.
   ui_schema: dict of UI/display flags stored verbatim (purpose, notify_discord_dm, notify_phone, notify_widget, notification_format are the common ones; pass any others the form uses here). Merged with the purpose/notify flags below.
@@ -113,7 +113,7 @@ Args — pass each as a flag; this is the FULL field set (nothing lives only in 
     atlas.notify("what this run says")
   atlas.trade TAKES THE TRADE CARD'S FIELDS as named arguments (help(atlas.trade) lists them all): symbol, asset_class "stock"|"option", option_type, strike, expiry; contracts | quantity | spreads | bracket_trade_budget; enter_side, enter_order_type "market"|"limit", enter_limit_price, enter_trigger_operator + enter_trigger_value (a stock price to wait for), enter_at_time; exits bracket_stop_loss_stop_pct (-30) | _stop_price | _trailing_pct, bracket_take_profit_limit_pct (50) | _limit_price, bracket_price_basis, bracket_take_profit_levels [{pct|price, quantity, stop_after_pct?}], bracket_exit_split, exit_at_time, exit_trigger_operator + exit_trigger_value; label / cancels_labels / activates_labels / oco_group; a spread: spread_strategy, spread_side, spread_direction, spread_legs_spec | spread_legs, spread_take_profit_pct | _price | _stock (a vertical), spread_stop, spread_stop_close_with, spread_take_profit_close_with, spread_close_at (a budget is the credit collected / debit paid; a stop's max_loss_pct is a % of that credit / debit), steps that move the stop (stop_after_pct | stop_after_price on a step); and broker. order_strategy is worked out from the exits. A wrong field or value raises atlas.AtlasError at once, naming the field and what it allows; with no trade card on the workflow the leg must be a whole trade, with one the card fills what the leg leaves out.
   atlas.trade places a trade the normal way (the card's fixed values, the checks, the cap, review before it places), and it shows in the workflow's Performance. It goes to the FIRST Broker account setting unless broker= names another. An order tool called with atlas.call acts for the OWNER only and does not show in Performance. atlas.ask runs one Atlas AI turn as the owner with the read-only tools (or the ones named in tools=; a test run only reads), returns its text (or {text, results}), one request each, at most 5 a run. atlas.notify is the run's message, sent on the workflow's own notification switches to the owner; a run that trades nothing and says nothing sends nothing. atlas.notify(text, discord={...}) sends the run's OWN Discord message instead of Atlas's (the shape of discord_message below; the last one given wins). atlas.notify(text, image=chart) puts pictures on the run's Discord message: a chart tool's answer (Price-Chart with platform='other' gives images with image_base64), base64 or bytes, PNG / JPEG / GIF / WebP, 5 MB each, 4 a run; they are kept with the run too, and an embed's "image": "attachment://chart-1.png" shows the first inside the embed. A decision.json {reasoning, act, triggers} in the folder still works. A script error or a timeout FAILS the run with the error; it never falls back to a model. A SCRIPT WORKFLOW IS NEVER FOLLOWED: it can be shared, found and imported, and every copy is a workflow of its own (its own copy of the script, the setting names with no values, paused, no broker, no updates from the author). It cannot be hidden (hide_logic is refused). An AI workflow that has followers cannot be switched to a script. Purposes trading, draft and analysis only. A workflow that trades (or drafts) costs one request per trade event: when the entry goes in, at each take-profit and at the exit, never for a run or a change; an analysis run uses one request.
-  script_settings: the script's Settings, like Pine Script inputs: [{name, type, value}], at most 30, name = small letters, digits and _ ("max_contracts"). type is broker (several allowed) | signal_group | workflow | workflow_folder | alert (the value is one of the person's own, by id or exact name) | number | text. Tickers are written in the script. Values are the owner's alone: a copy gets the names with no values.
+  script_settings: the script's Settings, like Pine Script inputs: [{name, type, value}], at most 30, name = small letters, digits and _ ("max_contracts"). type is broker (several allowed) | signal_group | workflow | workflow_project (saved as workflow_folder) | alert (the value is one of the person's own, by id or exact name) | number | text. Tickers are written in the script. Values are the owner's alone: a copy gets the names with no values.
   script: the script's path in the folder, when it is not main.py.
   THE LOOP FOR A SCRIPT: (1) Workflow-Create decided_by 'script' with script_code (and script_settings); it starts paused, (2) Workflow-Run with test=true, which runs the whole decision with today's data, lets atlas.call only read, places and sends nothing, and answers with what atlas.trade and atlas.notify recorded, the resolved settings, what the script printed and any trade that would not compile, (3) fix with Workflow-Files (write main.py) or Workflow-Update script_code and test again, (4) when the person says so, switch it on with Workflow-Update (status 'active', with its alert or schedule), then read its runs with Workflow-Logs and its checks with Workflow-Checks.
   The atlas-script-workflows skill (the Atlas plugin, Atlas Studio, the CLI's docs/script-workflows.md) has the whole atlas module with examples, the runner's libraries and limits, and checks.py.
@@ -134,7 +134,7 @@ Args — pass each as a flag; this is the FULL field set (nothing lives only in 
   visibility: 'private' (default) | 'unlisted' | 'Atlas-public'.
   ui_schema.run_by: "agent" = YOU run this workflow, not Atlas. Atlas keeps the schedule, the alerts, the trade card, the checks, the orders, the followers and the log; the thinking is yours. When a run is due Atlas leaves it waiting for you (Workflow-Agent-Waiting-Runs) and you hand in what you decided (Workflow-Agent-Hand-In-Run): for an analysis workflow that uses one request each time; for one that trades, only its trades' events do (the entry, each take-profit, the exit). `tools` and `instruction` are then your own notes: Atlas does not run them. The card says who it is from; pass ui_schema.from to name your agent yourself. For a workflow that trades, sends the order to place by hand, or writes things up. Leave it out for a workflow Atlas runs, which is the usual case.
   ui_schema.no_subscribers: true = 'keep this one personal'. Anyone who imports or duplicates it still gets a copy, but the copy stands on its own — it never follows this workflow's runs and never receives its edits. Use it for workflows about the owner's own account (balance checks, position reviews). Default false. Copies that already exist are unaffected.
-  ui_schema.preview_before_place: true = 'let me review each run before it places'. The workflow still RUNS in full — same tools, same reasoning — and then stops before anything reaches a broker: what it decided waits in the dashboard for the owner to read, edit or throw away, and only Place arms it. Set it when the user asks to check trades before they go in, or wants to approve what an alert-creator sets up. Every purpose holds: a trading or draft workflow holds its trades, an analysis one holds its write-up, and a creator makes its alerts SWITCHED OFF until approved. Default false, which places as soon as it decides. OWNER ROWS ONLY — a subscriber copy rides the author's run and has none of its own to hold.
+  ui_schema.preview_before_place: true = 'let me review each run before it places' (ui_schema.preview_expires: how many minutes such a review waits, 5 to 1440; leave it out for the end of the day). The workflow still RUNS in full — same tools, same reasoning — and then stops before anything reaches a broker: what it decided waits in the dashboard for the owner to read, edit or throw away, and only Place arms it. While a review waits, the workflow WAITS too: scheduled, alert and chained runs decide nothing new, re-send nothing and re-price nothing until the person answers in Atlas or the review expires (Run now still runs). Set it when the user asks to check trades before they go in, or wants to approve what an alert-creator sets up. Every purpose holds: a trading or draft workflow holds its trades, an analysis one holds its write-up, and a creator makes its alerts SWITCHED OFF until approved. Default false, which places as soon as it decides. OWNER ROWS ONLY — a subscriber copy rides the author's run and has none of its own to hold.
   journal_enabled / journal_instruction / journal_cadences / journal_run_at / journal_mode / journal_allow_prompt_edit: the workflow's JOURNAL (the "Keep a journal" part of the Reasoning step). With it on, Atlas writes notes about how the workflow did and reads them back on every later run. journal_enabled=true turns it on; journal_instruction says what to write down, in plain words. WHEN IT WRITES (`journal_cadences`, a list: tick as many as you like, exactly the boxes under "When should Atlas write?" in the form):
     per_trade      After every trade (or play) finishes. Only for a workflow that trades, sends the order, or sends plays.
     on_alert_fire  After an alert it made goes off. Only for a workflow that creates alerts.
@@ -227,6 +227,14 @@ Args:
 | `since` | string | no | `""` |
 | `until` | string | no | `""` |
 | `newest` | integer | no | `0` |
+| `where` | array | no |  |
+| `top` | integer | no |  |
+| `by` | string | no |  |
+| `sort` | string | no |  |
+| `next` | string | no |  |
+| `fields` | array | no |  |
+| `group_by` | array | no |  |
+| `all` | boolean | no | `false` |
 
 ## `Workflow-Open`
 
@@ -247,6 +255,7 @@ Args:
 | `form_answers` | object | no |  |
 | `test` | boolean | no | `false` |
 | `test_id` | string | no | `""` |
+| `as_of` | string | no | `""` |
 
 ## `Workflow-Review`
 
@@ -279,6 +288,14 @@ Args:
 | `workflow_id` | string | yes |  |
 | `limit` | integer | no | `25` |
 | `platform` | string | no | `"other"` |
+| `where` | array | no |  |
+| `top` | integer | no |  |
+| `by` | string | no |  |
+| `sort` | string | no |  |
+| `next` | string | no |  |
+| `fields` | array | no |  |
+| `group_by` | array | no |  |
+| `all` | boolean | no | `false` |
 
 ## `Workflow-Performance`
 
@@ -368,6 +385,7 @@ Only the workflow's author has a journal: copies read the author's rather than k
 | Field | Type | Needed | Default |
 |---|---|---|---|
 | `workflow_id` | string | yes |  |
+| `stop_subscribers` | boolean | no | `false` |
 
 ## `Workflow-Discover`
 
@@ -386,6 +404,8 @@ Only the workflow's author has a journal: copies read the author's rather than k
 | Field | Type | Needed | Default |
 |---|---|---|---|
 | `workflow_id` | string | yes |  |
+| `author_settings` | boolean | no | `false` |
+| `budget_dollars` | number | no |  |
 
 ## `Workflow-Follow`
 
@@ -396,24 +416,23 @@ Only the workflow's author has a journal: copies read the author's rather than k
 | `workflow_id` | string | yes |  |
 | `follow` | boolean | no | `true` |
 
-## `Workflow-Folders`
+## `Workflow-Projects`
 
-🟢 reads. The person's workflow folders, and folders others have shared.
+🟢 reads. The person's projects (called folders before; each holds workflows of theirs, to keep the list tidy), and projects others have shared.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
 | `action` | string | no | `"list"` |
-| `folder_id` | string | no |  |
+| `project_id` | string | no |  |
 
-## `Workflow-Folder-Change`
+## `Workflow-Project-Change`
 
-🔴 acts. Make, change, share, file into or take apart the person's workflow folders, or import a shared folder.
+🔴 acts. Make, change, share, file into or take apart the person's projects of workflows (called folders before), or import a shared project.
 
 | Field | Type | Needed | Default |
 |---|---|---|---|
 | `action` | string | yes |  |
-| `group_id` | string | no |  |
-| `folder_id` | string | no |  |
+| `project_id` | string | no |  |
 | `name` | string | no |  |
 | `color` | string | no |  |
 | `sort_order` | integer | no |  |
@@ -421,3 +440,5 @@ Only the workflow's author has a journal: copies read the author's rather than k
 | `tags` | array | no |  |
 | `workflow_id` | string | no |  |
 | `workflow_ids` | array | no |  |
+| `author_settings` | boolean | no |  |
+| `budget_dollars` | number | no |  |

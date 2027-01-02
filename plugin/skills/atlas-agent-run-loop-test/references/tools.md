@@ -84,6 +84,7 @@ what is possible.
 | `form_answers` | object | no |  |
 | `test` | boolean | no | `false` |
 | `test_id` | string | no | `""` |
+| `as_of` | string | no | `""` |
 
 ## `Workflow-Agent-Waiting-Runs`
 
@@ -162,6 +163,14 @@ Example (nothing to do):
 | `workflow_id` | string | yes |  |
 | `limit` | integer | no | `25` |
 | `platform` | string | no | `"other"` |
+| `where` | array | no |  |
+| `top` | integer | no |  |
+| `by` | string | no |  |
+| `sort` | string | no |  |
+| `next` | string | no |  |
+| `fields` | array | no |  |
+| `group_by` | array | no |  |
+| `all` | boolean | no | `false` |
 
 ## `Workflow-Delete`
 
@@ -170,6 +179,7 @@ Example (nothing to do):
 | Field | Type | Needed | Default |
 |---|---|---|---|
 | `workflow_id` | string | yes |  |
+| `stop_subscribers` | boolean | no | `false` |
 
 ## `Create-Alert`
 

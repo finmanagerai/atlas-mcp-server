@@ -1,6 +1,6 @@
 ---
 name: atlas-workflows
-description: Build, change, run and review an Atlas workflow, a plan Atlas carries out for the person on a schedule or when an alert goes off. Use when the person wants something done automatically (a morning brief, a setup that trades when a level breaks, plays sent to a group), or asks what a workflow did, how it performed, or to pause, change or delete one.
+description: Build, change, run and review an Atlas workflow, a plan Atlas carries out for the person on a schedule or when an alert goes off. Use when the person wants something done automatically (a morning brief, a setup that trades when a level breaks, signals sent to a group), or asks what a workflow did, how it performed, or to pause, change or delete one.
 ---
 
 # Atlas workflows
@@ -26,7 +26,7 @@ and a workflow with three fields set is a fine workflow.
 ## The order that works
 
 1. `Trigger-Workflow-Schema` when the workflow will place a trade or send a
-   play, to see the trade's fields.
+   signal, to see the trade's fields.
 2. `Workflow-Preview` with what you intend, so the person sees it as a form
    before anything is saved.
 3. `Workflow-Create`. A new workflow is saved **paused**.

@@ -7,7 +7,7 @@
   "who_edits_what": {
     "author": "Everything a follower can, and the play itself. Signal-Update changes the contract, entry, targets, stop, size and whether they are in (trade_for_me, broker_account_id); followers still waiting are re-placed on the new terms. Signal-My-Order changes their own order like a follower's: a count or budget there is saved as the play's size (it re-places only the author's waiting order), an account moves their order, exit_split is how many of theirs come off at each target.",
     "follower": "Only their own order, with Signal-My-Order: count or budget, account and exit_split before the entry fills; exit_split after. Never the contract, entry, targets or stop.",
-    "after_a_fill": "Once anybody has filled, the author can still move the stop and each target's value (every open position follows) and anybody can still change their own exit_split. The contract, entry, size, number of targets, their unit and the amounts are set; Atlas refuses them with a plain reason (filled_locked, filled_size, filled_exit_shape). Tell the user that reason; do not say the play cannot be edited."
+    "after_a_fill": "Once anybody has filled, the author can still move the stop and each target, add or take off targets, change each one's amount and leave the rest open (leave_rest_open); a target that filled stays. Followers get the same change scaled to their own size: whole contracts, at least one; a follower with 1 contract sells it at TP1. Sell part now: Trade-Sell-Part with signal_id. Another leg: Signal-Post with adds_to (followers are asked, never added). The contract, entry, size, the targets' unit and adding or taking off the stop are set; Atlas refuses them with a plain reason (filled_locked, filled_size, filled_exit_shape). Tell the user that reason; do not say the play cannot be edited."
   },
   "fields": [
     {
@@ -88,7 +88,14 @@
       "name": "tps",
       "required": false,
       "kind": "array",
-      "help": "The take-profit ladder, in the order they should fill: [{target, quantity, stop_after, stop_after_unit}]. ALWAYS ASK FOR TARGETS. A play with none is legal ('I will say when to get out') but it is rarely what the user meant, and posting one without asking is the single most common mistake. quantity is '50%', a plain count like 3, or 'remaining'; the LAST rung always closes the rest. Amounts are replicated as PROPORTIONS, so they scale to whoever copies the play."
+      "help": "The take-profit ladder, in the order they should fill: [{target, quantity, stop_after, stop_after_unit}]. ALWAYS ASK FOR TARGETS. A play with none is legal ('I will say when to get out') but it is rarely what the user meant, and posting one without asking is the single most common mistake. quantity is '50%', a plain count like 3, or 'remaining'; the LAST rung closes the rest, unless leave_rest_open. Amounts are replicated as PROPORTIONS, so they scale to whoever copies the play."
+    },
+    {
+      "name": "leave_rest_open",
+      "required": false,
+      "kind": "boolean",
+      "default": false,
+      "help": "true: each target sells only its own quantity and the rest stays open under the stop, until the author adds a target or closes it. Every target then needs a quantity, together less than the size. Only when the user said so."
     },
     {
       "name": "tp_unit",

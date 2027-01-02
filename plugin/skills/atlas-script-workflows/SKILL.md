@@ -330,7 +330,7 @@ in settings.
   `tools` at all.
 - **Read and write.** A tool that reads (quotes, chains, flow, exposure,
   holdings, the person's alerts and workflows) works in every run. A tool
-  that changes something (an order, an alert, a workflow, a play) works in a
+  that changes something (an order, an alert, a workflow, a signal) works in a
   real run, as the owner, and is refused in a test: the call raises
   `AtlasError` with "... was not called: a test run calls only tools that
   read".
