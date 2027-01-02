@@ -154,9 +154,11 @@ done in Atlas itself and from the other apps. Its script workflow skill
 leaves out the trades a script can place.
 
 A workflow built from ChatGPT still trades: the person picks which of their
-own broker accounts it uses, and Atlas's own cloud runs it on its schedule or
-alert and places the orders by the rules they set. ChatGPT itself never
-places, changes or closes an order; each run can wait for the person's
+own broker accounts it uses, and Atlas's own cloud runs it on its schedule, on
+an alert, or when they ask ChatGPT to run it now, and places the orders by the
+rules they set. For a workflow ChatGPT runs itself, ChatGPT hands in its
+decision and Atlas checks it against those rules and places it. ChatGPT itself
+never places, changes or closes an order; each run can wait for the person's
 approval in Atlas first.
 
 Each skill says what is possible, not what you must do. The lists of fields
