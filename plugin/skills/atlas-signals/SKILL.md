@@ -206,6 +206,9 @@ sets the owner's OWN order on the signals they post there, with
   workflow with `Workflow-Operate`.
 - `Signal-Group-Create`, `Signal-Group-Change` and `Signal-Group-Performance`
   are for a group the person runs.
+  Making a Signal public or private, or deleting one, waits for the person's
+  Yes in Atlas: give them the link and say it is waiting. A name, tags and
+  trade settings change at once.
 
 ## Once a signal is a trade
 

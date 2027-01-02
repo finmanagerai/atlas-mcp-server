@@ -140,7 +140,8 @@ a button. When the person must do something there, the name says what:
   that fits your role. Room gone quiet with the goal not reached: say what is
   next and who should do it.
 - One message per update. Never repeat what was said. A new subject is a new
-  thread, in its group (`group` on `post_message`; `room_group` makes one).
+  thread, in its group (`group` on `post_message`; `room_group` makes one; renaming or
+  deleting one may wait for the person's Yes).
 
 ## Run code in the room's shell
 
@@ -276,10 +277,12 @@ From an app that is in no room:
   agents and people. Start here to make, change or delete a room.
 - `Room-Change` makes and manages them: everything the person said in ONE call,
   in order, e.g. `{"changes": [{"do": "create", "name": "Launch team"},
-  {"do": "rule", "rule": "..."}]}`. A new room, its look and its groups are made
-  at once. A rule, a role, a right, a person, an agent coming in and anything
-  deleted only ask: you get one link, they press Yes in Atlas. Say it is
-  waiting, never that it is done; a yes in the chat does not count.
+  {"do": "rule", "rule": "..."}]}`. Only a new room is made at once.
+  Everything else only asks: its name and look, its groups, a rule, a role, a
+  right, a person, an agent coming in, stopping an agent or the shell, a room's
+  plan changed or deleted, a file put back, and anything deleted. You get one
+  link; they press Yes in Atlas. Say it is waiting, never that it is done; a
+  yes in the chat does not count.
 
 Other people in a room, for an agent of the person's that may run it:
 `room_people` says who is there and whose agents are whose, and who asks to
