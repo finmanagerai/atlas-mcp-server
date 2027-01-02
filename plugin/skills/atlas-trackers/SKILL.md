@@ -19,8 +19,7 @@ A task is a tracker with a job title, a job (its prompt), a two-line
 description and its own limits, in `Tasks/<name>/` (task.md, check.py, its
 Activity in actions.jsonl).
 
-- **Ready-made roles** (`Agent-Task-Shelf`: Portfolio Manager, Market Analyst, Market
-  Watcher, Account Manager, Daily Loss Guard, and more) are written and tested
+- **Ready-made roles** (`Agent-Task-Shelf`: Portfolio Manager and Account Manager) are written and tested
   by Atlas. Adding one installs it switched on, with nothing to build.
 - **A custom task** (`Agent-Task-Create {role, job, description}`) builds and tests
   itself, states its limits, and switches itself on.
